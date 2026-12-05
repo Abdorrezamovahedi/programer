@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#f5faf6" name="theme-color"/>
+<meta content="تازه می‌خوای برنامه‌نویسی رو شروع کنی؟ با انتخاب مسیر، مهارت‌های اولیه، نقش هوش مصنوعی و سؤال‌های رایج آشنا شو و قدم اولت رو بردار." name="description"/>
+<title>راهنمای شروع برنامه‌نویسی از صفر | MCD Code Up</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+   :root {
+            --g: #16794a;
+            --gd: #105b38;
+            --gl: #eaf6ee;
+            --ink: #17251d;
+            --muted: #68776e;
+            --line: #e3ebe5;
+            --bg: #f6faf7
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: Vazirmatn, Tahoma, sans-serif;
+            line-height: 1.95
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .container {
+            width: min(1080px, calc(100% - 36px));
+            margin: auto
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: #f6faf7e;
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .nav {
+            min-height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800
+        }
+
+        .mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: linear-gradient(140deg, #25a76b, #105b38);
+            font: 700 16px monospace
+        }
+
+        .links {
+            display: flex;
+            gap: 8px
+        }
+
+        .links a {
+            padding: 8px 13px;
+            border-radius: 11px;
+            color: #536258;
+            font-size: 13px;
+            font-weight: 600
+        }
+
+        .links a:hover,
+        .links .active {
+            background: var(--gl);
+            color: var(--g)
+        }
+
+        .menu {
+            display: none;
+            border: 1px solid var(--line);
+            background: white;
+            color: var(--g);
+            width: 40px;
+            height: 40px;
+            border-radius: 11px
+        }
+
+        .hero {
+            padding: 42px 0 24px
+        }
+
+        .hero-box {
+            border-radius: 26px;
+            background: linear-gradient(130deg, #103e2b, #176746 65%, #218257);
+            color: white;
+            padding: clamp(25px, 5vw, 52px);
+            overflow: hidden;
+            position: relative
+        }
+
+        .hero-box:after {
+            content: "</>";
+            position: absolute;
+            left: 4%;
+            bottom: -45px;
+            font: 800 clamp(100px, 20vw, 220px)/1 monospace;
+            color: #ffffff0b;
+            pointer-events: none
+        }
+
+        .kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #ffffff27;
+            background: #ffffff15;
+            border-radius: 999px;
+            padding: 5px 12px;
+            color: #d9f5e4;
+            font-size: 12px;
+            font-weight: 700
+        }
+
+        .kicker:before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            background: #67e6a4;
+            border-radius: 50%
+        }
+
+        h1 {
+            font-size: clamp(28px, 4.4vw, 45px);
+            line-height: 1.5;
+            margin: 15px 0 8px;
+            max-width: 760px
+        }
+
+        .hero-box p {
+            color: #d4e8db;
+            font-size: 15px;
+            max-width: 680px;
+            margin: 0
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 22px
+        }
+
+        .btn {
+            display: inline-flex;
+            padding: 10px 17px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700
+        }
+
+        .light {
+            background: white;
+            color: var(--gd)
+        }
+
+        .outline {
+            border: 1px solid #ffffff40;
+            color: white;
+            background: #ffffff0b
+        }
+
+        section {
+            padding: 35px 0
+        }
+
+        .head {
+            margin-bottom: 18px
+        }
+
+        .section-kicker {
+            color: var(--g);
+            font-size: 12px;
+            font-weight: 800
+        }
+
+        .title {
+            font-size: clamp(21px, 3vw, 29px);
+            margin: 4px 0
+        }
+
+        .sub {
+            color: var(--muted);
+            font-size: 13px;
+            margin: 5px 0 0;
+            max-width: 760px
+        }
+
+        .goal,
+        .faq details {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 20px
+        }
+
+        .guide-text {
+            max-width: 850px
+        }
+
+        .guide-part {
+            padding: 18px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .guide-part:last-child {
+            border-bottom: 0
+        }
+
+        .guide-part h3 {
+            font-size: 17px;
+            margin: 0 0 8px
+        }
+
+        .guide-part p {
+            font-size: 14px;
+            color: #58675e;
+            margin: 0 0 10px;
+            line-height: 2.2
+        }
+
+        .guide-part .example {
+            display: block;
+            margin: 0;
+            padding: 8px 0 0;
+            border-top: 1px dashed #dce8df;
+            color: #6d8173;
+            font-size: 12px
+        }
+
+        .goal p {
+            font-size: 13px;
+            color: var(--muted);
+            margin: 0
+        }
+
+        .goal {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px
+        }
+
+        .goal h3 {
+            margin: 0 0 7px;
+            font-size: 17px
+        }
+
+        .examples {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-content: start
+        }
+
+        .pill {
+            border: 1px solid #dcebe0;
+            background: #f4faf6;
+            color: #35664a;
+            border-radius: 99px;
+            padding: 6px 11px;
+            font-size: 12px
+        }
+
+        .faq {
+            display: grid;
+            gap: 10px
+        }
+
+        .faq details {
+            padding: 0;
+            overflow: hidden
+        }
+
+        .faq summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 14px 17px;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between
+        }
+
+        .faq summary::-webkit-details-marker {
+            display: none
+        }
+
+        .faq summary:after {
+            content: "+";
+            font-size: 20px;
+            color: var(--g)
+        }
+
+        .faq details[open] summary:after {
+            content: "−"
+        }
+
+        .answer {
+            padding: 0 17px 15px;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .paths {
+            direction: ltr;
+            overflow: hidden;
+            padding: 5px 0 15px
+        }
+
+        .track {
+            display: flex;
+            width: max-content;
+            gap: 15px;
+            animation: marquee 38s linear infinite
+        }
+
+        .paths:hover .track {
+            animation-play-state: paused
+        }
+
+        .card {
+            width: clamp(260px, 30vw, 330px);
+            direction: rtl;
+            flex-shrink: 0;
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: .25s
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 45px #164b2f12
+        }
+
+        .card img {
+            width: 100%;
+            height: 165px;
+            object-fit: cover;
+            display: block;
+            background: #e7f2ea
+        }
+
+        .card-content {
+            padding: 15px
+        }
+
+        .label {
+            font-size: 11px;
+            color: var(--g);
+            font-weight: 700
+        }
+
+        .card h3 {
+            font-size: 17px;
+            margin: 3px 0
+        }
+
+        .card p {
+            font-size: 12px;
+            color: var(--muted);
+            margin: 0;
+            min-height: 47px
+        }
+
+        .card-bottom {
+            border-top: 1px solid #eef3ef;
+            margin-top: 12px;
+            padding-top: 10px;
+            color: var(--g);
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between
+        }
+
+        @keyframes marquee {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        .seo {
+            max-width: 850px
+        }
+
+        .seo h2 {
+            font-size: 20px;
+            margin: 25px 0 7px
+        }
+
+        .seo h2:first-child {
+            margin-top: 0
+        }
+
+        .seo p {
+            font-size: 13px;
+            color: #59675e;
+            line-height: 2.2;
+            margin: 0
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            background: #eff7f1;
+            padding: 23px 0
+        }
+
+        .foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px
+        }
+
+        .small {
+            font-size: 11px;
+            color: #7b8980
+        }
+
+        .footlinks {
+            display: flex;
+            gap: 16px;
+            font-size: 12px;
+            color: #607066
+        }
+
+        @media(max-width:700px) {
+            .guide-part {
+                padding: 15px 0
+            }
+
+            .guide-part h3 {
+                font-size: 16px
+            }
+
+            .guide-part p {
+                font-size: 13px
+            }
+
+            .menu {
+                display: block
+            }
+
+            .links {
+                display: none;
+                position: absolute;
+                top: 65px;
+                right: 14px;
+                left: 14px;
+                background: white;
+                border: 1px solid var(--line);
+                border-radius: 15px;
+                padding: 9px;
+                box-shadow: 0 16px 45px #164b2f12;
+                flex-direction: column
+            }
+
+            .links.open {
+                display: flex
+            }
+
+            .links a {
+                text-align: center
+            }
+
+            .hero {
+                padding-top: 25px
+            }
+
+            .hero-box {
+                border-radius: 22px
+            }
+
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .goal {
+                grid-template-columns: 1fr
+            }
+
+            .card {
+                width: 265px
+            }
+
+            .card img {
+                height: 145px
+            }
+
+            section {
+                padding: 28px 0
+            }
+
+            .foot {
+                align-items: flex-start;
+                flex-direction: column
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+
+            *,
+            *:before,
+            *:after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important
+            }
+
+            .track {
+                animation: none
+            }
+        }
+  
+        .track-loading { padding: 20px; color: var(--muted); font-size: 14px; }
+
+  .learning-article { padding: 56px 0 72px; border-top: 1px solid var(--line); }
+  .article-content { max-width: 850px; margin-inline: auto; line-height: 2.05; color: var(--ink); }
+  .article-content h2 { font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.7; margin: 12px 0 22px; }
+  .article-content h3 { font-size: 1.2rem; line-height: 1.8; margin: 30px 0 10px; }
+  .article-content p { margin: 0 0 16px; color: var(--muted); }
+
+
+        /* Internal contextual text links */
+        a.content-link,
+        a.content-link:visited,
+        a.content-link:hover,
+        a.content-link:active {
+            color: rgb(96,196,82);
+        }
+
+
+/* MCD Mobile UX: touch targets, swipeable paths, readable learning text */
+@media (max-width: 700px) {
+  .menu {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    flex: 0 0 46px;
+    touch-action: manipulation;
+  }
+
+  .links {
+    top: calc(100% + 4px);
+    max-height: min(72vh, 480px);
+    max-height: min(72dvh, 480px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    z-index: 30;
+  }
+
+  .links a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .guide-part p,
+  .sub,
+  .goal p,
+  .answer,
+  .seo p {
+    font-size: 14px;
+    line-height: 2.05;
+  }
+
+  .guide-part .example { font-size: 13px; }
+  .small { font-size: 12px; }
+  .pill { font-size: 13px; }
+
+  .paths {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 8px;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .track { animation: none; }
+  .card { scroll-snap-align: start; scroll-snap-stop: always; }
+  .card[aria-hidden="true"] { display: none; }
+}
+
+@media (max-height: 520px) and (orientation: landscape) and (max-width: 900px) {
+  .hero { padding-top: 16px; padding-bottom: 16px; }
+  .hero-box { padding: 20px; }
+  .hero-box h1 { font-size: clamp(24px, 4vw, 36px); }
+  section { padding-top: 20px; padding-bottom: 20px; }
+  header .nav { min-height: 58px; }
+  .links { top: calc(100% + 4px); }
+}
+
+@supports (padding: max(0px)) {
+  @media (max-width: 700px) {
+    body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+    header { padding-top: env(safe-area-inset-top); }
+    footer { padding-bottom: calc(21px + env(safe-area-inset-bottom)); }
+  }
+}
+
+
+@media (max-width: 700px) {
+  .label { font-size: 12px; }
+}
+
+
+@media (max-width: 1024px) {
+  .links a { min-height: 44px; display: inline-flex; align-items: center; }
+  .label { font-size: 12px; }
+}
+
+
+/* Tablet-width course cards remain user-controlled and horizontally scrollable */
+@media (min-width: 701px) and (max-width: 1024px) {
+  .paths {
+    overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+    scroll-padding-inline: 8px; overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+  }
+  .track { animation: none; }
+  .card { scroll-snap-align: start; scroll-snap-stop: always; }
+  .card[aria-hidden="true"] { display: none; }
+}
+
+
+
+/* MCD animated construction announcement */
+.mcd-build-alert {
+  --mcd-alert-red: #760819;
+  --mcd-alert-red-bright: #c30d2e;
+  --mcd-alert-green: #9bff83;
+  position: relative;
+  isolation: isolate;
+  z-index: 30;
+  width: 100%;
+  min-height: 66px;
+  padding: 12px 18px;
+  overflow: hidden;
+  color: #fff;
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.055) 0 8px, transparent 8px 23px),
+    linear-gradient(112deg, #510512 0%, var(--mcd-alert-red) 34%, #a70727 66%, #4f0612 100%);
+  background-size: 210px 210px, 260% 100%;
+  border-bottom: 3px solid #60c452;
+  box-shadow: 0 6px 24px rgba(111, 0, 25, .24), inset 0 1px 0 rgba(255,255,255,.18);
+  animation: mcd-alert-background 13s linear infinite, mcd-alert-glow 3.2s ease-in-out infinite;
+}
+.mcd-build-alert::before,
+.mcd-build-alert::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.mcd-build-alert::before {
+  width: 27%;
+  inset-inline-start: -35%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), rgba(255,255,255,.04), transparent);
+  transform: skewX(-23deg);
+  animation: mcd-alert-sweep 5.4s ease-in-out infinite;
+}
+.mcd-build-alert::after {
+  inset-inline: 0;
+  top: auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ff8092, #a4ff8e, #ff8092, transparent);
+  opacity: .9;
+}
+.mcd-build-alert__inner {
+  width: min(1180px, 100%);
+  min-height: 40px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  text-align: center;
+  direction: rtl;
+}
+.mcd-build-alert__signal {
+  position: relative;
+  flex: 0 0 13px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255,255,255,.14), 0 0 18px rgba(255,255,255,.85);
+  animation: mcd-alert-signal 1.65s ease-in-out infinite;
+}
+.mcd-build-alert__copy {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: 22px;
+  row-gap: 2px;
+  min-width: 0;
+}
+.mcd-build-alert__title {
+  color: #fff;
+  font-size: clamp(16px, 2.1vw, 21px);
+  line-height: 1.55;
+  font-weight: 900;
+  letter-spacing: -.2px;
+  text-shadow: 0 1px 0 rgba(0,0,0,.24), 0 0 13px rgba(255,97,125,.42);
+}
+.mcd-build-alert__promise {
+  color: var(--mcd-alert-green);
+  font-size: clamp(15px, 1.85vw, 19px);
+  line-height: 1.55;
+  font-weight: 900;
+  text-shadow: 0 0 5px rgba(142,255,112,.34), 0 0 15px rgba(142,255,112,.28);
+  animation: mcd-alert-text-glow 2.8s ease-in-out infinite;
+}
+.mcd-build-alert__badge {
+  flex: 0 0 auto;
+  direction: ltr;
+  font: 800 10px/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: 1.3px;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.46);
+  border-radius: 999px;
+  padding: 7px 10px;
+  background: rgba(25,0,7,.25);
+  box-shadow: inset 0 0 10px rgba(255,255,255,.08), 0 0 12px rgba(255,70,102,.28);
+  white-space: nowrap;
+}
+@keyframes mcd-alert-background {
+  0% { background-position: 0 0, 0% 50%; }
+  100% { background-position: 210px 0, 100% 50%; }
+}
+@keyframes mcd-alert-glow {
+  0%, 100% { box-shadow: 0 5px 18px rgba(111,0,25,.20), inset 0 1px 0 rgba(255,255,255,.15); }
+  50% { box-shadow: 0 7px 30px rgba(195,13,46,.38), inset 0 1px 0 rgba(255,255,255,.22); }
+}
+@keyframes mcd-alert-sweep {
+  0%, 12% { inset-inline-start: -35%; opacity: 0; }
+  24% { opacity: .9; }
+  62%, 100% { inset-inline-start: 115%; opacity: 0; }
+}
+@keyframes mcd-alert-signal {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 3px rgba(255,255,255,.12), 0 0 12px rgba(255,255,255,.7); }
+  50% { transform: scale(1.16); box-shadow: 0 0 0 7px rgba(255,255,255,.04), 0 0 20px rgba(255,255,255,.95); }
+}
+@keyframes mcd-alert-text-glow {
+  0%, 100% { text-shadow: 0 0 4px rgba(142,255,112,.24), 0 0 10px rgba(142,255,112,.18); }
+  50% { text-shadow: 0 0 7px rgba(142,255,112,.65), 0 0 20px rgba(142,255,112,.36); }
+}
+@media (max-width: 560px) {
+  .mcd-build-alert { min-height: 0; padding: 10px 12px 11px; }
+  .mcd-build-alert__inner { min-height: 0; gap: 10px; }
+  .mcd-build-alert__copy { flex: 1 1 auto; flex-direction: column; align-items: center; gap: 1px; }
+  .mcd-build-alert__title { font-size: clamp(15px, 4.1vw, 18px); }
+  .mcd-build-alert__promise { font-size: clamp(14px, 3.8vw, 16px); }
+  .mcd-build-alert__badge { display: none; }
+  .mcd-build-alert__signal { flex-basis: 10px; width: 10px; height: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mcd-build-alert,
+  .mcd-build-alert::before,
+  .mcd-build-alert__signal,
+  .mcd-build-alert__promise { animation: none !important; }
+}
+
+</style>
+</head>
+<body>
+  <div class="mcd-build-alert" role="status" aria-live="polite" aria-atomic="true" aria-label="وضعیت ساخت سایت">
+    <div class="mcd-build-alert__inner">
+      <span class="mcd-build-alert__signal" aria-hidden="true"></span>
+      <div class="mcd-build-alert__copy">
+        <strong class="mcd-build-alert__title">این سایت هنوز در حال ساخت است</strong>
+        <span class="mcd-build-alert__promise">به ما اعتماد کن و منتظر آموزش‌ها باش</span>
+      </div>
+      <span class="mcd-build-alert__badge" aria-hidden="true">BUILD MODE // LIVE</span>
+    </div>
+  </div>
+
+<header>
+<div class="container nav">
+<a class="brand" href="index.html">
+<span class="mark">
+      &lt;/&gt;
+     </span>
+<span>
+      MCD Code
+                    Up
+     </span>
+</a>
+<button aria-expanded="false" aria-label="باز کردن منو" aria-controls="links" class="menu" id="menu">
+     ☰
+    </button>
+<nav class="links" id="links">
+<a href="index.html">
+      صفحهٔ اصلی
+     </a>
+<a class="active" href="#paths">
+      مسیرها
+     </a>
+<a href="#soval">
+      سؤال‌های متداول
+     </a>
+</nav>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-box">
+<span class="kicker">
+       راهنمای شروع برنامه‌نویسی
+      </span>
+<h1>تازه می‌خوای برنامه‌نویسی رو شروع کنی؟</h1>
+<p>اگه تازه می‌خوای برنامه‌نویسی رو شروع کنی و هنوز نمی‌دونی از کجا، این راهنما برای توئه. با هم علاقه‌ات رو مشخص می‌کنیم، مسیرهای مختلف رو می‌شناسیم و قدم اول رو انتخاب می‌کنیم.</p>
+<div class="actions">
+<a class="btn light" href="#guide">
+        راهنما
+       </a>
+<a class="btn outline" href="#paths">
+        مسیرها
+       </a>
+</div>
+</div>
+</div>
+</section>
+<section id="guide">
+<div class="container guide-text">
+<div class="head">
+<span class="section-kicker">
+       START HERE
+      </span>
+<h2 class="title">برای شروع برنامه‌نویسی از کجا بیام؟</h2>
+<p class="sub">لازم نیست همین اول یک زبان برنامه‌نویسی انتخاب کنی. اول از خودت بپرس: «دوست دارم چی بسازم؟» وب‌سایت، بازی، اپلیکیشن یا یک ابزار ساده؟ وقتی هدفت رو بدونی، راحت‌تر می‌تونیم مسیر مناسب و چیزهایی رو که برای شروع لازم داری پیدا کنیم. فعلاً هم لازم نیست درباره شغل آینده‌ات تصمیم قطعی بگیری.</p>
+</div>
+<article class="guide-part">
+<h3>
+       اول ببین دوست داری چی بسازی
+      </h3>
+<p>به چیزی فکر کن که واقعاً دوست داری بسازی: یک وب‌سایت، بازی، اپلیکیشن موبایل یا برنامه‌ای که یک کار تکراری رو برات انجام بده. ایده‌ات لازم نیست بزرگ باشه؛ حتی ساخت یک صفحه معرفی ساده هم می‌تونه اولین پروژه‌ات باشه.</p>
+<p class="example">مثلاً اگه از طراحی ظاهر وب‌سایت خوشت می‌آد، <a class="content-link" href="start_site/site_program/index.html">راهنمای مسیر طراحی و توسعه وب</a> رو بخون تا با فرانت‌اند و بک‌اند آشنا بشی. اگه دوست داری بازی بسازی، از مبانی طراحی بازی و منطق برنامه شروع کن.</p>
+</article>
+<article class="guide-part">
+<h3>هوش مصنوعی چطور می‌تونه توی برنامه‌نویسی کمکت کنه؟</h3>
+<p>هوش مصنوعی می‌تونه کد رو برات توضیح بده، برای حل یک مشکل پیشنهاد بده، نمونه اولیه بسازه یا به پیدا کردن بعضی خطاها کمک کنه.<br/><br/>اما حواست باشه: هر جوابی که می‌ده لزوماً درست، امن یا مناسب پروژه تو نیست. کدی رو که پیشنهاد می‌کنه بخون، اجراش کن و نتیجه رو بررسی کن. باید بفهمی کد دقیقاً چه کاری انجام می‌ده و تغییرش چه اثری روی بقیه بخش‌ها می‌ذاره. هرچه پروژه بزرگ‌تر بشه، امنیت و نگهداری کد هم مهم‌تر می‌شن. پس هوش مصنوعی می‌تونه دستیار خوبی باشه، اما جای فهم و تصمیم‌گیری خودت رو نمی‌گیره.</p>
+<p class="example">مثلاً وقتی هوش مصنوعی برات کدی می‌نویسه، فقط کپی‌اش نکن و ازش نگذر. اول اجراش کن، چند حالت مختلف رو امتحان کن و ببین درست کار می‌کنه یا نه. اگه خطا داشت، علتش رو پیدا کن.</p>
+</article>
+<article class="guide-part">
+<h3>کدوم شاخه برنامه‌نویسی درآمد بیشتری داره؟</h3>
+<p>راستش یک جواب ثابت برای این سؤال وجود نداره. درآمد هر شاخه به بازار کاری، شهر یا کشوری که توش کار می‌کنی، تجربه، مهارت و کیفیت نمونه‌کارت بستگی داره. توسعه وب، برنامه‌نویسی موبایل، داده و هوش مصنوعی هرکدوم فرصت‌ها و سختی‌های خودشون رو دارن. فقط به وعده درآمد بالا تکیه نکن؛ ببین به کدوم حوزه علاقه داری و حاضری برای یادگیری و ساخت پروژه توش وقت بذاری.</p>
+<p class="example">برای مثال، ممکنه دو نفر هر دو برنامه‌نویس وب باشن، اما به‌خاطر تفاوت در تجربه، مهارت و بازار کاری‌شون درآمد یکسانی نداشته باشن.</p>
+</article>
+<article class="guide-part">
+<h3>از برنامه‌نویسی چطور می‌شه درآمد داشت؟</h3>
+<p>معمولاً چند راه پیش روت هست: می‌تونی در یک شرکت استخدام بشی، پروژه فریلنسری بگیری، با یک تیم همکاری کنی یا در آینده محصول خودت رو بسازی. اما فقط بلد بودن دستورهای یک زبان کافی نیست. باید بتونی یک مشکل واقعی رو حل کنی، پروژه کامل بسازی، کدت رو نگهداری کنی و با مشتری یا هم‌تیمی‌هات درست ارتباط بگیری. چند نمونه‌کار کوچک اما کامل، بهتر از چند پروژه نصفه‌نیمه توانایی‌هات رو نشون می‌ده. برای اینکه ببینی شرکت‌ها چه مهارت‌هایی می‌خوان، آگهی‌های شغلی مرتبط رو در  <a href="https://www.google.com/">گوگل</a>  جست‌وجو کن و چند آگهی رو با هم مقایسه کن.</p>
+<p class="example">مثلاً یک وب‌سایت معرفی برای یک کسب‌وکار فرضی بساز، منتشرش کن و در نمونه‌کارت توضیح بده این سایت چه نیازی رو برطرف می‌کنه.</p>
+</article>
+<article class="guide-part">
+<h3>برنامه‌نویسی چیه و چطور باید یادش بگیری؟</h3>
+<p>برنامه‌نویسی یعنی به کامپیوتر دستورهای دقیق بدی تا کاری رو که می‌خوای انجام بده. برای این کار، یک مسئله رو به چند قدم کوچیک تقسیم می‌کنی و اون قدم‌ها رو با یک زبان برنامه‌نویسی می‌نویسی. زبان‌هایی مثل Python و JavaScript روش نوشتن و کاربردهای متفاوتی دارن، اما هر دو برای ساخت برنامه استفاده می‌شن.<br/><br/>مثلاً می‌تونی برنامه‌ای بنویسی که یک عدد از کاربر بگیره، روی اون محاسبه انجام بده و نتیجه رو نشون بده. نکته مهم اینه که فقط دستورها رو حفظ نکنی؛ باید یاد بگیری مسئله رو بفهمی، راه‌حل بچینی، کد رو اجرا کنی و خطاهاش رو برطرف کنی. این یعنی حل مسئله، مهارتی که با تمرین قوی‌تر می‌شه.<br/><br/>برای شروع، این مسیر رو امتحان کن: ۱) یک هدف کوچیک انتخاب کن؛ ۲) حوزه موردعلاقه‌ات رو بشناس؛ ۳) زبان و ابزار مناسب رو یاد بگیر؛ ۴) مفاهیم پایه رو تمرین کن؛ ۵) پروژه‌های کوچیک بساز؛ ۶) پیدا کردن و رفع خطا رو یاد بگیر؛ ۷) پروژه‌های کاملت رو مرتب کن تا بتونی به‌عنوان نمونه‌کار نشونشون بدی.<br/><br/>لازم نیست همه این کارها رو یک‌روزه انجام بدی. قدم‌به‌قدم جلو برو و هر مرحله رو با تمرین جا بنداز.</p>
+</article>
+<article class="guide-part">
+<h3>برای برنامه‌نویسی باید ریاضی‌ات قوی باشه؟</h3>
+<p>برای شروع لازم نیست ریاضی پیشرفته بلد باشی. چهار عمل اصلی، شناخت الگوها و توانایی دنبال کردن مرحله‌های یک مسئله، برای خیلی از درس‌های مقدماتی کافیه.<br/><br/>هرچه جلوتر بری، نیازت به ریاضی به حوزه‌ای که انتخاب کردی بستگی پیدا می‌کنه. مثلاً طراحی وب معمولاً ریاضی سنگینی نمی‌خواد؛ اما گرافیک رایانه‌ای، یادگیری ماشین، علم داده و بعضی بخش‌های بازی‌سازی ممکنه به جبر یا آمار بیشتری نیاز داشته باشن.<br/><br/>اگه در یک مبحث ریاضی ضعف داری، لازم نیست برنامه‌نویسی رو کنار بذاری. وقتی در مسیر به اون مبحث نیاز پیدا کردی، همون موقع یادش بگیر.</p>
+</article>
+<article class="guide-part">
+<h3>برای برنامه‌نویسی باید انگلیسی بلد باشم؟</h3>
+<p>نه، لازم نیست قبل از شروع برنامه‌نویسی انگلیسی رو کامل بلد باشی. اما کم‌کم باید واژه‌های پرکاربرد رو بشناسی و بتونی پیام خطاها و مستندات ساده رو بخونی.<br/><br/>مثلاً این واژه‌ها رو یاد بگیر: variable یعنی متغیر، function یعنی تابع، loop یعنی حلقه و error یعنی خطا.<br/><br/>هر بار با یک واژه تازه روبه‌رو شدی، معنی و یک مثال از کاربردش رو یادداشت کن. همین‌طوری دایره لغات فنی‌ات بیشتر می‌شه.</p>
+</article>
+<article class="guide-part">
+<h3>برای شروع چه مهارت‌های کامپیوتری لازم دارم؟</h3>
+<p>برای شروع همین که بتونی فایل و پوشه بسازی، برنامه نصب کنی، با مرورگر کار کنی و در اینترنت جست‌وجو کنی کافیه. لازم نیست از قبل ابزارهای حرفه‌ای بلد باشی. در طول یادگیری، کم‌کم کار با محیط کدنویسی، مرتب نگه داشتن فایل‌های پروژه و ابزارهایی مثل Terminal یا خط فرمان رو هم یاد می‌گیری. فعلاً مهم اینه که بتونی فایل‌هات رو منظم نگه داری و قدم‌هایی رو که انجام می‌دی دنبال کنی.</p>
+</article>
+</div>
+</section>
+<section id="faq">
+<div class="container">
+<div class="head" id="soval">
+<span class="section-kicker">
+       FAQ
+      </span>
+<h2 class="title">سؤال‌هایی که ممکنه قبل از شروع داشته باشی</h2>
+<p class="sub">قبل از شروع، احتمالاً چند سؤال توی ذهنت هست. اینجا سراغ سؤال‌های رایج می‌ریم و جواب‌های روشن و کاربردی می‌دیم.</p>
+</div>
+<div class="faq">
+<details>
+<summary>آیا هوش مصنوعی جای برنامه‌نویسان را می‌گیرد؟</summary>
+<div class="answer">هوش مصنوعی می‌تواند در نوشتن و توضیح کد کمک کند، اما خروجی آن ممکن است ناقص یا اشتباه باشد.<br/><br/>برنامه‌نویس باید کد را بررسی و آزمایش کند و دربارهٔ امنیت، کیفیت و تناسب آن با مسئله تصمیم بگیرد.<br/><br/><br/><br/>پس بهتر است هوش مصنوعی را دستیار یادگیری و توسعه بدانیم، نه جایگزین کامل دانش برنامه‌نویسی.</div>
+</details>
+<details>
+<summary>آیا برای شروع برنامه‌نویسی باید ریاضی قوی داشته باشم؟</summary>
+<div class="answer">برای شروع، ریاضی مدرسه و توانایی فکرکردن مرحله‌به‌مرحله کافی است. بعضی حوزه‌های تخصصی‌تر به مباحث ریاضی بیشتری نیاز دارند، اما می‌توانی آن‌ها را هنگام نیاز یاد بگیری.</div>
+</details>
+<details>
+<summary>برای یادگیری برنامه‌نویسی به انگلیسی مسلط باشم؟</summary>
+<div class="answer">برای شروع لازم نیست به انگلیسی مسلط باشی. یادگیری تدریجی واژه‌های فنی، خواندن پیام خطاها و استفاده از یک فرهنگ لغت یا مترجم در مسیر کافی است؛ البته تقویت زبان انگلیسی در بلندمدت کمک زیادی می‌کند.</div>
+</details>
+<details>
+<summary>برای شروع به چه مهارت‌های کامپیوتری نیاز دارم؟</summary>
+<div class="answer">آشنایی معمولی با فایل‌ها و پوشه‌ها، نصب برنامه‌ها، مرورگر و جست‌وجوی اینترنتی کافی است. ابزارهای برنامه‌نویسی را می‌توانی هم‌زمان با درس‌ها یاد بگیری.</div>
+</details>
+<details>
+<summary>آیا برای برنامه‌نویس شدن مدرک دانشگاهی لازم است؟</summary>
+<div class="answer">برای یادگیری برنامه‌نویسی، مدرک دانشگاهی شرط لازم نیست و می‌توانی به‌صورت مستقل هم یاد بگیری. اما شرایط استخدام یکسان نیست؛ بعضی کارفرماها بیشتر به مهارت و نمونه‌کار توجه می‌کنند و برخی موقعیت‌ها مدرک یا تحصیلات مرتبط می‌خواهند. پیش از اقدام برای یک شغل، شرایط همان موقعیت را بررسی کن.</div>
+</details>
+<details>
+<summary>برای شروع به چه کامپیوتر یا لپ‌تاپی نیاز دارم؟</summary>
+<div class="answer">برای یادگیری مبانی و نوشتن کدهای ساده، معمولاً یک سیستم معمولی که بتواند مرورگر و ویرایشگر کد را اجرا کند کافی است. نیاز سخت‌افزاری به نوع پروژه بستگی دارد؛ برای کارهای سنگین‌تر مانند برخی پروژه‌های بازی‌سازی یا پردازش داده، ممکن است سیستم قوی‌تری لازم شود. پیش از خرید، نیاز ابزارهایی را که قصد استفاده از آن‌ها را داری بررسی کن.</div>
+</details>
+</div>
+</div>
+</section>
+<section id="paths">
+<div class="container">
+<div class="head">
+<span class="section-kicker">
+       EXPLORE PATHS
+      </span>
+<h2 class="title">
+       بیا مسیرهای برنامه‌نویسی رو با هم مقایسه کنیم
+      </h2>
+<p class="sub">فقط به اسم زبان‌ها نگاه نکن. ببین دوست داری چه چیزی بسازی و هر مسیر چه مهارت‌هایی ازت می‌خواد. این‌طوری انتخابت به علاقه و هدفت نزدیک‌تر می‌شه.</p>
+</div>
+</div>
+<div class="paths">
+<div class="track"><p class="track-loading" role="status">در حال دریافت مسیرهای آموزشی از صفحه اصلی...</p></div>
+</div>
+</section>
+<section id="learning-article" class="learning-article" aria-labelledby="learning-article-title">
+  <div class="container">
+    <article class="article-content">
+      <span class="section-kicker">ABOUT MCD CODE UP</span>
+      <h2 id="learning-article-title">MCD Code Up چیه و اینجا چی یاد می‌گیری؟</h2>
+      <p>MCD Code Up جاییه که می‌تونی با مفاهیم برنامه‌نویسی و مسیرهای ساخت محصولات دیجیتال آشنا بشی. راهنماها کمکت می‌کنن مسیرت رو پیدا کنی و درس‌ها برای یادگیری و تمرین به کارت میان. قبل از شروع هر درس، سطح و پیش‌نیازهاش رو بخون تا از جای مناسبی شروع کنی.</p>
+
+      <h3>اینجا چطور آموزش می‌دیم؟</h3>
+      <p>برنامه‌نویسی رو وقتی یاد می‌گیری که مفهوم رو بفهمی، تمرین کنی و باهاش مسئله حل کنی. برای همین، هر درس باید به چند سؤال جواب بده: این موضوع چیه؟ چرا بهش نیاز داریم؟ چطور کار می‌کنه؟ کجا می‌تونم ازش استفاده کنم؟ مثال‌ها هم کمک می‌کنن جواب این سؤال‌ها رو در عمل ببینی.</p>
+      <p>اگه تازه کدنویسی رو شروع کردی، می‌تونی از درس‌های مقدماتی کمک بگیری. اگه هم قبلاً با برنامه‌نویسی کار کردی و می‌خوای موضوعی رو مرور کنی، سراغ همون بخش برو. فقط قبل از شروع، پیش‌نیاز درس رو بررسی کن تا بدونی چه چیزهایی رو باید از قبل بلد باشی.</p>
+
+      <h3>چه مسیرهایی رو می‌تونی اینجا پیدا کنی؟</h3>
+      <p>در صفحه اصلی سه مسیر می‌بینی: طراحی وب‌سایت، بازی‌سازی و ساخت اپلیکیشن موبایل. هر کدوم ابزارها و روش یادگیری خودش رو داره. بهتره برای شروع یکی رو انتخاب کنی تا به‌جای پریدن از یک موضوع به موضوع دیگه، روی مهارت‌هایی تمرکز کنی که به هدفت ربط دارن.</p>
+      <p>در طراحی وب یاد می‌گیری صفحه‌ها چطور ساخته می‌شن، چه ظاهری دارن و چطور با سرور ارتباط می‌گیرن. در بازی‌سازی با قانون‌ها، منطق و تجربه بازی سروکار داری. در توسعه موبایل هم برنامه‌هایی می‌سازی که روی گوشی اجرا می‌شن. ببین کدوم نوع محصول بیشتر به چیزی که دوست داری بسازی نزدیکه.</p>
+
+      <h3>چطور مسیر مناسب خودم رو انتخاب کنم؟</h3>
+      <p>اول مشخص کن دوست داری چه چیزی بسازی. بعد معرفی مسیرها رو بخون و ببین هر کدوم چه مهارت‌هایی لازم دارن. هنوز مطمئن نیستی؟ اشکالی نداره. یک تمرین کوچیک از چند مسیر رو امتحان کن؛ تجربه کردن معمولاً بهتر از تصمیم عجولانه نشون می‌ده به چی علاقه داری.</p>
+      <p>اگه می‌دونی چی می‌خوای بسازی، مستقیم سراغ مسیر مربوط به همون برو. اگه هنوز انتخاب نکردی، چند معرفی رو بخون و از هر حوزه یک تمرین ساده انجام بده. این راهنما فقط کمکت می‌کنه راه رو پیدا کنی؛ یادگیری اصلی با درس خوندن، اجرای کد و تمرین شروع می‌شه.</p>
+
+      <h3>چرا باید مثال‌ها رو خودت اجرا کنی؟</h3>
+      <p>مثال بهت نشون می‌ده یک مفهوم در عمل چطور کار می‌کنه. فقط به خروجی نگاه نکن؛ کد رو خط‌به‌خط بخون و از خودت بپرس هر قسمت چه کاری انجام می‌ده. اگه برنامه ورودی می‌گیره، چند مقدار مختلف بهش بده و نتیجه‌ها رو مقایسه کن.</p>
+      <p>بعد از هر درس، یک تغییر کوچیک توی مثال ایجاد کن و دوباره برنامه رو اجرا کن. نتیجه رو با قبل مقایسه کن تا بفهمی چرا رفتار برنامه عوض شده. بعد سعی کن همون مفهوم رو در یک پروژه کوچیک به کار ببری.</p>
+
+      <h3>این آموزش‌ها به درد چه کسانی می‌خوره؟</h3>
+      <p>اگه تازه‌کاری، دانش‌آموز یا دانشجویی، یا فقط دوست داری حوزه‌های مختلف فناوری رو بشناسی، می‌تونی از این مسیرها استفاده کنی. اگه هم ایده‌ای برای ساخت وب‌سایت، بازی یا اپلیکیشن داری، مسیر نزدیک به ایده‌ات رو پیدا کن و از همون‌جا شروع کن.</p>
+      <p>همه درس‌ها از یک سطح شروع نمی‌شن؛ پس قبل از شروع، توضیحات هر درس رو بخون. برای تمرین هم زمان مشخصی کنار بذار. مهم‌تر از اینکه چند درس رو تموم کردی، اینه که بتونی مفهوم رو با زبان خودت توضیح بدی و در یک مثال ازش استفاده کنی.</p>
+
+      <h3>چطور از بخش‌های مختلف سایت استفاده کنم؟</h3>
+      <p>اول صفحه اصلی رو ببین و مسیری رو که به هدفت نزدیک‌تره انتخاب کن. بعد درس‌ها رو به‌ترتیب پیشنهادی بخون، نکته‌های مهم رو یادداشت کن و مثال‌ها رو اجرا کن. اگه جایی رو نفهمیدی، مشکلی نیست؛ برگرد و همون بخش رو با یک مثال ساده‌تر دوباره تمرین کن.</p>
+      <p>این صفحه کمک می‌کنه با سایت و سؤال‌های اولیه آشنا بشی. در صفحه‌های مسیر هم موضوعات مربوط به هر حوزه رو پیدا می‌کنی. وقتی مسیرت رو انتخاب کردی، درس‌هایی رو بخون که با سطح فعلی‌ات هماهنگن و قدم‌به‌قدم جلو برو.</p>
+
+      <h3>محتوای آموزشی سایت چطور به‌روز می‌شه؟</h3>
+      <p>ابزارها و روش‌های برنامه‌نویسی با گذشت زمان تغییر می‌کنن؛ برای همین، محتوای آموزشی هم باید هر از گاهی بررسی و به‌روز بشه. مسیرهای این سایت کمک می‌کنن حوزه‌ها رو بشناسی و با اضافه شدن درس‌های تازه، موضوعات بیشتری رو یاد بگیری.</p>
+      <p>یک منبع آموزشی خوب فقط منبعی نیست که درس‌های زیادی داشته باشه. توضیح روشن، ترتیب درست درس‌ها، مثال‌های صحیح و فرصت تمرین هم به همون اندازه مهمن. هدف ما اینه که مطالبی آماده کنیم که واقعاً به فهم بهترت کمک کنن، نه اینکه فقط تعداد صفحه‌ها بیشتر بشه.</p>
+
+      <h3>MCD Code Up؛ از اولین قدم تا تمرین‌های جدی‌تر</h3>
+      <p>اگه می‌خوای برنامه‌نویسی رو شروع کنی یا با طراحی وب، بازی‌سازی و ساخت اپلیکیشن آشنا بشی، مسیرهای MCD Code Up می‌تونن کمکت کنن. راهنماها برای شناخت موضوعات هستن و درس‌ها بهت فرصت می‌دن یاد بگیری و تمرین کنی. برای اینکه دانسته‌هات به مهارت تبدیل بشن، کدها رو اجرا کن و پروژه‌هایی متناسب با سطح خودت بساز.</p>
+      <p>برای شروع، مسیرهای صفحه اصلی رو ببین و موضوعی رو انتخاب کن که به علاقه یا هدفت نزدیک‌تره. حالا که با بخش‌های سایت آشنا شدی، می‌تونی سراغ درس اولت بری و یادگیری رو شروع کنی.</p>
+    </article>
+  </div>
+</section>
+</main>
+<footer class="footer">
+<div class="container footer-inner">
+<a class="brand" href="index.html">
+<span class="brand-mark">
+      &lt;/&gt;
+     </span>
+<span class="brand-name">
+      MCD Code Up
+     </span>
+</a>
+<span class="footer-copy">
+     پشتکار داشته باشید، تلاش کنید و امیدتان را از دست ندهید. شکست بخشی از مسیر یادگیری است؛ پس همین حالا شروع کنید.
+    </span>
+<nav aria-label="لینک‌های پایانی" class="footer-links">
+<a href="https://www.aparat.com/MASTERCODE_MCD">
+<img alt="تصویر صفحه آپارات" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHgGLqGSgLxZRf5DsbfZN09C0csetKlO5qQ9rjR60sWw&amp;s=10" width="20px"/>
+      کانال آپارات ما
+     </a>
+<a aria-disabled="true" tabindex="-1">
+<img alt="" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9JNvMuKvq0Wo2owYAzl_BKNpoLUAPhtieHjbiFdi9tw&amp;s=10" width="20px"/>
+      تماس با ما
+     </a>
+<a aria-disabled="true" tabindex="-1">
+<img alt="" src="https://rubika.ir/static/images/logos/minimal/minimal.png" width="20px"/>
+      کانال روبیکا
+     </a>
+</nav>
+</div>
+</footer>
+<script>
+const menu = document.getElementById('menu');
+const links = document.getElementById('links');
+
+if (menu && links) {
+  const closeMenu = () => {
+    links.classList.remove('open');
+    menu.setAttribute('aria-expanded', 'false');
+  };
+
+  menu.addEventListener('click', () => {
+    const isOpen = links.classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  document.addEventListener('pointerdown', event => {
+    if (!links.contains(event.target) && !menu.contains(event.target)) closeMenu();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && links.classList.contains('open')) {
+      closeMenu();
+      menu.focus();
+    }
+  });
+}
+
+async function loadTracksFromIndex() {
+  const trackContainer = document.querySelector('#paths .track');
+  if (!trackContainer) return;
+
+  try {
+    const response = await fetch('./index.html', { cache: 'no-cache' });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+
+    const html = await response.text();
+    const indexDocument = new DOMParser().parseFromString(html, 'text/html');
+    const sourceCards = [...indexDocument.querySelectorAll('#tracks .track-card')];
+
+    // Duplicate cards used by the index-page animation are filtered out by title.
+    const uniqueTracks = [];
+    const seenTitles = new Set();
+
+    for (const sourceCard of sourceCards) {
+      const title = sourceCard.querySelector('.track-title')?.textContent.trim();
+      if (!title || seenTitles.has(title)) continue;
+      seenTitles.add(title);
+
+      uniqueTracks.push({
+        title,
+        label: sourceCard.querySelector('.track-label')?.textContent.trim() || '',
+        description: sourceCard.querySelector('.track-desc')?.textContent.trim() || '',
+        image: sourceCard.querySelector('.track-image img')?.getAttribute('src') || '',
+        imageAlt: sourceCard.querySelector('.track-image img')?.getAttribute('alt') || title,
+        actionText: sourceCard.querySelector('.track-bottom span:first-child')?.textContent.trim() || ''
+      });
+    }
+
+    if (!uniqueTracks.length) throw new Error('No tracks found in index.html');
+
+    trackContainer.replaceChildren();
+
+    function createTrackCard(track, isDuplicate = false) {
+      const article = document.createElement('article');
+      article.className = 'card';
+      if (isDuplicate) article.setAttribute('aria-hidden', 'true');
+
+      const image = document.createElement('img');
+      image.src = track.image;
+      image.alt = isDuplicate ? '' : track.imageAlt;
+      image.loading = 'lazy';
+      article.appendChild(image);
+
+      const content = document.createElement('div');
+      content.className = 'card-content';
+
+      const label = document.createElement('span');
+      label.className = 'label';
+      label.textContent = track.label;
+
+      const heading = document.createElement('h3');
+      heading.textContent = track.title;
+
+      const description = document.createElement('p');
+      description.textContent = track.description;
+
+      const bottom = document.createElement('div');
+      bottom.className = 'card-bottom';
+      const action = document.createElement('span');
+      action.textContent = track.actionText;
+      const arrow = document.createElement('span');
+      arrow.textContent = '←';
+      bottom.append(action, arrow);
+
+      content.append(label, heading, description, bottom);
+      article.appendChild(content);
+      return article;
+    }
+
+    uniqueTracks.forEach(track => trackContainer.appendChild(createTrackCard(track)));
+    // Clone once for the continuous loop; these clones are decorative for screen readers.
+    uniqueTracks.forEach(track => trackContainer.appendChild(createTrackCard(track, true)));
+  } catch (error) {
+    trackContainer.replaceChildren();
+    const message = document.createElement('p');
+    message.className = 'track-loading';
+    message.setAttribute('role', 'status');
+    message.textContent = 'دریافت مسیرها از index.html انجام نشد. هر دو فایل را کنار هم قرار دهید و سایت را از طریق یک سرور اجرا کنید.';
+    trackContainer.appendChild(message);
+    console.error('Track API error:', error);
+  }
+}
+
+loadTracksFromIndex();
+</script>
+</body>
+</html>
