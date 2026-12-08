@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="آموزش HTML به زبان فارسی" name="description"/>
+<title>77. لیست‌های تعریف HTML | MCD Code Up</title>
+<style>
+
+
+
+
+:root{--green:#16834a;--green-dark:#10683a;--bg:#f4f7f5;--text:#202923;--muted:#68756d;--border:#e1e9e3;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:2}
+a{color:inherit}
+.site-header{background:linear-gradient(120deg,#0d6338,#1b9b59);color:white;padding:28px 20px}
+.header-inner{max-width:1400px;margin:auto}
+.site-header h1{margin:0;font-size:clamp(23px,3vw,34px)}
+.site-header p{margin:5px 0 0;color:#e3f5e9}
+.layout{max-width:1400px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+.content,.toc{background:var(--white);border:1px solid var(--border);border-radius:16px;box-shadow:0 5px 20px #173c2410}
+.content{padding:clamp(18px,3vw,38px);min-width:0}
+.toc{padding:18px;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}
+.toc h2{font-size:19px;margin:0 0 12px;color:var(--green-dark)}
+.toc-links{display:flex;flex-direction:column;gap:3px}
+.toc-link{display:block;text-decoration:none;padding:6px 9px;border-radius:8px;font-size:13px;line-height:1.8;color:#35443a}
+.toc-link span{color:var(--green);font-weight:bold;display:inline-block;min-width:27px}
+.toc-link:hover,.toc-link.active{background:#e8f5ed;color:var(--green-dark)}
+.lesson{padding:0 0 30px;margin:0 0 30px;border-bottom:1px solid var(--border);scroll-margin-top:20px}
+.lesson:last-child{border-bottom:0}
+.lesson h2{font-size:23px;line-height:1.7;color:var(--green-dark);margin:0 0 18px;padding-bottom:10px;border-bottom:2px solid #e6f2e9}
+.lesson h3{font-size:19px;color:#245b3a;margin:22px 0 8px}
+.lesson p,.lesson li{font-size:15px}
+.lesson ul{padding-right:25px}
+.note{background:#f0f7f2;border-right:3px solid #16834a;padding:10px 14px;border-radius:7px}.empty-note{color:var(--muted);background:#f7f9f7;border-right:3px solid #d5e4d8;padding:8px 12px;border-radius:6px;font-size:13px!important}
+.code-box{position:relative;direction:ltr;text-align:left;background:#17231c;color:#e8f5eb;border-radius:12px;padding:48px 18px 18px;overflow:auto;line-height:1.7}
+.code-box code{font:14px/1.8 Consolas,Monaco,monospace;white-space:pre}
+.copy-btn{position:absolute;top:10px;right:10px;border:1px solid #63816b;background:#284632;color:#fff;padding:5px 12px;border-radius:7px;cursor:pointer;font-family:inherit}
+.copy-btn:hover{background:#356044}
+.footer{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.toc{position:static;max-height:380px;order:-1}.content{padding:20px}}
+@media(max-width:520px){.layout{padding:0 10px;margin:12px auto;gap:12px}.site-header{padding:20px 15px}.toc{padding:13px}.lesson h2{font-size:20px}.lesson p,.lesson li{font-size:14px}}
+
+/* بهبود خوانایی متن آموزشی و جدول‌های درس */
+.lesson h3{scroll-margin-top:18px}
+.lesson table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+.lesson th,.lesson td{border:1px solid var(--border);padding:9px 11px;text-align:right;vertical-align:top}
+.lesson th{background:#f0f7f2;color:var(--green-dark)}
+.lesson pre.code-box{margin:14px 0;direction:ltr;text-align:left}
+.lesson .note{margin:14px 0}
+.lesson ol{padding-right:25px}
+
+/* بازطراحی مینیمال با تأکید بنفش و خوانایی بیشتر */
+:root{
+  --purple:#7652c8;
+  --purple-dark:#5d3eaa;
+  --purple-soft:#f3effb;
+  --bg:#fafafa;
+  --text:#25232b;
+  --muted:#77727f;
+  --border:#e9e6ee;
+  --white:#fff;
+}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-size:16px;
+  line-height:2.05;
+}
+.site-header{
+  background:#fff;
+  color:var(--text);
+  padding:25px 20px;
+  border-bottom:1px solid var(--border);
+}
+.site-header h1{
+  color:var(--purple-dark);
+  font-size:clamp(25px,3vw,35px);
+  letter-spacing:-.3px;
+}
+.site-header p{color:var(--muted)}
+.layout{
+  max-width:1320px;
+  margin:22px auto;
+  grid-template-columns:minmax(0,1fr) 315px;
+  gap:18px;
+}
+.content,.toc{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:9px;
+  box-shadow:none;
+}
+.content{padding:clamp(20px,3vw,40px)}
+.toc{padding:16px}
+.toc h2{
+  color:var(--purple-dark);
+  font-size:19px;
+}
+.toc-link{
+  padding:7px 9px;
+  border-radius:5px;
+  font-size:14px;
+  color:#494550;
+}
+.toc-link span{color:var(--purple);font-weight:700}
+.toc-link:hover,.toc-link.active{
+  background:var(--purple-soft);
+  color:var(--purple-dark);
+}
+.lesson{
+  padding-bottom:28px;
+  margin-bottom:28px;
+  border-bottom:1px solid var(--border);
+}
+.lesson h2{
+  color:var(--purple-dark);
+  font-size:clamp(23px,2.2vw,27px);
+  border-bottom:1px solid var(--border);
+  padding-bottom:12px;
+}
+.lesson h3{
+  color:var(--purple-dark);
+  font-size:21px;
+  margin-top:25px;
+}
+.lesson p,.lesson li{
+  font-size:17px;
+  line-height:2.15;
+}
+.lesson strong,.lesson b{
+  color:var(--purple-dark);
+  font-weight:700;
+}
+.lesson mark{
+  color:var(--purple-dark);
+  background:#eee8fb;
+  padding:0 .2em;
+  border-radius:3px;
+}
+.lesson a{
+  color:var(--purple-dark);
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+}
+.note{
+  background:#f7f4fc;
+  border-right:3px solid var(--purple);
+  border-radius:5px;
+  padding:12px 15px;
+}
+.empty-note{
+  background:#faf9fc;
+  border-right:2px solid #d8d0e8;
+  border-radius:4px;
+}
+.code-box{
+  border-radius:7px;
+  background:#24212b;
+  padding:48px 18px 18px;
+}
+.code-box code{font-size:14px}
+.copy-btn{
+  background:var(--purple-dark);
+  border:1px solid var(--purple-dark);
+  border-radius:5px;
+}
+.copy-btn:hover{background:var(--purple)}
+.lesson table{font-size:15px}
+.lesson th,.lesson td{padding:11px 12px}
+.lesson th{
+  background:#f5f2fa;
+  color:var(--purple-dark);
+}
+.footer{color:var(--muted)}
+a:focus-visible,button:focus-visible{
+  outline:2px solid var(--purple);
+  outline-offset:3px;
+}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .toc{position:static;max-height:380px;order:-1}
+}
+@media(max-width:520px){
+  body{font-size:15px}
+  .layout{padding:0 10px;margin:12px auto;gap:12px}
+  .site-header{padding:20px 15px}
+  .content{padding:18px}
+  .toc{padding:13px}
+  .lesson h2{font-size:22px}
+  .lesson h3{font-size:19px}
+  .lesson p,.lesson li{font-size:16px;line-height:2.05}
+  .lesson table{font-size:13px}
+  .lesson th,.lesson td{padding:8px}
+}
+
+
+/* تم نهایی: سبز مینیمال؛ بنفش فقط برای تأکیدهای معنایی */
+:root{
+  --green:#16834a;
+  --green-dark:#10683a;
+  --green-soft:#edf6f0;
+  --purple:#7652c8;
+  --purple-soft:#f3effb;
+  --bg:#f7f9f7;
+  --text:#252b27;
+  --muted:#707a73;
+  --border:#e5ebe6;
+  --white:#fff;
+}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-size:16px;
+  line-height:2.05;
+}
+.site-header{
+  background:#fff;
+  color:var(--text);
+  border-bottom:2px solid var(--green);
+  padding:24px 20px;
+}
+.site-header h1{
+  color:var(--green-dark);
+  font-size:clamp(25px,3vw,35px);
+}
+.site-header p{color:var(--muted)}
+.layout{
+  max-width:1320px;
+  margin:22px auto;
+  grid-template-columns:minmax(0,1fr) 315px;
+  gap:18px;
+}
+.content,.toc{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:8px;
+  box-shadow:none;
+}
+.content{padding:clamp(20px,3vw,40px)}
+.toc{padding:16px}
+.toc h2{
+  color:var(--green-dark);
+  font-size:19px;
+}
+.toc-link{
+  padding:7px 9px;
+  border-radius:4px;
+  font-size:14px;
+  color:#414a44;
+}
+.toc-link span{color:var(--green);font-weight:700}
+.toc-link:hover,.toc-link.active{
+  background:var(--green-soft);
+  color:var(--green-dark);
+}
+.lesson{
+  padding-bottom:28px;
+  margin-bottom:28px;
+  border-bottom:1px solid var(--border);
+}
+.lesson h2{
+  color:var(--green-dark);
+  font-size:clamp(23px,2.2vw,27px);
+  border-bottom:1px solid var(--border);
+  padding-bottom:12px;
+}
+.lesson h3{
+  color:var(--green);
+  font-size:21px;
+  margin-top:25px;
+}
+.lesson p,.lesson li{
+  font-size:17px;
+  line-height:2.15;
+}
+/* بنفش فقط برای واژه‌ها و عبارت‌هایی که در متن با تأکید مشخص شده‌اند */
+.lesson strong,.lesson b{
+  color:var(--purple);
+  font-weight:700;
+}
+.lesson mark{
+  color:var(--purple);
+  background:var(--purple-soft);
+  padding:0 .2em;
+  border-radius:3px;
+}
+/* لینک‌ها، تیترها و اجزای رابط کاربری سبز باقی می‌مانند */
+.lesson a{
+  color:var(--green-dark);
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+}
+.note{
+  background:#f1f7f3;
+  border-right:3px solid var(--green);
+  border-radius:5px;
+  padding:12px 15px;
+  color:var(--text);
+}
+.note strong,.note b{color:var(--purple)}
+.empty-note{
+  background:#f8faf8;
+  border-right:2px solid #cbdccf;
+  border-radius:4px;
+}
+.code-box{
+  border-radius:6px;
+  background:#17231c;
+  padding:48px 18px 18px;
+}
+.code-box code{font-size:14px}
+.copy-btn{
+  background:var(--green-dark);
+  border:1px solid var(--green-dark);
+  border-radius:4px;
+}
+.copy-btn:hover{background:var(--green)}
+.lesson table{font-size:15px}
+.lesson th,.lesson td{padding:11px 12px}
+.lesson th{
+  background:var(--green-soft);
+  color:var(--green-dark);
+}
+.footer{color:var(--muted)}
+a:focus-visible,button:focus-visible{
+  outline:2px solid var(--green);
+  outline-offset:3px;
+}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .toc{position:static;max-height:380px;order:-1}
+}
+@media(max-width:520px){
+  body{font-size:15px}
+  .layout{padding:0 10px;margin:12px auto;gap:12px}
+  .site-header{padding:20px 15px}
+  .content{padding:18px}
+  .toc{padding:13px}
+  .lesson h2{font-size:22px}
+  .lesson h3{font-size:19px}
+  .lesson p,.lesson li{font-size:16px;line-height:2.05}
+  .lesson table{font-size:13px}
+  .lesson th,.lesson td{padding:8px}
+}
+
+
+/* تأکید آموزشی: بنفش فقط برای اصطلاحات و واژه‌های کلیدی داخل متن */
+.lesson .key-term{
+  color:#7652c8;
+  font-weight:700;
+  background:transparent;
+}
+.lesson strong,
+.lesson b{
+  color:#7652c8;
+}
+
+.practice-workshop{margin:28px 0;padding:18px;border:1px solid #dce9df;border-right:4px solid #7652c8;border-radius:10px;background:#fbfdfb}.practice-workshop>h3{margin-top:0;color:#245b3a}.practice-workshop h4{font-size:16px;color:#315d42;margin:20px 0 8px}.practice-workshop p{line-height:2}.practice-workshop .practice-result{background:#f2f7f3;border-right:3px solid #16834a;padding:10px 13px;border-radius:7px}.practice-workshop .task-list{padding-right:24px}.practice-workshop .task-list li{margin:7px 0;line-height:1.9}.practice-workshop .self-check{list-style:none;padding-right:0}.practice-workshop .self-check li{position:relative;padding-right:25px;margin:6px 0}.practice-workshop .self-check li:before{content:"□";position:absolute;right:0;color:#7652c8;font-weight:700}.practice-workshop .challenge-box{background:#f6f2ff;border-right:3px solid #7652c8;padding:11px 14px;border-radius:7px;margin:14px 0}
+
+/* نوار هشدار قرمز */
+.alert-banner {
+  background: #c62828;
+  color: #fff;
+  text-align: center;
+  padding: 12px 16px;
+  font-size: 15px;
+  line-height: 1.7;
+  border-radius: 0 0 8px 8px;
+  margin: 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+.alert-banner-wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+@media (max-width: 520px) {
+  .alert-banner {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+  .alert-banner-wrap {
+    padding: 0 10px;
+  }
+}
+.home-link {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--green-dark);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+.home-link:hover {
+  text-decoration: underline;
+}
+.toc-link.active {
+  background: var(--green-soft);
+  color: var(--green-dark);
+}
+.example-output {
+  background: #f2f7f3;
+  border-right: 3px solid #16834a;
+  padding: 12px 15px;
+  border-radius: 7px;
+  margin: 14px 0;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+
+
+
+
+.lesson-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  margin: 18px 0 22px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.lesson-nav.top {
+  margin-top: 8px;
+  border-top: none;
+}
+.lesson-nav.bottom {
+  margin-bottom: 8px;
+  border-bottom: none;
+}
+.nav-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1.6;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  border: 1px solid #cfe3d6;
+  max-width: 48%;
+}
+.nav-btn:hover {
+  background: #e0f0e6;
+}
+.nav-btn.next {
+  margin-right: auto;
+  text-align: left;
+}
+.nav-btn.prev {
+  text-align: right;
+}
+.nav-btn.disabled {
+  opacity: 0.45;
+  pointer-events: none;
+  background: #f3f5f3;
+  color: #888;
+}
+.home-link {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--green-dark);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+.home-link:hover { text-decoration: underline; }
+@media (max-width: 520px) {
+  .nav-btn { max-width: 100%; width: 100%; text-align: center !important; }
+  .lesson-nav { flex-direction: column; }
+}
+
+</style>
+</head>
+<body>
+<div class="alert-banner-wrap">
+<div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
+</div>
+<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<div class="layout">
+<main class="content">
+<a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-76.html">→ درس قبلی: ویژگی start</a><a class="nav-btn next" href="lesson-78.html">درس بعدی: لینک‌های متن HTML ←</a></div>
+<section class="lesson" data-title="لیست‌های تعریف HTML" id="lesson-77"><h2>77. لیست‌های تعریف HTML</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-76.html">→ درس قبلی: ویژگی start</a><a class="nav-btn next" href="lesson-78.html">درس بعدی: لینک‌های متن HTML ←</a></div>
+</main>
+<aside aria-label="فهرست مطالب" class="toc">
+<h2>فهرست مطالب کتاب آموزش HTML</h2>
+<nav class="toc-links">
+<a class="toc-link" href="lesson-01.html"><span>1.</span> آموزش مقدمات HTML</a>
+<a class="toc-link" href="lesson-02.html"><span>2.</span> پیش‌نیازها</a>
+<a class="toc-link" href="lesson-03.html"><span>3.</span> مروری بر HTML</a>
+<a class="toc-link" href="lesson-04.html"><span>4.</span> HTML چیست؟</a>
+<a class="toc-link" href="lesson-05.html"><span>5.</span> داکیومنت پایه HTML</a>
+<a class="toc-link" href="lesson-06.html"><span>6.</span> برچسب‌های HTML</a>
+<a class="toc-link" href="lesson-07.html"><span>7.</span> ساختار داکیومنت HTML</a>
+<a class="toc-link" href="lesson-08.html"><span>8.</span> برچسب &lt;!DOCTYPE&gt;</a>
+<a class="toc-link" href="lesson-09.html"><span>9.</span> برچسب‌های پایه‌ای در HTML</a>
+<a class="toc-link" href="lesson-10.html"><span>10.</span> برچسب‌های تیتر</a>
+<a class="toc-link" href="lesson-11.html"><span>11.</span> برچسب پاراگراف</a>
+<a class="toc-link" href="lesson-12.html"><span>12.</span> برچسب شکست لینک</a>
+<a class="toc-link" href="lesson-13.html"><span>13.</span> مرکزگذاری متن</a>
+<a class="toc-link" href="lesson-14.html"><span>14.</span> خطوط افقی</a>
+<a class="toc-link" href="lesson-15.html"><span>15.</span> حفظ طراحی</a>
+<a class="toc-link" href="lesson-16.html"><span>16.</span> فضاهای غیرشکست</a>
+<a class="toc-link" href="lesson-17.html"><span>17.</span> آموزش عناصر در HTML</a>
+<a class="toc-link" href="lesson-18.html"><span>18.</span> برچسب HTML در مقابل عنصر</a>
+<a class="toc-link" href="lesson-19.html"><span>19.</span> عناصر تو در توی HTML</a>
+<a class="toc-link" href="lesson-20.html"><span>20.</span> ویژگی‌های زبان HTML</a>
+<a class="toc-link" href="lesson-21.html"><span>21.</span> ویژگی‌های اصلی</a>
+<a class="toc-link" href="lesson-22.html"><span>22.</span> ویژگی title</a>
+<a class="toc-link" href="lesson-23.html"><span>23.</span> ویژگی class</a>
+<a class="toc-link" href="lesson-24.html"><span>24.</span> ویژگی style</a>
+<a class="toc-link" href="lesson-25.html"><span>25.</span> درونی کردن ویژگی‌ها</a>
+<a class="toc-link" href="lesson-26.html"><span>26.</span> ویژگی dir</a>
+<a class="toc-link" href="lesson-27.html"><span>27.</span> ویژگی xml:lang</a>
+<a class="toc-link" href="lesson-28.html"><span>28.</span> ویژگی‌های عمومی</a>
+<a class="toc-link" href="lesson-29.html"><span>29.</span> قالب‌بندی صفحات HTML</a>
+<a class="toc-link" href="lesson-30.html"><span>30.</span> بولد کردن متن</a>
+<a class="toc-link" href="lesson-31.html"><span>31.</span> ایتالیک کردن متن</a>
+<a class="toc-link" href="lesson-32.html"><span>32.</span> آندرلاین کردن متن</a>
+<a class="toc-link" href="lesson-33.html"><span>33.</span> خط کشیدن روی متن</a>
+<a class="toc-link" href="lesson-34.html"><span>34.</span> فونت monospaced</a>
+<a class="toc-link" href="lesson-35.html"><span>35.</span> متن superscript (چاپ شده در بالا)</a>
+<a class="toc-link" href="lesson-36.html"><span>36.</span> متن subscript (چاپ شده در زیر)</a>
+<a class="toc-link" href="lesson-37.html"><span>37.</span> متن مندرج</a>
+<a class="toc-link" href="lesson-38.html"><span>38.</span> متن حذف شده</a>
+<a class="toc-link" href="lesson-39.html"><span>39.</span> متن بزرگ‌تر</a>
+<a class="toc-link" href="lesson-40.html"><span>40.</span> متن کوچک‌تر</a>
+<a class="toc-link" href="lesson-41.html"><span>41.</span> گروه‌بندی محتوا</a>
+<a class="toc-link" href="lesson-42.html"><span>42.</span> آموزش Meta Tag در HTML</a>
+<a class="toc-link" href="lesson-43.html"><span>43.</span> افزودن برچسب‌های متا به داکیومنت‌ها</a>
+<a class="toc-link" href="lesson-44.html"><span>44.</span> مشخص کردن کلمات کلیدی</a>
+<a class="toc-link" href="lesson-45.html"><span>45.</span> توصیف داکیومنت</a>
+<a class="toc-link" href="lesson-46.html"><span>46.</span> بازبینی تاریخ داکیومنت</a>
+<a class="toc-link" href="lesson-47.html"><span>47.</span> تازه‌سازی داکیومنت</a>
+<a class="toc-link" href="lesson-48.html"><span>48.</span> Redirect کردن صفحه</a>
+<a class="toc-link" href="lesson-49.html"><span>49.</span> تنظیم cookies</a>
+<a class="toc-link" href="lesson-50.html"><span>50.</span> تنظیم نام نگارنده</a>
+<a class="toc-link" href="lesson-51.html"><span>51.</span> تعیین تنظیم کاراکتر</a>
+<a class="toc-link" href="lesson-52.html"><span>52.</span> آموزش استفاده از comment در HTML</a>
+<a class="toc-link" href="lesson-53.html"><span>53.</span> کامنت‌های معتبر در مقابل کامنت‌های نامعتبر</a>
+<a class="toc-link" href="lesson-54.html"><span>54.</span> کامنت‌های چندخطی</a>
+<a class="toc-link" href="lesson-55.html"><span>55.</span> کامنت‌های شرطی</a>
+<a class="toc-link" href="lesson-56.html"><span>56.</span> استفاده از برچسب کامنت</a>
+<a class="toc-link" href="lesson-57.html"><span>57.</span> کد اسکریپت کامنت</a>
+<a class="toc-link" href="lesson-58.html"><span>58.</span> کامنت صفحات طراحی</a>
+<a class="toc-link" href="lesson-59.html"><span>59.</span> وارد کردن تصاویر در صفحات HTML</a>
+<a class="toc-link" href="lesson-60.html"><span>60.</span> تنظیم موقعیت تصویر</a>
+<a class="toc-link" href="lesson-61.html"><span>61.</span> تنظیم طول و عرض تصویر</a>
+<a class="toc-link" href="lesson-62.html"><span>62.</span> تنظیم حاشیه تصویر</a>
+<a class="toc-link" href="lesson-63.html"><span>63.</span> تنظیم هم‌ترازی تصویر</a>
+<a class="toc-link" href="lesson-64.html"><span>64.</span> آموزش Table در HTML</a>
+<a class="toc-link" href="lesson-65.html"><span>65.</span> تیتر جدول</a>
+<a class="toc-link" href="lesson-66.html"><span>66.</span> ویژگی‌های cellpadding و cellspacing</a>
+<a class="toc-link" href="lesson-67.html"><span>67.</span> ویژگی‌های colspan و rowspan</a>
+<a class="toc-link" href="lesson-68.html"><span>68.</span> پس‌زمینه جدول</a>
+<a class="toc-link" href="lesson-69.html"><span>69.</span> طول و عرض جدول</a>
+<a class="toc-link" href="lesson-70.html"><span>70.</span> تیتر، بدنه و پاورقی جدول</a>
+<a class="toc-link" href="lesson-71.html"><span>71.</span> جدول‌های تو در تو</a>
+<a class="toc-link" href="lesson-72.html"><span>72.</span> آموزش List</a>
+<a class="toc-link" href="lesson-73.html"><span>73.</span> لیست‌های بدون ترتیب HTML</a>
+<a class="toc-link" href="lesson-74.html"><span>74.</span> ویژگی type</a>
+<a class="toc-link" href="lesson-75.html"><span>75.</span> لیست‌های منظم HTML</a>
+<a class="toc-link" href="lesson-76.html"><span>76.</span> ویژگی start</a>
+<a class="toc-link active" href="lesson-77.html"><span>77.</span> لیست‌های تعریف HTML</a>
+<a class="toc-link" href="lesson-78.html"><span>78.</span> لینک‌های متن HTML</a>
+<a class="toc-link" href="lesson-79.html"><span>79.</span> لینک کردن داکیومنت‌ها</a>
+<a class="toc-link" href="lesson-80.html"><span>80.</span> ویژگی target</a>
+<a class="toc-link" href="lesson-81.html"><span>81.</span> استفاده از مسیر پایه</a>
+<a class="toc-link" href="lesson-82.html"><span>82.</span> لینک شدن به بخشی از صفحه</a>
+<a class="toc-link" href="lesson-83.html"><span>83.</span> تنظیم رنگ‌های لینک</a>
+<a class="toc-link" href="lesson-84.html"><span>84.</span> HTML tahlildadeh</a>
+<a class="toc-link" href="lesson-85.html"><span>85.</span> دانلود کردن لینک‌ها</a>
+<a class="toc-link" href="lesson-86.html"><span>86.</span> Download PDF File</a>
+<a class="toc-link" href="lesson-87.html"><span>87.</span> آموزش Image Link</a>
+<a class="toc-link" href="lesson-88.html"><span>88.</span> تصاویر حساس به ماوس</a>
+<a class="toc-link" href="lesson-89.html"><span>89.</span> سیستم مختصات</a>
+<a class="toc-link" href="lesson-90.html"><span>90.</span> لینک ایمیل HTML</a>
+<a class="toc-link" href="lesson-91.html"><span>91.</span> برچسب HTML Email</a>
+<a class="toc-link" href="lesson-92.html"><span>92.</span> تنظیمات پیش‌فرض</a>
+<a class="toc-link" href="lesson-93.html"><span>93.</span> آموزش HTML Layout</a>
+<a class="toc-link" href="lesson-94.html"><span>94.</span> HTML Layout – استفاده از جدول‌ها</a>
+<a class="toc-link" href="lesson-95.html"><span>95.</span> Layout چند ستونی – استفاده از جدول‌ها</a>
+<a class="toc-link" href="lesson-96.html"><span>96.</span> Layoutهای HTML – استفاده از DIV و Span</a>
+<a class="toc-link" href="lesson-97.html"><span>97.</span> آموزش Iframes</a>
+<a class="toc-link" href="lesson-98.html"><span>98.</span> ویژگی‌های برچسب &lt;iframe&gt;</a>
+<a class="toc-link" href="lesson-99.html"><span>99.</span> background در HTML</a>
+<a class="toc-link" href="lesson-100.html"><span>100.</span> زمینه HTML با رنگ‌ها</a>
+<a class="toc-link" href="lesson-101.html"><span>101.</span> زمینه HTML با تصاویر</a>
+<a class="toc-link" href="lesson-102.html"><span>102.</span> زمینه‌های طرح‌دار و شفاف</a>
+<a class="toc-link" href="lesson-103.html"><span>103.</span> رنگ‌های HTML</a>
+<a class="toc-link" href="lesson-104.html"><span>104.</span> روش‌های کدگذاری رنگ HTML</a>
+<a class="toc-link" href="lesson-105.html"><span>105.</span> رنگ‌های HTML – نام رنگ</a>
+<a class="toc-link" href="lesson-106.html"><span>106.</span> 16 رنگ استاندارد W3C</a>
+<a class="toc-link" href="lesson-107.html"><span>107.</span> رنگ‌های HTML – کدهای Hex</a>
+<a class="toc-link" href="lesson-108.html"><span>108.</span> رنگ‌های HTML – مقادیر RGB</a>
+<a class="toc-link" href="lesson-109.html"><span>109.</span> فونت‌ها</a>
+<a class="toc-link" href="lesson-110.html"><span>110.</span> تنظیم اندازه فونت</a>
+<a class="toc-link" href="lesson-111.html"><span>111.</span> تنظیم ظاهر فونت</a>
+<a class="toc-link" href="lesson-112.html"><span>112.</span> تعیین ظاهر فونت جایگزین</a>
+<a class="toc-link" href="lesson-113.html"><span>113.</span> تنظیم رنگ فونت</a>
+<a class="toc-link" href="lesson-114.html"><span>114.</span> عنصر &lt;basefont&gt;</a>
+<a class="toc-link" href="lesson-115.html"><span>115.</span> فرم‌های HTML</a>
+<a class="toc-link" href="lesson-116.html"><span>116.</span> ویژگی‌های فرم</a>
+<a class="toc-link" href="lesson-117.html"><span>117.</span> کنترل‌های فرم HTML</a>
+<a class="toc-link" href="lesson-118.html"><span>118.</span> کنترل‌های ورودی متن</a>
+<a class="toc-link" href="lesson-119.html"><span>119.</span> کنترل‌های ورودی تک‌خطی</a>
+<a class="toc-link" href="lesson-120.html"><span>120.</span> کنترل‌های پسورد ورودی</a>
+<a class="toc-link" href="lesson-121.html"><span>121.</span> کنترل‌های متن ورودی چندخطی</a>
+<a class="toc-link" href="lesson-122.html"><span>122.</span> کنترل چک‌باکس</a>
+<a class="toc-link" href="lesson-123.html"><span>123.</span> کنترل دکمه رادیو</a>
+<a class="toc-link" href="lesson-124.html"><span>124.</span> کنترل Select Box</a>
+<a class="toc-link" href="lesson-125.html"><span>125.</span> فایل آپلود باکس</a>
+<a class="toc-link" href="lesson-126.html"><span>126.</span> کنترل‌های دکمه</a>
+<a class="toc-link" href="lesson-127.html"><span>127.</span> کنترل‌های مخفی‌شده فرم</a>
+<a class="toc-link" href="lesson-128.html"><span>128.</span> آموزش چندرسانه‌ای در HTML</a>
+<a class="toc-link" href="lesson-129.html"><span>129.</span> ویژگی‌های برچسب &lt;embed&gt;</a>
+<a class="toc-link" href="lesson-130.html"><span>130.</span> انواع ویدیوهای پشتیبانی‌شده</a>
+<a class="toc-link" href="lesson-131.html"><span>131.</span> صدای زمینه</a>
+<a class="toc-link" href="lesson-132.html"><span>132.</span> آموزش HTML Marquee</a>
+<a class="toc-link" href="lesson-133.html"><span>133.</span> سربرگ HTML</a>
+<a class="toc-link" href="lesson-134.html"><span>134.</span> برچسب &lt;title&gt; در HTML</a>
+<a class="toc-link" href="lesson-135.html"><span>135.</span> برچسب &lt;meta&gt; در HTML</a>
+<a class="toc-link" href="lesson-136.html"><span>136.</span> برچسب &lt;base&gt; در HTML</a>
+<a class="toc-link" href="lesson-137.html"><span>137.</span> برچسب &lt;link&gt; در HTML</a>
+<a class="toc-link" href="lesson-138.html"><span>138.</span> برچسب &lt;style&gt; در HTML</a>
+<a class="toc-link" href="lesson-139.html"><span>139.</span> برچسب &lt;script&gt; در HTML</a>
+<a class="toc-link" href="lesson-140.html"><span>140.</span> آموزش Cascading Style Sheet</a>
+<a class="toc-link" href="lesson-141.html"><span>141.</span> Style Sheet خارجی</a>
+<a class="toc-link" href="lesson-142.html"><span>142.</span> Style Sheet داخلی</a>
+<a class="toc-link" href="lesson-143.html"><span>143.</span> Inline Style Sheet</a>
+<a class="toc-link" href="lesson-144.html"><span>144.</span> آموزش JavaScript</a>
+<a class="toc-link" href="lesson-145.html"><span>145.</span> جاوااسکریپت خارجی</a>
+<a class="toc-link" href="lesson-146.html"><span>146.</span> جاوااسکریپت درونی</a>
+<a class="toc-link" href="lesson-147.html"><span>147.</span> گردانندگان رویدادها (EventHandler)</a>
+<a class="toc-link" href="lesson-148.html"><span>148.</span> مخفی کردن اسکریپت‌ها از مرورگرهای قدیمی</a>
+<a class="toc-link" href="lesson-149.html"><span>149.</span> عنصر &lt;noscript&gt;</a>
+</nav>
+</aside>
+</div>
+<footer class="footer">MCD Code Up</footer>
+<script>
+document.querySelectorAll('.copy-btn').forEach(button => {
+  button.addEventListener('click', async () => {
+    const code = button.parentElement.querySelector('code').innerText;
+    try {
+      await navigator.clipboard.writeText(code);
+      button.textContent = 'کپی شد';
+      setTimeout(() => button.textContent = 'کپی کد', 1500);
+    } catch (error) {
+      button.textContent = 'کپی ناموفق';
+    }
+  });
+});
+</script>
+</body>
+</html>

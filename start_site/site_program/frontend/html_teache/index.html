@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرفی HTML</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f3d2e 0%, #1a5c40 50%, #0d3326 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e8f5e9;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(129, 199, 132, 0.3);
+            border-radius: 20px;
+            padding: 48px 40px;
+            max-width: 520px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(145deg, #4caf50, #2e7d32);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 28px;
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #a5d6a7;
+        }
+
+        p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #c8e6c9;
+            margin-bottom: 32px;
+        }
+
+        .redirect-info {
+            font-size: 0.9rem;
+            color: #81c784;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(129, 199, 132, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #66bb6a, #43a047);
+            border-radius: 4px;
+            transition: width 0.1s linear;
+        }
+
+        .countdown {
+            font-size: 0.85rem;
+            color: #a5d6a7;
+            opacity: 0.8;
+        }
+
+        a {
+            color: #81c784;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        a:hover {
+            border-bottom-color: #81c784;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">H</div>
+        <h1>معرفی HTML</h1>
+        <p>
+            HTML زبان نشانه‌گذاری استاندارد برای ساخت صفحات وب است.
+            با استفاده از تگ‌ها، ساختار و محتوای سایت را تعریف می‌کنیم
+            و پایه هر اپلیکیشن و وب‌سایت مدرن را تشکیل می‌دهد.
+        </p>
+
+        <div class="redirect-info">در حال انتقال به درس اول...</div>
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+        <div class="countdown">انتقال خودکار تا <span id="seconds">4</span> ثانیه</div>
+        <p style="margin-top: 20px; font-size: 0.85rem;">
+            اگر منتقل نشدید، <a href="lesson-01.html">اینجا کلیک کنید</a>
+        </p>
+    </div>
+
+    <script>
+        let seconds = 4;
+        const secondsEl = document.getElementById('seconds');
+        const progressEl = document.getElementById('progress');
+        const totalTime = 4000;
+        const start = Date.now();
+
+        const timer = setInterval(() => {
+            const elapsed = Date.now() - start;
+            const remaining = Math.max(0, Math.ceil((totalTime - elapsed) / 1000));
+            secondsEl.textContent = remaining;
+            progressEl.style.width = Math.min(100, (elapsed / totalTime) * 100) + '%';
+
+            if (elapsed >= totalTime) {
+                clearInterval(timer);
+                window.location.href = 'lesson-01.html';
+            }
+        }, 50);
+    </script>
+</body>
+</html>

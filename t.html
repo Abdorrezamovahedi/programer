@@ -1,0 +1,104 @@
+<section class="lesson" data-title="مرکزگذاری متن" id="lesson-13">
+<h2>13. مرکزگذاری متن</h2>
+
+<!-- ========== متن اصلی نویسنده (بدون هیچ تغییری) ========== -->
+<p>مرکزگذاری متن</p>
+
+<p>با استفاده از برچسب <span class="key-term">&lt;center&gt;</span> می‌توانید هر محتوایی را در <span class="key-term">مرکز صفحه</span> یا در مرکز هر <span class="key-term">سلول</span> از یک <span class="key-term">جدول</span> قرار دهید.</p>
+
+<p>مثال:</p>
+
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Centring Content Example&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;p&gt;This text is not in the center.&lt;/p&gt;
+    &lt;center&gt;
+        &lt;p&gt;This text is in the center.&lt;/p&gt;
+    &lt;/center&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<p>مثال بالا نتیجه زیر را تولید خواهد کرد:</p>
+
+<div class="example-output">This text is not in the center.
+
+This text is in the center.</div>
+<!-- ========== پایان متن اصلی نویسنده ========== -->
+
+
+<!-- ========== بخش‌های تکمیلی آموزشی ========== -->
+
+<h3>توضیح تکمیلی: عنصر center چیست؟</h3>
+<p>
+عنصر <span class="key-term">&lt;center&gt;</span> یک عنصر قدیمی در HTML است که برای قرار دادن محتوای داخل خود در وسط افقی صفحه یا ظرف والد استفاده می‌شد. هر چیزی که بین برچسب باز و بسته <span class="key-term">center</span> قرار بگیرد، معمولاً در مرکز نمایش داده می‌شود.
+</p>
+
+<h3>نکته مهم درباره وضعیت فعلی این عنصر</h3>
+<div class="note">
+<strong>توجه:</strong> عنصر <span class="key-term">&lt;center&gt;</span> در استاندارد <span class="key-term">HTML5</span> منسوخ (<span class="key-term">Obsolete</span>) اعلام شده است. یعنی مرورگرها هنوز ممکن است آن را نمایش دهند، اما استفاده از آن در پروژه‌های جدید توصیه نمی‌شود. دلیل اصلی این است که کنترل ظاهر و چیدمان باید با <span class="key-term">CSS</span> انجام شود، نه با عناصر HTML.
+</div>
+
+<h3>روش مدرن و صحیح مرکزگذاری در HTML5</h3>
+<p>
+در صفحات امروزی، برای مرکز قرار دادن متن یا عناصر، از <span class="key-term">CSS</span> استفاده می‌کنیم. دو روش رایج عبارتند از:
+</p>
+
+<ul>
+<li><span class="key-term">text-align: center</span> — برای مرکز کردن محتوای متنی داخل یک عنصر</li>
+<li><span class="key-term">margin: 0 auto</span> — برای مرکز کردن خود یک جعبه (با عرض مشخص)</li>
+</ul>
+
+<h4>مثال ۱: مرکز کردن متن با CSS</h4>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p style="text-align: center;"&gt;
+    این متن با استفاده از CSS در مرکز قرار گرفته است.
+&lt;/p&gt;</code></pre>
+
+<h4>مثال ۲: مرکز کردن یک جعبه</h4>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;div style="width: 300px; margin: 0 auto; background: #f0f0f0; padding: 15px;"&gt;
+    این جعبه در مرکز صفحه قرار دارد.
+&lt;/div&gt;</code></pre>
+
+<h3>تفاوت مهم: center در مقابل text-align</h3>
+<table>
+<thead>
+<tr>
+<th>روش</th>
+<th>کاربرد اصلی</th>
+<th>وضعیت در HTML5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;center&gt;</code></td>
+<td>مرکز کردن محتوا با عنصر HTML</td>
+<td>منسوخ (Obsolete)</td>
+</tr>
+<tr>
+<td><code>text-align: center</code></td>
+<td>مرکز کردن متن داخل یک عنصر</td>
+<td>روش استاندارد و توصیه‌شده</td>
+</tr>
+<tr>
+<td><code>margin: 0 auto</code></td>
+<td>مرکز کردن خود جعبه در فضای والد</td>
+<td>روش استاندارد برای چیدمان</td>
+</tr>
+</tbody>
+</table>
+
+<h3>اشتباهات رایج مبتدیان</h3>
+<ul>
+<li>استفاده از <span class="key-term">&lt;center&gt;</span> در پروژه‌های جدید به‌جای CSS</li>
+<li>تصور اینکه <span class="key-term">text-align: center</span> خود عنصر را وسط صفحه می‌آورد (در حالی که فقط محتوای داخل آن را وسط می‌کند)</li>
+<li>فراموش کردن تعیین عرض برای عنصری که می‌خواهند با <code>margin: 0 auto</code> مرکز شود</li>
+</ul>
+
+<h3>جمع‌بندی تکمیلی</h3>
+<p>
+عنصر <span class="key-term">&lt;center&gt;</span> در گذشته برای مرکزگذاری استفاده می‌شد و هنوز در برخی مرورگرها کار می‌کند، اما در استانداردهای امروزی منسوخ شده است. برای مرکز کردن متن و عناصر در صفحات وب جدید، باید از ویژگی‌های <span class="key-term">CSS</span> مانند <span class="key-term">text-align</span> و <span class="key-term">margin</span> استفاده کنید.
+</p>
+
+</section>
