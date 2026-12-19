@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
+<meta content="کاربرد ویژگی title در HTML را با مثال بیاموزید و تفاوت آن را با متن قابل مشاهده، alt تصویر و نام دسترس‌پذیر iframe بشناسید." name="description"/>
 <title>22. ویژگی title | MCD Code Up</title>
 <style>
 
@@ -486,7 +486,35 @@ a:focus-visible,button:focus-visible{
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-21.html">→ درس قبلی: ویژگی‌های اصلی</a><a class="nav-btn next" href="lesson-23.html">درس بعدی: ویژگی class ←</a></div>
-<section class="lesson" data-title="ویژگی title" id="lesson-22"><h2>22. ویژگی title</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-21.html">→ درس قبلی: ویژگی‌های اصلی</a><a class="nav-btn next" href="lesson-23.html">درس بعدی: ویژگی class ←</a></div>
+<section class="lesson" data-title="ویژگی title" id="lesson-22">
+<h2>22. ویژگی <code>title</code></h2>
+<p>ویژگی عمومی <code>title</code> متن توضیحیِ کوتاهی را به یک عنصر نسبت می‌دهد. در برخی مرورگرها این متن هنگام مکث نشانگر روی عنصر به شکل راهنمای کوچک دیده می‌شود، اما نمایش آن به دستگاه و مرورگر وابسته است؛ پس اطلاعات ضروری را فقط در <code>title</code> نگذارید.</p>
+<div class="note"><strong>اصل کاربردی:</strong> اگر خواننده برای انجام کار به یک توضیح نیاز دارد، آن توضیح را آشکارا در متن صفحه قرار دهید. <code>title</code> را فقط برای اطلاعات تکمیلی و غیرضروری به کار ببرید.</div>
+<h3>یک راهنمای کوتاه برای پیوند</h3>
+<p>می‌توانید برای توضیح بیشترِ یک پیوند از <code>title</code> استفاده کنید. متن خود پیوند همچنان باید به‌تنهایی مقصد یا کار آن را روشن کند.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;a href="hours.html" title="برنامهٔ کامل ساعت‌های کاری"&gt;
+  ساعت‌های کاری
+&lt;/a&gt;</code></pre>
+<p>متن «ساعت‌های کاری» باید برای کاربر کافی باشد. اگر جزئیات برنامه مهم است، آن را در صفحهٔ مقصد یا در متن کنار پیوند هم بیاورید؛ دسترسی به راهنمای <code>title</code> روی صفحهٔ لمسی یا با صفحه‌کلید همیشه راحت نیست.</p>
+<h3><code>title</code> جایگزین <code>alt</code> نیست</h3>
+<p>برای تصویر، ویژگی <code>alt</code> نقش متن جایگزین را دارد و باید هدف یا محتوای مهم تصویر را در بافت صفحه منتقل کند. افزودن <code>title</code> به تصویر، متن جایگزین درست نمی‌سازد. اگر تصویر صرفاً تزئینی است، معمولاً مقدار خالی <code>alt=""</code> به فناوری‌های کمکی می‌گوید که می‌توان از آن عبور کرد.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;img src="map.png" alt="نقشهٔ مسیر پیاده از ایستگاه تا کتابخانه"&gt;</code></pre>
+<h3>کاربرد مهم برای iframe</h3>
+<p>عنصر <code>iframe</code> یک سند دیگر را داخل صفحه نمایش می‌دهد. برای اینکه کاربر صفحه‌خوان بداند محتوای قاب چیست، یک عنوان توصیفی در ویژگی <code>title</code> بگذارید.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;iframe
+  src="schedule.html"
+  title="برنامهٔ هفتگی کلاس‌های کتابخانه"&gt;
+&lt;/iframe&gt;</code></pre>
+<p>عنوان باید محتوای قاب را توصیف کند، نه اینکه فقط بگوید «قاب» یا «صفحه». اگر چند iframe دارید، عنوان‌هایشان باید از هم قابل تشخیص باشد.</p>
+<h3>ویژگی title از والد به فرزند منتقل نمی‌شود</h3>
+<p>اگر عنصر والد <code>title</code> داشته باشد، در بعضی مرورگرها فرزندها ممکن است همان راهنما را به ارث ببرند؛ اما برای توضیح مستقل هر بخش به این رفتار تکیه نکنید. اگر خود یک عنصر راهنمای لازم دارد، آن را برای همان عنصر بنویسید و محتوای تکراری نسازید.</p>
+<h3>تمرین و پاسخ</h3>
+<p>برای یک تصویرِ نقشه که مسیر کتابخانه را نشان می‌دهد، آیا توضیح اصلی را در <code>title</code> می‌نویسید یا <code>alt</code>؟ برای یک iframe که برنامهٔ کلاس‌ها را نشان می‌دهد چه ویژگی‌ای کمک می‌کند محتوایش برای صفحه‌خوان روشن باشد؟</p>
+<div class="note"><strong>پاسخ:</strong> توضیح لازم برای فهم تصویر در <code>alt</code> قرار می‌گیرد؛ عنوان توصیفیِ iframe در ویژگی <code>title</code> نوشته می‌شود. هیچ‌کدام را با متن قابل مشاهده و ضروری صفحه جایگزین نکنید.</div>
+<h3>جمع‌بندی</h3>
+<ul><li><code>title</code> اطلاعات تکمیلیِ وابسته به عنصر است و ممکن است به صورت راهنمای شناور نمایش یابد.</li><li>برای تصویر، <code>alt</code> را درست بنویسید؛ <code>title</code> جای آن را نمی‌گیرد.</li><li>برای هر iframe عنوانی روشن و مخصوص محتوای آن تعیین کنید.</li></ul>
+<p>ویژگی‌ها را در <a href="lesson-21.html">درس قبل</a> مرور کنید و برای گروه‌بندی و انتخاب چند عنصر به <a href="lesson-23.html">درس بعد دربارهٔ class</a> بروید. مرجع تکمیلی: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/title" target="_blank" rel="noopener noreferrer">مستند ویژگی title در MDN</a>.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-21.html">→ درس قبلی: ویژگی‌های اصلی</a><a class="nav-btn next" href="lesson-23.html">درس بعدی: ویژگی class ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>
@@ -502,7 +530,7 @@ a:focus-visible,button:focus-visible{
 <a class="toc-link" href="lesson-09.html"><span>9.</span> برچسب‌های پایه‌ای در HTML</a>
 <a class="toc-link" href="lesson-10.html"><span>10.</span> برچسب‌های تیتر</a>
 <a class="toc-link" href="lesson-11.html"><span>11.</span> برچسب پاراگراف</a>
-<a class="toc-link" href="lesson-12.html"><span>12.</span> برچسب شکست لینک</a>
+<a class="toc-link" href="lesson-12.html"><span>12.</span> برچسب شکست خط</a>
 <a class="toc-link" href="lesson-13.html"><span>13.</span> مرکزگذاری متن</a>
 <a class="toc-link" href="lesson-14.html"><span>14.</span> خطوط افقی</a>
 <a class="toc-link" href="lesson-15.html"><span>15.</span> حفظ طراحی</a>
@@ -515,7 +543,7 @@ a:focus-visible,button:focus-visible{
 <a class="toc-link active" href="lesson-22.html"><span>22.</span> ویژگی title</a>
 <a class="toc-link" href="lesson-23.html"><span>23.</span> ویژگی class</a>
 <a class="toc-link" href="lesson-24.html"><span>24.</span> ویژگی style</a>
-<a class="toc-link" href="lesson-25.html"><span>25.</span> درونی کردن ویژگی‌ها</a>
+<a class="toc-link" href="lesson-25.html"><span>25.</span> ویژگی‌های بین‌المللی‌سازی HTML</a>
 <a class="toc-link" href="lesson-26.html"><span>26.</span> ویژگی dir</a>
 <a class="toc-link" href="lesson-27.html"><span>27.</span> ویژگی xml:lang</a>
 <a class="toc-link" href="lesson-28.html"><span>28.</span> ویژگی‌های عمومی</a>

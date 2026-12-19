@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
+<meta content="آشنایی با نقش HTML در ساختار و معنای صفحهٔ وب، فرق آن با CSS و JavaScript، و کاربرد عناصر معنایی با نمونه‌های ساده." name="description"/>
 <title>20. ویژگی‌های زبان HTML | MCD Code Up</title>
 <style>
 
@@ -486,7 +486,50 @@ a:focus-visible,button:focus-visible{
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-19.html">→ درس قبلی: عناصر تو در توی HTML</a><a class="nav-btn next" href="lesson-21.html">درس بعدی: ویژگی‌های اصلی ←</a></div>
-<section class="lesson" data-title="ویژگی‌های زبان HTML" id="lesson-20"><h2>20. ویژگی‌های زبان HTML</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-19.html">→ درس قبلی: عناصر تو در توی HTML</a><a class="nav-btn next" href="lesson-21.html">درس بعدی: ویژگی‌های اصلی ←</a></div>
+<section class="lesson" data-title="ویژگی‌های زبان HTML" id="lesson-20">
+<h2>20. ویژگی‌های زبان HTML</h2>
+<p><span class="key-term">HTML</span> زبان نشانه‌گذاری‌ای است که ساختار و معنای محتوای صفحهٔ وب را مشخص می‌کند. وقتی عنوان، پاراگراف، تصویر یا پیوند می‌سازید، به مرورگر می‌گویید هر بخش چه نقشی دارد. HTML به‌تنهایی زبان برنامه‌نویسی برای محاسبه و تصمیم‌گیری نیست؛ ظاهر صفحه معمولاً با CSS و رفتار تعاملی با JavaScript ساخته می‌شود.</p>
+<div class="note"><strong>تصویر ذهنی:</strong> HTML می‌گوید «این بخش عنوان است»، CSS می‌گوید «عنوان چگونه دیده شود» و JavaScript می‌تواند تعیین کند «پس از کلیک چه اتفاقی بیفتد».</div>
+<h3>سند HTML یک ساختار درختی دارد</h3>
+<p>هر سند از عناصری تشکیل شده که می‌توانند والد و فرزند یکدیگر باشند. مرورگر با خواندن سند، ساختاری به نام <span class="key-term">DOM</span> می‌سازد تا صفحه را نمایش دهد و ابزارهای دیگر بتوانند محتوایش را بشناسند.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;!doctype html&gt;
+&lt;html lang="fa" dir="rtl"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;کتاب‌فروشی محله&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;main&gt;
+      &lt;h1&gt;کتاب‌فروشی محله&lt;/h1&gt;
+      &lt;p&gt;کتاب‌های تازهٔ این هفته را ببینید.&lt;/p&gt;
+    &lt;/main&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>عنصر <code>head</code> اطلاعات مربوط به سند، مانند عنوان مرورگر و کدگذاری نویسه‌ها، را نگه می‌دارد. عنصر <code>body</code> محتوای اصلی قابل مشاهده را در بر می‌گیرد. جزئیات این اسکلت را در <a href="lesson-07.html">درس ساختار سند</a> مرور کنید.</p>
+<h3>HTML معنایی، نقش محتوا را روشن می‌کند</h3>
+<p>به‌جای انتخاب عنصر فقط بر اساس شکل ظاهری، عنصری را انتخاب کنید که معنای محتوا را منتقل می‌کند. برای نمونه، عنوان صفحه باید با عنصر عنوان نوشته شود، نه با یک پاراگراف که فقط با CSS بزرگ شده است. عنصرهایی مانند <code>main</code>، <code>nav</code> و <code>footer</code> نیز نقش بخش‌های صفحه را روشن می‌کنند.</p>
+<p>ساختار معنادار به مرورگر، فناوری‌های کمکی و ابزارهای پردازش محتوا سرنخ بهتری می‌دهد. این کار به‌تنهایی رتبهٔ جست‌وجو را تضمین نمی‌کند؛ مهم‌تر این است که محتوا برای خواننده روشن و درست سازمان‌دهی شده باشد.</p>
+<h3>HTML با دستگاه‌های مختلف کار می‌کند</h3>
+<p>یک فایل HTML متنی است و مرورگرهای وب آن را تفسیر می‌کنند. همین جدایی محتوا از ظاهر به شما اجازه می‌دهد همان ساختار را با CSS برای اندازه‌های مختلف صفحه نمایش دهید. با این حال، «در همه‌جا یکسان دیده می‌شود» به معنای یکسان‌بودن ظاهر پیش‌فرض نیست؛ مرورگرها ممکن است سبک‌های پیش‌فرض متفاوتی داشته باشند.</p>
+<h3>چه چیزهایی را HTML انجام نمی‌دهد؟</h3>
+<ul>
+<li>HTML به‌تنهایی رنگ و چیدمان دقیق طراحی را کنترل نمی‌کند؛ برای آن معمولاً از CSS استفاده می‌شود.</li>
+<li>HTML به‌تنهایی برنامهٔ تعاملی کامل نمی‌سازد؛ برای واکنش‌های پیچیده معمولاً JavaScript لازم است.</li>
+<li>وجود یک برچسب به‌تنهایی دسترس‌پذیری را تضمین نمی‌کند؛ باید عنصر درست، متن جایگزین و برچسب‌های لازم را هم انتخاب کرد.</li>
+</ul>
+<h3>تمرین: نقش هر فناوری را تشخیص دهید</h3>
+<p>در این نمونه، <code>h1</code> و <code>p</code> ساختار و نوع محتوا را مشخص می‌کنند. اگر بخواهید عنوان آبی شود، سراغ CSS می‌روید؛ اگر بخواهید با فشردن یک دکمه پیام نمایش داده شود، به رفتار JavaScript نیاز دارید.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;h1&gt;برنامهٔ امروز&lt;/h1&gt;
+&lt;p&gt;ساعت ۱۰ کتاب می‌خوانیم.&lt;/p&gt;</code></pre>
+<div class="note"><strong>خودآزمایی:</strong> کدام بخش مثال بالا به مرورگر می‌گوید متن، عنوان اصلی است؟ پاسخ: عنصر <code>h1</code>؛ رنگ و اندازهٔ پیش‌فرضش قابل تغییر با CSS است.</div>
+<h3>جمع‌بندی</h3>
+<ul>
+<li>HTML ساختار و معنای محتوا را مشخص می‌کند.</li>
+<li>CSS مسئول ارائه و ظاهر است و JavaScript رفتارهای برنامه‌وار را اضافه می‌کند.</li>
+<li>عنصر را بر پایهٔ معنای محتوا انتخاب کنید، نه صرفاً ظاهر پیش‌فرض آن.</li>
+</ul>
+<p>برای آشنایی دوباره با عناصر به <a href="lesson-17.html">درس ۱۷</a> برگردید و در <a href="lesson-21.html">درس بعد</a> با ویژگی‌ها و مقادیر آن‌ها آشنا شوید. منبع تکمیلی: <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content" target="_blank" rel="noopener noreferrer">راهنمای ساختاردهی محتوا در MDN</a>.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-19.html">→ درس قبلی: عناصر تو در توی HTML</a><a class="nav-btn next" href="lesson-21.html">درس بعدی: ویژگی‌های اصلی ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>
@@ -502,7 +545,7 @@ a:focus-visible,button:focus-visible{
 <a class="toc-link" href="lesson-09.html"><span>9.</span> برچسب‌های پایه‌ای در HTML</a>
 <a class="toc-link" href="lesson-10.html"><span>10.</span> برچسب‌های تیتر</a>
 <a class="toc-link" href="lesson-11.html"><span>11.</span> برچسب پاراگراف</a>
-<a class="toc-link" href="lesson-12.html"><span>12.</span> برچسب شکست لینک</a>
+<a class="toc-link" href="lesson-12.html"><span>12.</span> برچسب شکست خط</a>
 <a class="toc-link" href="lesson-13.html"><span>13.</span> مرکزگذاری متن</a>
 <a class="toc-link" href="lesson-14.html"><span>14.</span> خطوط افقی</a>
 <a class="toc-link" href="lesson-15.html"><span>15.</span> حفظ طراحی</a>
@@ -515,7 +558,7 @@ a:focus-visible,button:focus-visible{
 <a class="toc-link" href="lesson-22.html"><span>22.</span> ویژگی title</a>
 <a class="toc-link" href="lesson-23.html"><span>23.</span> ویژگی class</a>
 <a class="toc-link" href="lesson-24.html"><span>24.</span> ویژگی style</a>
-<a class="toc-link" href="lesson-25.html"><span>25.</span> درونی کردن ویژگی‌ها</a>
+<a class="toc-link" href="lesson-25.html"><span>25.</span> ویژگی‌های بین‌المللی‌سازی HTML</a>
 <a class="toc-link" href="lesson-26.html"><span>26.</span> ویژگی dir</a>
 <a class="toc-link" href="lesson-27.html"><span>27.</span> ویژگی xml:lang</a>
 <a class="toc-link" href="lesson-28.html"><span>28.</span> ویژگی‌های عمومی</a>

@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
+<meta content="یاد بگیرید عناصر HTML را درست درون هم قرار دهید، رابطهٔ والد و فرزند را بشناسید و خطاهای رایج تو‌در‌تویی را با نمونه‌کد اصلاح کنید." name="description"/>
 <title>19. عناصر تو در توی HTML | MCD Code Up</title>
 <style>
 
@@ -486,7 +486,59 @@ a:focus-visible,button:focus-visible{
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-18.html">→ درس قبلی: برچسب HTML در مقابل عنصر</a><a class="nav-btn next" href="lesson-20.html">درس بعدی: ویژگی‌های زبان HTML ←</a></div>
-<section class="lesson" data-title="عناصر تو در توی HTML" id="lesson-19"><h2>19. عناصر تو در توی HTML</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-18.html">→ درس قبلی: برچسب HTML در مقابل عنصر</a><a class="nav-btn next" href="lesson-20.html">درس بعدی: ویژگی‌های زبان HTML ←</a></div>
+<section class="lesson" data-title="عناصر تو در توی HTML" id="lesson-19">
+<h2>19. عناصر تو در توی HTML</h2>
+<p>وقتی یک عنصر HTML را داخل عنصر دیگری می‌نویسیم، می‌گوییم عناصر را <span class="key-term">تو در تو</span> قرار داده‌ایم. عنصر بیرونی نقش <span class="key-term">والد</span> و عنصر درونی نقش <span class="key-term">فرزند</span> دارد. این رابطه‌ها ساختار درختی صفحه را می‌سازند؛ بنابراین ترتیب باز و بسته شدن برچسب‌ها روی ساختار سند اثر می‌گذارد، نه فقط روی ظاهر آن.</p>
+<div class="note"><strong>هدف این درس:</strong> بتوانید از روی کد، والد و فرزند را تشخیص دهید، برچسب‌ها را به ترتیب درست ببندید و نمونه‌های تو در توی نامعتبر را اصلاح کنید.</div>
+<h3>والد، فرزند و خواهر‌وبرادر یعنی چه؟</h3>
+<p>در نمونهٔ زیر، عنصر <code>main</code> والد مستقیمِ <code>h1</code> و <code>p</code> است. عنصر <code>strong</code> داخل پاراگراف قرار دارد، پس فرزند آن پاراگراف است. دو عنصر <code>h1</code> و <code>p</code> والد مشترک دارند و در این ساختار خواهر‌وبرادر محسوب می‌شوند.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;main&gt;
+  &lt;h1&gt;معرفی کتابخانه&lt;/h1&gt;
+  &lt;p&gt;این صفحه دربارهٔ &lt;strong&gt;کتابخانهٔ محله&lt;/strong&gt; است.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+<p>تصور کنید هر برچسب آغازین یک خانه باز می‌کند. تا وقتی خانهٔ درونی بسته نشده، نباید خانهٔ بیرونی را ببندید. تورفتگی کد این رابطه را برای انسان خواناتر می‌کند، اما به‌تنهایی ساختار HTML را تعیین نمی‌کند؛ ساختار را خود برچسب‌ها می‌سازند.</p>
+<h3>قانون اصلی: برعکسِ ترتیب باز شدن ببندید</h3>
+<p>اگر ابتدا یک عنصر بیرونی و بعد یک عنصر درونی باز شود، عنصر درونی باید زودتر بسته شود. می‌توان ترتیب را مثل چیدن ظرف‌ها روی هم به یاد سپرد: آخرین ظرفی که روی پشته گذاشته‌اید، اولین ظرفی است که برمی‌دارید.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p&gt;
+  متن معمولی و &lt;strong&gt;تأکید مهم و &lt;em&gt;تأکید ظریف‌تر&lt;/em&gt;&lt;/strong&gt;.
+&lt;/p&gt;</code></pre>
+<p>در این کد، ترتیب باز شدن <code>p</code>، سپس <code>strong</code> و بعد <code>em</code> است. ترتیب بسته‌شدن برعکس آن است: اول <code>em</code>، بعد <code>strong</code> و در پایان <code>p</code>.</p>
+<h3>نمونهٔ نادرست و روش اصلاح آن</h3>
+<p>در نمونهٔ زیر، پاراگراف پیش از بسته‌شدن عنصر درونیِ <code>strong</code> پایان یافته است. برچسب‌ها روی هم افتاده‌اند و جفت‌های تو در توی درستی نمی‌سازند.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p&gt;یادگیری &lt;strong&gt;HTML آسان است.&lt;/p&gt;&lt;/strong&gt;</code></pre>
+<p>مرورگرها معمولاً تلاش می‌کنند HTML ناقص را نمایش دهند، اما نباید به حدس مرورگر تکیه کنید؛ ممکن است درخت DOM نهایی با چیزی که از تورفتگی کد انتظار دارید فرق کند. نسخهٔ اصلاح‌شده، هر عنصر درونی را پیش از والدش می‌بندد:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p&gt;یادگیری &lt;strong&gt;HTML آسان است.&lt;/strong&gt;&lt;/p&gt;</code></pre>
+<div class="example-output"><strong>نتیجهٔ مورد انتظار:</strong> جمله در یک پاراگراف نمایش داده می‌شود و فقط عبارت «HTML آسان است.» تأکید معنایی دارد.</div>
+<h3>هر عنصری را نمی‌توان داخل هر عنصر دیگری گذاشت</h3>
+<p>حتی اگر برچسب‌ها را به ترتیب ببندید، هر ترکیبی مجاز نیست. برای مثال، پاراگراف نباید یک بخش بلوکی مانند <code>div</code> را در خود داشته باشد. پیوند <code>a</code> را نیز داخل یک پیوند دیگر قرار ندهید. برای هر عنصر، محتوای مجاز به نقش و قواعد HTML آن عنصر بستگی دارد.</p>
+<p>فهرست‌ها نمونهٔ خوبی از تو در تویی معنادارند: هر مورد فهرست باید داخل <code>li</code> باشد و هر مورد می‌تواند فهرست فرزند خودش را داشته باشد.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;ul&gt;
+  &lt;li&gt;وسایل نوشتن
+    &lt;ul&gt;
+      &lt;li&gt;دفتر&lt;/li&gt;
+      &lt;li&gt;مداد&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;وسایل مطالعه&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+<h3>عناصر خالی فرزند نمی‌گیرند</h3>
+<p>عناصری مانند <code>img</code>، <code>br</code> و <code>input</code> از نوع <span class="key-term">عنصر خالی</span> هستند؛ در HTML محتوای فرزند ندارند و برایشان برچسب پایانی نوشته نمی‌شود. علامت اسلش در شکل‌هایی مانند <code>&lt;br /&gt;</code> لازم نیست و عنصر را به ظرفی برای محتوای درونی تبدیل نمی‌کند.</p>
+<h3>تمرین مرحله‌ای</h3>
+<ol>
+  <li>در مثال کتابخانه، والد مستقیمِ پاراگراف کدام عنصر است؟</li>
+  <li>کد نادرست بخش «نمونهٔ نادرست» را طوری اصلاح کنید که برچسب‌ها جفت شوند.</li>
+  <li>در فهرست لوازم، کدام موردها فرزندِ فهرست تو در تو هستند؟</li>
+</ol>
+<div class="note"><strong>پاسخ کوتاه:</strong> والد مستقیم پاراگراف، <code>main</code> است؛ <code>strong</code> باید پیش از <code>p</code> بسته شود؛ «دفتر» و «مداد» فرزندهای <code>ul</code> داخلی‌اند.</div>
+<h3>جمع‌بندی</h3>
+<ul>
+  <li>تو در تویی یعنی قرار گرفتن یک عنصر در محتوای عنصر دیگر.</li>
+  <li>هر عنصر درونی را پیش از والدش ببندید و از تورفتگی برای خوانایی کمک بگیرید.</li>
+  <li>قواعد HTML مشخص می‌کنند هر عنصر چه فرزندهایی می‌تواند داشته باشد.</li>
+  <li>عناصر خالی مانند <code>br</code> و <code>img</code> فرزند HTML ندارند.</li>
+</ul>
+<p>برای مرور تفاوت واژه‌های «برچسب» و «عنصر» به <a href="lesson-18.html">درس ۱۸</a> برگردید؛ در <a href="lesson-20.html">درس ۲۰</a> با ویژگی‌های زبان HTML ادامه می‌دهیم. برای مطالعهٔ بیشتر: <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax" target="_blank" rel="noopener noreferrer">راهنمای نحو پایهٔ HTML در MDN</a>.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-18.html">→ درس قبلی: برچسب HTML در مقابل عنصر</a><a class="nav-btn next" href="lesson-20.html">درس بعدی: ویژگی‌های زبان HTML ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>
@@ -502,7 +554,7 @@ a:focus-visible,button:focus-visible{
 <a class="toc-link" href="lesson-09.html"><span>9.</span> برچسب‌های پایه‌ای در HTML</a>
 <a class="toc-link" href="lesson-10.html"><span>10.</span> برچسب‌های تیتر</a>
 <a class="toc-link" href="lesson-11.html"><span>11.</span> برچسب پاراگراف</a>
-<a class="toc-link" href="lesson-12.html"><span>12.</span> برچسب شکست لینک</a>
+<a class="toc-link" href="lesson-12.html"><span>12.</span> برچسب شکست خط</a>
 <a class="toc-link" href="lesson-13.html"><span>13.</span> مرکزگذاری متن</a>
 <a class="toc-link" href="lesson-14.html"><span>14.</span> خطوط افقی</a>
 <a class="toc-link" href="lesson-15.html"><span>15.</span> حفظ طراحی</a>
@@ -515,7 +567,7 @@ a:focus-visible,button:focus-visible{
 <a class="toc-link" href="lesson-22.html"><span>22.</span> ویژگی title</a>
 <a class="toc-link" href="lesson-23.html"><span>23.</span> ویژگی class</a>
 <a class="toc-link" href="lesson-24.html"><span>24.</span> ویژگی style</a>
-<a class="toc-link" href="lesson-25.html"><span>25.</span> درونی کردن ویژگی‌ها</a>
+<a class="toc-link" href="lesson-25.html"><span>25.</span> ویژگی‌های بین‌المللی‌سازی HTML</a>
 <a class="toc-link" href="lesson-26.html"><span>26.</span> ویژگی dir</a>
 <a class="toc-link" href="lesson-27.html"><span>27.</span> ویژگی xml:lang</a>
 <a class="toc-link" href="lesson-28.html"><span>28.</span> ویژگی‌های عمومی</a>

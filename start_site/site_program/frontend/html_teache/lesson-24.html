@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
+<meta content="ویژگی style را برای نوشتن CSS کوتاه در یک عنصر بشناسید؛ نحو property و value، چند اعلان، محدودیت‌ها و زمان استفاده از کلاس را تمرین کنید." name="description"/>
 <title>24. ویژگی style | MCD Code Up</title>
 <style>
 
@@ -485,8 +485,36 @@ a:focus-visible,button:focus-visible{
 <header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
-<a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-23.html">→ درس قبلی: ویژگی class</a><a class="nav-btn next" href="lesson-25.html">درس بعدی: درونی کردن ویژگی‌ها ←</a></div>
-<section class="lesson" data-title="ویژگی style" id="lesson-24"><h2>24. ویژگی style</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-23.html">→ درس قبلی: ویژگی class</a><a class="nav-btn next" href="lesson-25.html">درس بعدی: درونی کردن ویژگی‌ها ←</a></div>
+<a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-23.html">→ درس قبلی: ویژگی class</a><a class="nav-btn next" href="lesson-25.html">درس بعدی: ویژگی‌های بین‌المللی‌سازی HTML ←</a></div>
+<section class="lesson" data-title="ویژگی style" id="lesson-24">
+<h2>24. ویژگی <code>style</code></h2>
+<p>ویژگی عمومی <code>style</code> یک یا چند اعلان CSS را مستقیماً روی همان عنصر می‌گذارد. برای هر اعلان، نام ویژگی CSS، دونقطه و مقدار آن را می‌نویسیم. این روش برای آزمایش کوتاه مفید است، اما برای طراحی تکرارشونده معمولاً کلاس و فایل یا بخش CSS انتخاب بهتری است.</p>
+<div class="note"><strong>HTML و CSS را جدا ببینید:</strong> <code>style</code> یک ویژگی HTML است؛ محتوای داخل آن دستورهای CSS هستند.</div>
+<h3>ساختار یک اعلان</h3>
+<p>در نمونهٔ زیر، دو اعلان CSS در ویژگی <code>style</code> قرار گرفته‌اند. میان اعلان‌ها نقطه‌ویرگول می‌آید تا پایان هر دستور روشن باشد.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p style="color: #10683a; font-weight: 700;"&gt;
+  این پیام با رنگ سبز و نوشتهٔ پررنگ نمایش داده می‌شود.
+&lt;/p&gt;</code></pre>
+<p><code>color</code> و <code>font-weight</code> نام ویژگی‌های CSS هستند؛ مقدار هرکدام پس از دونقطه آمده است. اگر نقطه‌ویرگول پایانی را هم بگذارید، افزودن اعلان تازه در ویرایش بعدی آسان‌تر می‌شود.</p>
+<h3>چند عنصر را یکدست نگه دارید</h3>
+<p>اگر چند پیام باید ظاهر یکسان داشته باشند، تکرار متن‌های طولانی <code>style</code> باعث سخت‌شدن تغییرات می‌شود. با یک کلاس، قانون را یک‌بار در CSS می‌نویسید و آن کلاس را روی همهٔ پیام‌های مرتبط می‌گذارید.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p class="notice"&gt;جلسه ساعت ۱۰ آغاز می‌شود.&lt;/p&gt;
+&lt;p class="notice"&gt;ثبت‌نام تا پنج‌شنبه ادامه دارد.&lt;/p&gt;</code></pre>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>.notice {
+  color: #10683a;
+  font-weight: 700;
+}</code></pre>
+<p>اکنون برای تغییر رنگ همهٔ پیام‌ها فقط یک قاعده را اصلاح می‌کنید. کلاس‌ها را در <a href="lesson-23.html">درس قبل</a> آموختید؛ اینجا می‌بینید چرا جداسازی ظاهر از ساختار نگهداری صفحه را ساده‌تر می‌کند.</p>
+<h3>چه زمانی style مناسب نیست؟</h3>
+<ul><li>وقتی یک ظاهر در چندین بخش یا چندین صفحه تکرار می‌شود.</li><li>وقتی می‌خواهید رنگ‌بندی کل سایت را یکجا عوض کنید.</li><li>وقتی قانون‌ها طولانی و وابسته به حالت‌هایی مانند نمایش موبایل، hover یا focus هستند.</li></ul>
+<p>ویژگی <code>style</code> گاهی بر قانون‌های عادی CSS بیرونی اولویت پیدا می‌کند و بازنویسی آن دشوارتر می‌شود. برای همین آن را به <code>!important</code>های پیاپی یا تغییرهای فراگیر تبدیل نکنید؛ ابتدا ساختار CSS را با کلاس‌های روشن تنظیم کنید.</p>
+<h3>تمرین و پاسخ نمونه</h3>
+<p>یک پاراگراف آزمایشی بسازید که حاشیهٔ سمت راست سبز و فاصلهٔ داخلی ۸ پیکسل داشته باشد. سپس توضیح دهید اگر همین ظاهر را برای ده پیام می‌خواهید، چه روشی مناسب‌تر است.</p>
+<div class="note"><strong>پاسخ:</strong> می‌توانید برای آزمایش از <code>style="border-right: 3px solid green; padding: 8px;"</code> استفاده کنید؛ برای ده پیام، یک کلاس مشترک و یک قاعدهٔ CSS بسازید.</div>
+<h3>جمع‌بندی</h3>
+<ul><li>مقدار style از اعلان‌های CSS مانند <code>property: value;</code> ساخته می‌شود.</li><li>برای آزمایش محدود مناسب است؛ برای ظاهر مشترک، کلاس و CSS را به‌کار ببرید.</li><li>جداسازی ساختار و ظاهر، تغییر و نگهداری سایت را ساده‌تر می‌کند.</li></ul>
+<p>برای مرور کلاس‌ها به <a href="lesson-23.html">درس قبل</a> برگردید و در <a href="lesson-25.html">درس بعد</a> دربارهٔ زبان و جهت متن بخوانید. منبع تکمیلی: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/style" target="_blank" rel="noopener noreferrer">مستند ویژگی style در MDN</a>.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-23.html">→ درس قبلی: ویژگی class</a><a class="nav-btn next" href="lesson-25.html">درس بعدی: ویژگی‌های بین‌المللی‌سازی HTML ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>
@@ -502,7 +530,7 @@ a:focus-visible,button:focus-visible{
 <a class="toc-link" href="lesson-09.html"><span>9.</span> برچسب‌های پایه‌ای در HTML</a>
 <a class="toc-link" href="lesson-10.html"><span>10.</span> برچسب‌های تیتر</a>
 <a class="toc-link" href="lesson-11.html"><span>11.</span> برچسب پاراگراف</a>
-<a class="toc-link" href="lesson-12.html"><span>12.</span> برچسب شکست لینک</a>
+<a class="toc-link" href="lesson-12.html"><span>12.</span> برچسب شکست خط</a>
 <a class="toc-link" href="lesson-13.html"><span>13.</span> مرکزگذاری متن</a>
 <a class="toc-link" href="lesson-14.html"><span>14.</span> خطوط افقی</a>
 <a class="toc-link" href="lesson-15.html"><span>15.</span> حفظ طراحی</a>
@@ -515,7 +543,7 @@ a:focus-visible,button:focus-visible{
 <a class="toc-link" href="lesson-22.html"><span>22.</span> ویژگی title</a>
 <a class="toc-link" href="lesson-23.html"><span>23.</span> ویژگی class</a>
 <a class="toc-link active" href="lesson-24.html"><span>24.</span> ویژگی style</a>
-<a class="toc-link" href="lesson-25.html"><span>25.</span> درونی کردن ویژگی‌ها</a>
+<a class="toc-link" href="lesson-25.html"><span>25.</span> ویژگی‌های بین‌المللی‌سازی HTML</a>
 <a class="toc-link" href="lesson-26.html"><span>26.</span> ویژگی dir</a>
 <a class="toc-link" href="lesson-27.html"><span>27.</span> ویژگی xml:lang</a>
 <a class="toc-link" href="lesson-28.html"><span>28.</span> ویژگی‌های عمومی</a>

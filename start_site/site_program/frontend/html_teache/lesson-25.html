@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>25. درونی کردن ویژگی‌ها | MCD Code Up</title>
+<meta content="ویژگی‌های بین‌المللی‌سازی HTML را بشناسید: تفاوت زبان و جهت متن، مقداردهی lang و dir برای فارسی و متن انگلیسی، و جایگاه تاریخی xml:lang." name="description"/>
+<title>25. ویژگی‌های بین‌المللی‌سازی HTML | MCD Code Up</title>
 <style>
 
 
@@ -486,7 +486,34 @@ a:focus-visible,button:focus-visible{
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-24.html">→ درس قبلی: ویژگی style</a><a class="nav-btn next" href="lesson-26.html">درس بعدی: ویژگی dir ←</a></div>
-<section class="lesson" data-title="درونی کردن ویژگی‌ها" id="lesson-25"><h2>25. درونی کردن ویژگی‌ها</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-24.html">→ درس قبلی: ویژگی style</a><a class="nav-btn next" href="lesson-26.html">درس بعدی: ویژگی dir ←</a></div>
+<section class="lesson" data-title="ویژگی‌های بین‌المللی‌سازی HTML" id="lesson-25">
+<h2>25. ویژگی‌های بین‌المللی‌سازی HTML</h2>
+<p>صفحه‌ای که چند زبان یا خط نوشتاری دارد باید هم <strong>زبان</strong> محتوا را اعلام کند و هم <strong>جهت پایهٔ متن</strong> را. این دو مفهوم جدا هستند: <code>lang</code> می‌گوید محتوا به چه زبانی است و <code>dir</code> جهت نوشتن را مشخص می‌کند. فارسی معمولاً به هر دو مقدار <code>lang="fa"</code> و <code>dir="rtl"</code> نیاز دارد.</p>
+<div class="note"><strong>نکتهٔ کلیدی:</strong> زبان و جهت را با هم اشتباه نگیرید. نوشتن <code>lang="fa"</code> به‌تنهایی راست‌چین‌بودن متن را تعیین نمی‌کند.</div>
+<h3>زبان سند را اعلام کنید</h3>
+<p>ویژگی <code>lang</code> را معمولاً روی عنصر ریشهٔ <code>html</code> می‌گذاریم تا زبان پیش‌فرض سند روشن باشد. اگر بخشی از صفحه به زبان دیگری است، زبان همان بخش را روی عنصر مناسب آن مشخص کنید.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;html lang="fa" dir="rtl"&gt;
+  &lt;body&gt;
+    &lt;p&gt;این صفحه به فارسی است.&lt;/p&gt;
+    &lt;p lang="en" dir="ltr"&gt;This paragraph is in English.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>مقدار زبان بهتر است یک برچسب زبان معتبر باشد؛ برای نمونه <code>fa</code> برای فارسی، <code>en</code> برای انگلیسی و در صورت نیاز <code>fa-IR</code> یا <code>en-US</code> برای گونهٔ منطقه‌ای. مقدار زبان، ترجمه تولید نمی‌کند؛ فقط زبان محتوا را توصیف می‌کند.</p>
+<h3>متن ترکیبی فارسی و انگلیسی</h3>
+<p>در صفحهٔ راست‌به‌چپ ممکن است نام کتاب، قطعه‌کد یا جملهٔ انگلیسی داشته باشید. برای یک بند کامل انگلیسی از <code>lang="en" dir="ltr"</code> استفاده کنید. برای متن کوتاهِ با جهت نامشخص، عنصر <code>bdi</code> می‌تواند آن عبارت را از جهت متن اطراف جدا کند.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p dir="rtl"&gt;
+  نام نویسنده: &lt;bdi&gt;Sam Lee&lt;/bdi&gt;
+&lt;/p&gt;</code></pre>
+<p>این جداسازی به ویژه برای نام‌ها و داده‌هایی سودمند است که از کاربر می‌آیند و جهتشان از پیش معلوم نیست. برای قطعه‌کد، معمولاً باید جهت چپ‌به‌راست را آشکارا تعیین کنید.</p>
+<h3><code>xml:lang</code> چه جایگاهی دارد؟</h3>
+<p><code>xml:lang</code> از قواعد XML و XHTML آمده است و در منابع قدیمی ممکن است به عنوان جایگزین <code>lang</code> معرفی شده باشد. برای سند HTML معمولی، راه استاندارد و روشن اعلام زبان <code>lang</code> است. ویژگی <code>xml:lang</code> را بدون نیاز سازگاری با سندهای XML به صفحه اضافه نکنید.</p>
+<h3>تمرین و پاسخ</h3>
+<p>ریشهٔ یک صفحهٔ فارسی باید چه دو ویژگی‌ای بگیرد؟ اگر فقط یک جملهٔ انگلیسی وسط صفحه دارید، آیا باید زبان و جهت کل سند را به انگلیسی تغییر دهید؟</p>
+<div class="note"><strong>پاسخ:</strong> برای سند فارسی معمولاً <code>lang="fa" dir="rtl"</code> روی <code>html</code> قرار می‌گیرد. جملهٔ انگلیسی را می‌توان روی عنصر خودش با <code>lang="en" dir="ltr"</code> مشخص کرد.</div>
+<h3>جمع‌بندی</h3>
+<ul><li><code>lang</code> زبان متن را معرفی می‌کند؛ <code>dir</code> جهت پایه را.</li><li>زبان و جهت یک سند یا بخش را جداگانه و روشن تعیین کنید.</li><li>در HTML معمولی از <code>lang</code> استفاده کنید؛ <code>xml:lang</code> موضوعی تاریخی و مربوط به سازگاری XML/XHTML است.</li></ul>
+<p>در درس‌های <a href="lesson-26.html">dir</a> و <a href="lesson-27.html">xml:lang</a> هر ویژگی را جداگانه بررسی می‌کنیم. برای مطالعهٔ بیشتر: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/dir" target="_blank" rel="noopener noreferrer">مرجع dir در MDN</a> و <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes" target="_blank" rel="noopener noreferrer">مرجع ویژگی‌های عمومی HTML</a>.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-24.html">→ درس قبلی: ویژگی style</a><a class="nav-btn next" href="lesson-26.html">درس بعدی: ویژگی dir ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>
@@ -502,7 +529,7 @@ a:focus-visible,button:focus-visible{
 <a class="toc-link" href="lesson-09.html"><span>9.</span> برچسب‌های پایه‌ای در HTML</a>
 <a class="toc-link" href="lesson-10.html"><span>10.</span> برچسب‌های تیتر</a>
 <a class="toc-link" href="lesson-11.html"><span>11.</span> برچسب پاراگراف</a>
-<a class="toc-link" href="lesson-12.html"><span>12.</span> برچسب شکست لینک</a>
+<a class="toc-link" href="lesson-12.html"><span>12.</span> برچسب شکست خط</a>
 <a class="toc-link" href="lesson-13.html"><span>13.</span> مرکزگذاری متن</a>
 <a class="toc-link" href="lesson-14.html"><span>14.</span> خطوط افقی</a>
 <a class="toc-link" href="lesson-15.html"><span>15.</span> حفظ طراحی</a>
@@ -515,7 +542,7 @@ a:focus-visible,button:focus-visible{
 <a class="toc-link" href="lesson-22.html"><span>22.</span> ویژگی title</a>
 <a class="toc-link" href="lesson-23.html"><span>23.</span> ویژگی class</a>
 <a class="toc-link" href="lesson-24.html"><span>24.</span> ویژگی style</a>
-<a class="toc-link active" href="lesson-25.html"><span>25.</span> درونی کردن ویژگی‌ها</a>
+<a class="toc-link active" href="lesson-25.html"><span>25.</span> ویژگی‌های بین‌المللی‌سازی HTML</a>
 <a class="toc-link" href="lesson-26.html"><span>26.</span> ویژگی dir</a>
 <a class="toc-link" href="lesson-27.html"><span>27.</span> ویژگی xml:lang</a>
 <a class="toc-link" href="lesson-28.html"><span>28.</span> ویژگی‌های عمومی</a>

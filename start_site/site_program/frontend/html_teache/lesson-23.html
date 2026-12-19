@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
+<meta content="ویژگی class را برای گروه‌بندی عناصر در CSS و JavaScript به کار ببرید؛ چند کلاس روی یک عنصر، نام‌گذاری معنادار و تفاوت class و id را تمرین کنید." name="description"/>
 <title>23. ویژگی class | MCD Code Up</title>
 <style>
 
@@ -486,7 +486,47 @@ a:focus-visible,button:focus-visible{
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-22.html">→ درس قبلی: ویژگی title</a><a class="nav-btn next" href="lesson-24.html">درس بعدی: ویژگی style ←</a></div>
-<section class="lesson" data-title="ویژگی class" id="lesson-23"><h2>23. ویژگی class</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-22.html">→ درس قبلی: ویژگی title</a><a class="nav-btn next" href="lesson-24.html">درس بعدی: ویژگی style ←</a></div>
+<section class="lesson" data-title="ویژگی class" id="lesson-23">
+<h2>23. ویژگی <code>class</code></h2>
+<p>ویژگی عمومی <code>class</code> یک یا چند نام را به عنصر نسبت می‌دهد تا بتوانید عناصر مرتبط را در CSS یا JavaScript انتخاب کنید. خودِ class ظاهر خاصی به عنصر نمی‌دهد؛ ظاهر زمانی تغییر می‌کند که CSS برای آن نام قاعده داشته باشد.</p>
+<div class="note"><strong>به خاطر بسپارید:</strong> یک نام کلاس می‌تواند برای عنصرهای زیادی تکرار شود و هر عنصر نیز می‌تواند چند کلاس داشته باشد.</div>
+<h3>یک کلاس برای چند عنصر</h3>
+<p>در این نمونه، دو پاراگراف کلاس مشترک <code>notice</code> دارند. قاعدهٔ CSS با نقطه و نام کلاس نوشته می‌شود و به هر دو عنصر اعمال خواهد شد.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p class="notice"&gt;جلسه ساعت ۱۰ آغاز می‌شود.&lt;/p&gt;
+&lt;p class="notice"&gt;برای ثبت‌نام، نام خود را وارد کنید.&lt;/p&gt;</code></pre>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>.notice {
+  border-right: 3px solid #16834a;
+  padding: 10px;
+}</code></pre>
+<p>عبارت <code>class="notice"</code> در HTML نام کلاس را ثبت می‌کند. انتخاب‌گر <code>.notice</code> در CSS به عناصر دارای آن کلاس اشاره می‌کند. نقطه جزو مقدار HTML نیست؛ فقط در دستور انتخاب‌گر CSS می‌آید.</p>
+<h3>چند کلاس روی یک عنصر</h3>
+<p>نام‌های کلاس با فاصله از هم جدا می‌شوند. در این مثال، عنصر هم عضو گروه <code>notice</code> است و هم با کلاس <code>important</code> سبک دیگری می‌گیرد.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p class="notice important"&gt;
+  برای ورود، کارت عضویت را همراه داشته باشید.
+&lt;/p&gt;</code></pre>
+<p>این یک عنصر با دو کلاس است، نه یک کلاس با نام «notice important». فاصله، جداکنندهٔ نام کلاس‌هاست. برای انتخاب هر دو کلاس با هم در CSS می‌توانید بنویسید <code>.notice.important</code>.</p>
+<h3>تفاوت class و id</h3>
+<p>از <code>class</code> برای گروهی از عناصر استفاده کنید. اگر در سند به یک عنصر مشخص و یکتا نیاز دارید، معمولاً <code>id</code> مناسب‌تر است. مقدار یک <code>id</code> باید در همان سند یکتا باشد؛ اما تکرار کلاس کاملاً عادی است.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;nav id="main-navigation" class="site-navigation"&gt;
+  ...
+&lt;/nav&gt;</code></pre>
+<p>برای پیوند به این بخش می‌توان از <code>href="#main-navigation"</code> استفاده کرد. کلاس <code>site-navigation</code> همچنان می‌تواند روی بخش‌های ناوبری دیگر هم به کار رود.</p>
+<h3>نامی انتخاب کنید که نقش عنصر را بگوید</h3>
+<p>نامی مانند <code>warning</code> هدف محتوا را توضیح می‌دهد و اگر رنگ طراحی عوض شود هنوز معنی دارد. نامی مانند <code>red-text</code> ظاهر موقت را به اسم گره می‌زند. نام‌های معنادار نگهداری و ویرایش صفحه را ساده‌تر می‌کنند.</p>
+<h3>انتخاب کلاس در JavaScript</h3>
+<p>JavaScript نیز می‌تواند با انتخاب‌گر CSS عنصرهای یک کلاس را پیدا کند. برای تغییر کلاس یک عنصر، ویژگی <code>classList</code> روش روشنی برای افزودن و برداشتن نام‌ها فراهم می‌کند.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>const notices = document.querySelectorAll(".notice");
+notices.forEach((notice) =&gt; {
+  notice.classList.add("read");
+});</code></pre>
+<p>این قطعه زمانی کار می‌کند که در صفحه عناصر دارای کلاس <code>notice</code> وجود داشته باشند. اگر JavaScript هنوز برایتان تازه است، فعلاً بخش HTML و انتخاب‌گر CSS را تمرین کنید و این نمونه را برای درس‌های JavaScript نگه دارید.</p>
+<h3>تمرین و پاسخ</h3>
+<p>به دو پیام راهنما یک کلاس مشترک به نام <code>help-message</code> بدهید. سپس به یکی از آن‌ها کلاس دوم <code>compact</code> اضافه کنید. آیا لازم است برای این کار دو عنصر با یک <code>id</code> یکسان بسازید؟</p>
+<div class="note"><strong>پاسخ:</strong> خیر؛ هر دو عنصر می‌توانند <code>class="help-message"</code> داشته باشند و یکی از آن‌ها <code>class="help-message compact"</code> بگیرد. کلاس برای گروه است و لازم نیست یکتا باشد.</div>
+<h3>جمع‌بندی</h3>
+<ul><li>ویژگی class نام یک یا چند گروه را به عنصر می‌دهد.</li><li>کلاس در HTML با فاصله جدا می‌شود و در انتخاب‌گر CSS با نقطه نوشته می‌شود.</li><li>برای گروه از class و برای شناسهٔ یکتا از id استفاده کنید.</li><li>نام معنادار و مرتبط با نقش، از نام وابسته به رنگ بهتر است.</li></ul>
+<p>برای آشنایی با <a href="lesson-22.html">ویژگی title</a> به درس قبل برگردید. درس بعد دربارهٔ <a href="lesson-24.html">ویژگی style</a> است. مرجع تکمیلی: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/class" target="_blank" rel="noopener noreferrer">مستند ویژگی class در MDN</a>.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-22.html">→ درس قبلی: ویژگی title</a><a class="nav-btn next" href="lesson-24.html">درس بعدی: ویژگی style ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>
@@ -502,7 +542,7 @@ a:focus-visible,button:focus-visible{
 <a class="toc-link" href="lesson-09.html"><span>9.</span> برچسب‌های پایه‌ای در HTML</a>
 <a class="toc-link" href="lesson-10.html"><span>10.</span> برچسب‌های تیتر</a>
 <a class="toc-link" href="lesson-11.html"><span>11.</span> برچسب پاراگراف</a>
-<a class="toc-link" href="lesson-12.html"><span>12.</span> برچسب شکست لینک</a>
+<a class="toc-link" href="lesson-12.html"><span>12.</span> برچسب شکست خط</a>
 <a class="toc-link" href="lesson-13.html"><span>13.</span> مرکزگذاری متن</a>
 <a class="toc-link" href="lesson-14.html"><span>14.</span> خطوط افقی</a>
 <a class="toc-link" href="lesson-15.html"><span>15.</span> حفظ طراحی</a>
@@ -515,7 +555,7 @@ a:focus-visible,button:focus-visible{
 <a class="toc-link" href="lesson-22.html"><span>22.</span> ویژگی title</a>
 <a class="toc-link active" href="lesson-23.html"><span>23.</span> ویژگی class</a>
 <a class="toc-link" href="lesson-24.html"><span>24.</span> ویژگی style</a>
-<a class="toc-link" href="lesson-25.html"><span>25.</span> درونی کردن ویژگی‌ها</a>
+<a class="toc-link" href="lesson-25.html"><span>25.</span> ویژگی‌های بین‌المللی‌سازی HTML</a>
 <a class="toc-link" href="lesson-26.html"><span>26.</span> ویژگی dir</a>
 <a class="toc-link" href="lesson-27.html"><span>27.</span> ویژگی xml:lang</a>
 <a class="toc-link" href="lesson-28.html"><span>28.</span> ویژگی‌های عمومی</a>

@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
+<meta content="ویژگی تاریخی xml:lang را در HTML و XHTML بشناسید، جایگاهش را با lang مقایسه کنید و برای صفحات HTML امروزی روش درست اعلام زبان را بیاموزید." name="description"/>
 <title>27. ویژگی xml:lang | MCD Code Up</title>
 <style>
 
@@ -486,7 +486,36 @@ a:focus-visible,button:focus-visible{
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-26.html">→ درس قبلی: ویژگی dir</a><a class="nav-btn next" href="lesson-28.html">درس بعدی: ویژگی‌های عمومی ←</a></div>
-<section class="lesson" data-title="ویژگی xml:lang" id="lesson-27"><h2>27. ویژگی xml:lang</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-26.html">→ درس قبلی: ویژگی dir</a><a class="nav-btn next" href="lesson-28.html">درس بعدی: ویژگی‌های عمومی ←</a></div>
+<section class="lesson" data-title="ویژگی xml:lang" id="lesson-27">
+<h2>27. ویژگی <code>xml:lang</code></h2>
+<p><code>xml:lang</code> برای تعیین زبان در خانوادهٔ سندهای XML به‌کار می‌رود و در XHTMLهای قدیمی زیاد دیده می‌شود. در صفحهٔ HTML معمولی، ویژگی استاندارد و روشن برای معرفی زبان <code>lang</code> است؛ پس <code>xml:lang</code> را به عنوان جایگزین عمومی آن به کار نبرید.</p>
+<div class="note"><strong>برای صفحهٔ تازهٔ HTML:</strong> زبان را با <code>lang</code> مشخص کنید؛ برای نمونه <code>&lt;html lang="fa"&gt;</code>.</div>
+<h3>چرا این ویژگی هنوز در منابع دیده می‌شود؟</h3>
+<p>HTML و XHTML قواعد سندنویسی متفاوتی دارند. چون XHTML بر پایهٔ XML است، نمونه‌های قدیمی آن از <code>xml:lang</code> استفاده می‌کنند. این سابقه باعث شده است این ویژگی در بعضی اسناد و ابزارهای سازگاری باقی بماند، اما برای یادگیری HTML امروز لازم نیست آن را به پروژه‌های جدید اضافه کنید.</p>
+<h3>lang و xml:lang چه تفاوتی دارند؟</h3>
+<ul><li><code>lang</code> ویژگی HTML برای اعلام زبان محتوای سند یا یک بخش است.</li><li><code>xml:lang</code> از قواعد XML می‌آید و بیشتر در XHTML یا سازگاری با محتوای XML مطرح می‌شود.</li><li>در مستندات HTML، اگر هر دو ویژگی روی یک عنصر باشند، قواعد پردازش ممکن است <code>xml:lang</code> را مقدم بدانند؛ بنابراین مقدارهای متناقض ننویسید.</li></ul>
+<p>اگر سامانه‌ای مشخصاً به XHTML یا XML نیاز دارد، از قرارداد همان قالب پیروی کنید و زبان را یکسان اعلام کنید. اگر سند با <code>text/html</code> به عنوان HTML ارائه می‌شود، از <code>lang</code> استفاده کنید.</p>
+<h3>نمونهٔ پیشنهادی برای HTML</h3>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;!doctype html&gt;
+&lt;html lang="fa" dir="rtl"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;کتابخانهٔ محله&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;p&gt;صفحه به زبان فارسی است.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>برای بخش انگلیسی داخل همین صفحه، می‌توانید زبان همان عنصر را با <code>lang="en"</code> اعلام کنید؛ لازم نیست زبان ریشه را تغییر دهید.</p>
+<h3>اشتباه رایج</h3>
+<p>این تصور که <code>xml:lang</code> جایگزین جدیدتر و بهترِ <code>lang</code> در همهٔ صفحه‌های وب است، درست نیست. تفاوت HTML و XHTML را در نظر بگیرید و از نمونه‌های آموزشی قدیمی بدون بررسی قالب سند استفاده نکنید.</p>
+<h3>تمرین و پاسخ</h3>
+<p>برای یک صفحهٔ فارسی جدید با پسوند <code>.html</code>، کدام ویژگی را روی عنصر <code>html</code> می‌گذارید؟</p>
+<div class="note"><strong>پاسخ:</strong> <code>lang="fa"</code>. در صورت راست‌به‌چپ بودن صفحه، جهت را نیز جداگانه با <code>dir="rtl"</code> مشخص کنید.</div>
+<h3>جمع‌بندی</h3>
+<ul><li><code>xml:lang</code> را در بافت XML و XHTML و سازگاری‌های قدیمی می‌بینید.</li><li>برای HTML معمولی از <code>lang</code> استفاده کنید.</li><li>زبان را روی بخش درست بگذارید و مقدارهای زبان را با هم متناقض نکنید.</li></ul>
+<p>در <a href="lesson-26.html">درس قبل</a> جهت متن را با <code>dir</code> مشخص کردیم. برای فهرست ویژگی‌هایی که روی عنصرهای گوناگون کاربرد دارند، به <a href="lesson-28.html">درس بعد</a> بروید. مرجع: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes" target="_blank" rel="noopener noreferrer">فهرست ویژگی‌های عمومی در MDN</a>.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-26.html">→ درس قبلی: ویژگی dir</a><a class="nav-btn next" href="lesson-28.html">درس بعدی: ویژگی‌های عمومی ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>
@@ -502,7 +531,7 @@ a:focus-visible,button:focus-visible{
 <a class="toc-link" href="lesson-09.html"><span>9.</span> برچسب‌های پایه‌ای در HTML</a>
 <a class="toc-link" href="lesson-10.html"><span>10.</span> برچسب‌های تیتر</a>
 <a class="toc-link" href="lesson-11.html"><span>11.</span> برچسب پاراگراف</a>
-<a class="toc-link" href="lesson-12.html"><span>12.</span> برچسب شکست لینک</a>
+<a class="toc-link" href="lesson-12.html"><span>12.</span> برچسب شکست خط</a>
 <a class="toc-link" href="lesson-13.html"><span>13.</span> مرکزگذاری متن</a>
 <a class="toc-link" href="lesson-14.html"><span>14.</span> خطوط افقی</a>
 <a class="toc-link" href="lesson-15.html"><span>15.</span> حفظ طراحی</a>
@@ -515,7 +544,7 @@ a:focus-visible,button:focus-visible{
 <a class="toc-link" href="lesson-22.html"><span>22.</span> ویژگی title</a>
 <a class="toc-link" href="lesson-23.html"><span>23.</span> ویژگی class</a>
 <a class="toc-link" href="lesson-24.html"><span>24.</span> ویژگی style</a>
-<a class="toc-link" href="lesson-25.html"><span>25.</span> درونی کردن ویژگی‌ها</a>
+<a class="toc-link" href="lesson-25.html"><span>25.</span> ویژگی‌های بین‌المللی‌سازی HTML</a>
 <a class="toc-link" href="lesson-26.html"><span>26.</span> ویژگی dir</a>
 <a class="toc-link active" href="lesson-27.html"><span>27.</span> ویژگی xml:lang</a>
 <a class="toc-link" href="lesson-28.html"><span>28.</span> ویژگی‌های عمومی</a>

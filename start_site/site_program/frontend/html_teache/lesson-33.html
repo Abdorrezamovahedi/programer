@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
+<meta content="تفاوت s و del را برای متن خط‌خورده یاد بگیرید؛ اطلاعات دیگر معتبر نیست در برابر محتوای حذف‌شده، نشانه‌گذاری تغییرات با ins و جایگزین CSS برای خط تزئینی." name="description"/>
 <title>33. خط کشیدن روی متن | MCD Code Up</title>
 <style>
 
@@ -486,7 +486,35 @@ a:focus-visible,button:focus-visible{
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-32.html">→ درس قبلی: آندرلاین کردن متن</a><a class="nav-btn next" href="lesson-34.html">درس بعدی: فونت monospaced ←</a></div>
-<section class="lesson" data-title="خط کشیدن روی متن" id="lesson-33"><h2>33. خط کشیدن روی متن</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-32.html">→ درس قبلی: آندرلاین کردن متن</a><a class="nav-btn next" href="lesson-34.html">درس بعدی: فونت monospaced ←</a></div>
+<section class="lesson" data-title="خط کشیدن روی متن" id="lesson-33">
+<h2>33. خط‌کشیدن روی متن در HTML</h2>
+<p>برای متن خط‌خورده، ابتدا معنای تغییر را مشخص کنید. عنصر <code>s</code> نشان می‌دهد اطلاعات دیگر دقیق یا مرتبط نیست؛ عنصر <code>del</code> نشان می‌دهد بخشی از سند حذف شده است. اگر فقط خط روی متن می‌خواهید و معنای حذف یا بی‌اعتباری وجود ندارد، از CSS استفاده کنید.</p>
+<div class="note"><strong>تفاوت مهم:</strong> قیمت قبلی‌ای که دیگر معتبر نیست می‌تواند با <code>s</code> مشخص شود؛ بخشی از متن که در نسخهٔ تازهٔ سند حذف شده، با <code>del</code> معنی دقیق‌تری دارد.</div>
+<h3>s برای اطلاعات نامعتبر یا منسوخ</h3>
+<p>مثلاً قیمت ویژهٔ یک رویداد پایان یافته است. متن قدیمی هنوز در صفحه باقی مانده، اما دیگر پیشنهاد جاری نیست.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p&gt;قیمت عادی: &lt;s&gt;۳۰۰ هزار تومان&lt;/s&gt;؛ قیمت امروز: ۲۵۰ هزار تومان.&lt;/p&gt;</code></pre>
+<h3>del و ins برای تغییر نسخهٔ سند</h3>
+<p>اگر متن ویرایش یا جایگزین شده، <code>del</code> محتوای حذف‌شده و <code>ins</code> محتوای افزوده‌شده را مشخص می‌کنند. این عناصر معنای ویرایش را منتقل می‌کنند؛ ظاهر پیش‌فرض خط‌خورده و زیرخط‌دار فقط یک نمایش معمول است.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p&gt;
+  برنامهٔ کلاس از &lt;del&gt;دوشنبه&lt;/del&gt; به &lt;ins&gt;سه‌شنبه&lt;/ins&gt; تغییر کرد.
+&lt;/p&gt;</code></pre>
+<p>در این مثال، متن همچنان قابل فهم است و واژه‌های قدیم و جدید معنی تغییر را روشن می‌کنند. برای صفحه‌ای که فقط نسخهٔ نهایی را نشان می‌دهد، لازم نیست همهٔ ویرایش‌های گذشته را با <code>del</code> نگه دارید.</p>
+<h3>عنصر strike را به کار نبرید</h3>
+<p><code>strike</code> در استانداردهای قدیمی برای خط‌خوردگی استفاده می‌شد، اما اکنون منسوخ و از HTML Living Standard حذف شده است. برای اطلاعات نامعتبر <code>s</code>، برای حذف واقعی <code>del</code>، و برای ظاهر صرف CSS را انتخاب کنید.</p>
+<h3>خط‌خوردگی تزئینی با CSS</h3>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;span class="crossed-out"&gt;متن نمونه&lt;/span&gt;
+
+.crossed-out {
+  text-decoration: line-through;
+}</code></pre>
+<p>CSS ظاهر خط را کنترل می‌کند اما معنای حذف یا بی‌اعتباری را به سند اضافه نمی‌کند. اگر این معنا برای کاربر مهم است، عنصر معنایی را انتخاب کنید و فقط به ظاهر اکتفا نکنید.</p>
+<h3>تمرین و پاسخ</h3>
+<p>یک برنامهٔ کلاس از دوشنبه به سه‌شنبه تغییر کرده است. می‌خواهید در متن، هر دو زمان را نشان دهید و تغییر را روشن کنید. چه عنصرهایی به کار می‌برید؟</p>
+<div class="note"><strong>پاسخ:</strong> برای نشان‌دادن ویرایش از <code>del</code> و <code>ins</code> استفاده کنید. اگر فقط قرار است اعلام کنید زمان دوشنبه دیگر معتبر نیست، <code>s</code> می‌تواند مناسب باشد.</div>
+<h3>جمع‌بندی</h3>
+<ul><li><code>s</code> اطلاعات دیگر معتبر یا مرتبط نیست را نشان می‌دهد.</li><li><code>del</code> و <code>ins</code> تغییرات سند را نشانه‌گذاری می‌کنند.</li><li><code>strike</code> منسوخ است؛ خط تزئینی را با CSS بسازید.</li></ul>
+<p>در <a href="lesson-32.html">درس قبل</a> خط زیر را بررسی کردیم؛ درس بعد دربارهٔ <a href="lesson-34.html">متن monospaced</a> است. مرجع: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/strike" target="_blank" rel="noopener noreferrer">وضعیت عنصر منسوخ strike در MDN</a>.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-32.html">→ درس قبلی: آندرلاین کردن متن</a><a class="nav-btn next" href="lesson-34.html">درس بعدی: فونت monospaced ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>
@@ -502,7 +530,7 @@ a:focus-visible,button:focus-visible{
 <a class="toc-link" href="lesson-09.html"><span>9.</span> برچسب‌های پایه‌ای در HTML</a>
 <a class="toc-link" href="lesson-10.html"><span>10.</span> برچسب‌های تیتر</a>
 <a class="toc-link" href="lesson-11.html"><span>11.</span> برچسب پاراگراف</a>
-<a class="toc-link" href="lesson-12.html"><span>12.</span> برچسب شکست لینک</a>
+<a class="toc-link" href="lesson-12.html"><span>12.</span> برچسب شکست خط</a>
 <a class="toc-link" href="lesson-13.html"><span>13.</span> مرکزگذاری متن</a>
 <a class="toc-link" href="lesson-14.html"><span>14.</span> خطوط افقی</a>
 <a class="toc-link" href="lesson-15.html"><span>15.</span> حفظ طراحی</a>
@@ -515,7 +543,7 @@ a:focus-visible,button:focus-visible{
 <a class="toc-link" href="lesson-22.html"><span>22.</span> ویژگی title</a>
 <a class="toc-link" href="lesson-23.html"><span>23.</span> ویژگی class</a>
 <a class="toc-link" href="lesson-24.html"><span>24.</span> ویژگی style</a>
-<a class="toc-link" href="lesson-25.html"><span>25.</span> درونی کردن ویژگی‌ها</a>
+<a class="toc-link" href="lesson-25.html"><span>25.</span> ویژگی‌های بین‌المللی‌سازی HTML</a>
 <a class="toc-link" href="lesson-26.html"><span>26.</span> ویژگی dir</a>
 <a class="toc-link" href="lesson-27.html"><span>27.</span> ویژگی xml:lang</a>
 <a class="toc-link" href="lesson-28.html"><span>28.</span> ویژگی‌های عمومی</a>

@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
+<meta content="ویژگی dir را برای جهت راست‌به‌چپ و چپ‌به‌راست به کار ببرید؛ ltr، rtl و auto، متن فارسی‌ـ‌انگلیسی و تفاوت جهت با تراز را تمرین کنید." name="description"/>
 <title>26. ویژگی dir | MCD Code Up</title>
 <style>
 
@@ -485,8 +485,38 @@ a:focus-visible,button:focus-visible{
 <header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
-<a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-25.html">→ درس قبلی: درونی کردن ویژگی‌ها</a><a class="nav-btn next" href="lesson-27.html">درس بعدی: ویژگی xml:lang ←</a></div>
-<section class="lesson" data-title="ویژگی dir" id="lesson-26"><h2>26. ویژگی dir</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-25.html">→ درس قبلی: درونی کردن ویژگی‌ها</a><a class="nav-btn next" href="lesson-27.html">درس بعدی: ویژگی xml:lang ←</a></div>
+<a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-25.html">→ درس قبلی: ویژگی‌های بین‌المللی‌سازی HTML</a><a class="nav-btn next" href="lesson-27.html">درس بعدی: ویژگی xml:lang ←</a></div>
+<section class="lesson" data-title="ویژگی dir" id="lesson-26">
+<h2>26. ویژگی <code>dir</code></h2>
+<p>ویژگی عمومی <code>dir</code> جهت پایهٔ متن یک عنصر را مشخص می‌کند. مقدار <code>rtl</code> برای متن راست‌به‌چپ، <code>ltr</code> برای متن چپ‌به‌راست و <code>auto</code> برای محتوایی است که جهتش از پیش معلوم نیست. در صفحهٔ فارسی، معمولاً جهت سند را روی عنصر <code>html</code> به‌روشنی تعیین می‌کنیم.</p>
+<div class="note"><strong>مهم:</strong> <code>dir</code> زبان را مشخص نمی‌کند و با تراز ظاهری متن نیز یکی نیست. برای زبان از <code>lang</code> و برای جهت پایه از <code>dir</code> استفاده کنید.</div>
+<h3>جهت کل سند و یک بخش متفاوت</h3>
+<p>جهت را روی ریشهٔ سند بگذارید تا بخش‌ها آن را به ارث ببرند. سپس برای یک بند با جهت متفاوت، مقدار را روی همان بند تنظیم کنید.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;html lang="fa" dir="rtl"&gt;
+  &lt;body&gt;
+    &lt;p&gt;این متن فارسی و راست‌به‌چپ است.&lt;/p&gt;
+    &lt;p lang="en" dir="ltr"&gt;This text reads from left to right.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>جهت پایه روی جایگاه نشانه‌های خنثی مانند نقطه و پرانتز در متن‌های ترکیبی اثر می‌گذارد. برای همین نوشتن <code>dir</code> روی بخش انگلیسی می‌تواند از جابه‌جایی گیج‌کنندهٔ علائم جلوگیری کند.</p>
+<h3>چه زمانی از dir="auto" استفاده کنیم؟</h3>
+<p>اگر متن از ورودی کاربر یا منبع بیرونی می‌آید و جهتش معلوم نیست، <code>dir="auto"</code> کمک می‌کند مرورگر جهت پایه را از اولین نویسهٔ قویِ جهت‌دار تشخیص دهد. این روش تشخیص زبان نیست: اگر نام لاتین در ابتدای نظر فارسی باشد، نتیجه ممکن است چپ‌به‌راست شود. وقتی زبان و جهت را می‌دانید، مقدار صریح دقیق‌تر است.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p dir="auto"&gt;نظر ثبت‌شده توسط کاربر&lt;/p&gt;
+&lt;p dir="auto"&gt;A comment written by a visitor&lt;/p&gt;</code></pre>
+<h3>متن کوتاه با جهت متفاوت</h3>
+<p>برای نام یا عبارتی کوتاه با جهت نامشخص، <code>bdi</code> می‌تواند آن را از متن اطراف جدا کند. برای متن کاملاً انگلیسی که زبانش را می‌دانید، بهتر است هم زبان و هم جهت را مشخص کنید.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p dir="rtl"&gt;
+  نام کاربری: &lt;bdi&gt;Sam Lee&lt;/bdi&gt;
+&lt;/p&gt;</code></pre>
+<h3>dir با text-align تفاوت دارد</h3>
+<p><code>dir</code> جهت نوشتار و رفتار دوطرفهٔ متن را تعیین می‌کند؛ <code>text-align</code> در CSS محل قرار گرفتن خط متن در فضای موجود را کنترل می‌کند. برای فارسی، جهت معنایی را با HTML نشان دهید و اگر لازم است محل چینش را تغییر دهید، جداگانه از CSS استفاده کنید.</p>
+<h3>تمرین و پاسخ</h3>
+<p>سند فارسی شما یک جملهٔ انگلیسی و یک فیلد نظرِ آزاد دارد. برای هرکدام چه جهتی می‌گذارید؟</p>
+<div class="note"><strong>پاسخ:</strong> جملهٔ معلوم انگلیسی را با <code>lang="en" dir="ltr"</code> نشانه‌گذاری کنید؛ برای نظرِ نامعلوم کاربر، <code>dir="auto"</code> گزینهٔ مناسبی است.</div>
+<h3>جمع‌بندی</h3>
+<ul><li><code>rtl</code> و <code>ltr</code> جهت پایه را صریح می‌کنند.</li><li><code>auto</code> جهت را از نویسه‌های متن حدس می‌زند، نه از زبان.</li><li><code>dir</code> زبان یا تراز CSS نیست؛ این مفاهیم را جدا نگه دارید.</li></ul>
+<p>تفاوت زبان و جهت را در <a href="lesson-25.html">درس قبل</a> مرور کنید؛ <a href="lesson-27.html">درس بعد</a> دربارهٔ ویژگی تاریخی <code>xml:lang</code> است. مرجع تکمیلی: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/dir" target="_blank" rel="noopener noreferrer">مستند dir در MDN</a>.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-25.html">→ درس قبلی: ویژگی‌های بین‌المللی‌سازی HTML</a><a class="nav-btn next" href="lesson-27.html">درس بعدی: ویژگی xml:lang ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>
@@ -502,7 +532,7 @@ a:focus-visible,button:focus-visible{
 <a class="toc-link" href="lesson-09.html"><span>9.</span> برچسب‌های پایه‌ای در HTML</a>
 <a class="toc-link" href="lesson-10.html"><span>10.</span> برچسب‌های تیتر</a>
 <a class="toc-link" href="lesson-11.html"><span>11.</span> برچسب پاراگراف</a>
-<a class="toc-link" href="lesson-12.html"><span>12.</span> برچسب شکست لینک</a>
+<a class="toc-link" href="lesson-12.html"><span>12.</span> برچسب شکست خط</a>
 <a class="toc-link" href="lesson-13.html"><span>13.</span> مرکزگذاری متن</a>
 <a class="toc-link" href="lesson-14.html"><span>14.</span> خطوط افقی</a>
 <a class="toc-link" href="lesson-15.html"><span>15.</span> حفظ طراحی</a>
@@ -515,7 +545,7 @@ a:focus-visible,button:focus-visible{
 <a class="toc-link" href="lesson-22.html"><span>22.</span> ویژگی title</a>
 <a class="toc-link" href="lesson-23.html"><span>23.</span> ویژگی class</a>
 <a class="toc-link" href="lesson-24.html"><span>24.</span> ویژگی style</a>
-<a class="toc-link" href="lesson-25.html"><span>25.</span> درونی کردن ویژگی‌ها</a>
+<a class="toc-link" href="lesson-25.html"><span>25.</span> ویژگی‌های بین‌المللی‌سازی HTML</a>
 <a class="toc-link active" href="lesson-26.html"><span>26.</span> ویژگی dir</a>
 <a class="toc-link" href="lesson-27.html"><span>27.</span> ویژگی xml:lang</a>
 <a class="toc-link" href="lesson-28.html"><span>28.</span> ویژگی‌های عمومی</a>

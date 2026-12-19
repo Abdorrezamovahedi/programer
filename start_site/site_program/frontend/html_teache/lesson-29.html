@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
+<meta content="فرق قالب‌بندی ظاهری و معنای متن را در HTML یاد بگیرید؛ چه زمانی از strong، em، b، i، u، s یا CSS استفاده کنید و چگونه عنصر مناسب را انتخاب کنید." name="description"/>
 <title>29. قالب‌بندی صفحات HTML | MCD Code Up</title>
 <style>
 
@@ -486,7 +486,32 @@ a:focus-visible,button:focus-visible{
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-28.html">→ درس قبلی: ویژگی‌های عمومی</a><a class="nav-btn next" href="lesson-30.html">درس بعدی: بولد کردن متن ←</a></div>
-<section class="lesson" data-title="قالب‌بندی صفحات HTML" id="lesson-29"><h2>29. قالب‌بندی صفحات HTML</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-28.html">→ درس قبلی: ویژگی‌های عمومی</a><a class="nav-btn next" href="lesson-30.html">درس بعدی: بولد کردن متن ←</a></div>
+<section class="lesson" data-title="قالب‌بندی متن در HTML" id="lesson-29">
+<h2>29. قالب‌بندی متن در HTML</h2>
+<p>برای تغییر ظاهر نوشته، و برای مشخص‌کردن معنای آن، همیشه از یک عنصر استفاده نمی‌کنیم. HTML عنصرهایی دارد که نقش متن را بیان می‌کنند و CSS ابزار کنترل ظاهر است. اگر عنصر را فقط به‌خاطر حالت پیش‌فرض پررنگ یا کجش انتخاب کنید، ممکن است معنای نادرستی به محتوا بدهید.</p>
+<div class="note"><strong>راهنمای سریع:</strong> ابتدا بپرسید این متن چه معنایی دارد؛ اگر فقط می‌خواهید شکلش عوض شود، CSS را انتخاب کنید.</div>
+<h3>اهمیت، تأکید و توجه</h3>
+<ul><li><code>strong</code> برای بخشی است که اهمیت یا فوریت بیشتری دارد.</li><li><code>em</code> برای تأکید گفتاری است؛ جابه‌جایی آن می‌تواند لحن یا معنای جمله را تغییر دهد.</li><li><code>b</code> توجه خواننده را به یک عبارت جلب می‌کند، بی‌آنکه به آن اهمیت بیشتری نسبت دهد.</li><li><code>i</code> برای متنی با صدای متفاوت یا اصطلاحی خاص به کار می‌رود، نه صرفاً برای کج‌کردن نوشته.</li></ul>
+<p>این عناصر ممکن است در مرورگر به شکل پررنگ یا کج دیده شوند، اما شکل پیش‌فرض دلیل انتخابشان نیست. برای برجسته‌کردن یک واژه به علت اهمیت واقعی، <code>strong</code> مناسب است؛ برای نام یک اصطلاح یا واژهٔ بیگانه ممکن است <code>b</code> یا <code>i</code> مناسب باشد؛ اگر فقط ظاهر می‌خواهید از CSS استفاده کنید.</p>
+<h3>علامت‌گذاری، خط زیر و خط روی متن</h3>
+<ul><li><code>mark</code> بخشی را که در بافت فعلی مرتبط یا برجسته است مشخص می‌کند.</li><li><code>u</code> برای نشانه‌گذاری‌ای است که معنای آن به شکل خط زیر شناخته می‌شود، مانند مشخص‌کردن غلط املایی در یک نمونه.</li><li><code>s</code> نشان می‌دهد اطلاعات دیگر دقیق یا مرتبط نیستند.</li><li><code>del</code> برای محتوایی است که از سند حذف شده است؛ می‌توان آن را همراه <code>ins</code> برای نسخهٔ تازه نشان داد.</li></ul>
+<p>برای خط زیر یا خط‌خوردهٔ صرفاً تزئینی، به جای عنصر معنایی از CSS استفاده کنید. از عنصرهای منسوخ مانند <code>strike</code> در صفحهٔ تازه استفاده نکنید.</p>
+<h3>چند مقایسهٔ کوتاه</h3>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p&gt;&lt;strong&gt;هشدار:&lt;/strong&gt; فایل را پیش از بستن ذخیره کنید.&lt;/p&gt;
+&lt;p&gt;من &lt;em&gt;امروز&lt;/em&gt; کتاب را می‌آورم، نه فردا.&lt;/p&gt;
+&lt;p&gt;نام گونه: &lt;i&gt;Rosa canina&lt;/i&gt;&lt;/p&gt;
+&lt;p&gt;قیمت قبلی &lt;s&gt;۳۰۰ هزار تومان&lt;/s&gt;؛ قیمت امروز ۲۵۰ هزار تومان.&lt;/p&gt;
+&lt;p&gt;زمان &lt;del&gt;دوشنبه&lt;/del&gt; به &lt;ins&gt;سه‌شنبه&lt;/ins&gt; تغییر کرد.&lt;/p&gt;</code></pre>
+<p>نمونه‌ها معنای عناصر را از هم جدا می‌کنند؛ رنگ و شکل دقیق نوشته را می‌توان بعداً با CSS تغییر داد، بدون اینکه نقش محتوایی HTML عوض شود.</p>
+<h3>روش انتخاب عنصر مناسب</h3>
+<ol><li>معنای مورد نظر را با یک جمله توضیح دهید.</li><li>عنصری را انتخاب کنید که همان معنا را بیان می‌کند.</li><li>اگر معنای ویژه‌ای وجود ندارد و فقط ظاهر لازم است، به سراغ CSS بروید.</li><li>صفحه را از نظر خوانایی و وضوح پیوندها بررسی کنید؛ خط زیر معمولاً با پیوند اشتباه گرفته می‌شود.</li></ol>
+<h3>تمرین</h3>
+<p>در جملهٔ «این دارو را <strong>فقط با آب</strong> مصرف کنید»، کدام عنصر برای نشان‌دادن اهمیت عبارت مناسب است؟ اگر بخواهید نام علمی یک گیاه را کج نمایش دهید، آیا <code>em</code> همیشه انتخاب درستی است؟</p>
+<div class="note"><strong>پاسخ:</strong> برای هشدار یا اهمیت بیشتر <code>strong</code> مناسب است. نام علمی که تأکید گفتاری نیست می‌تواند با <code>i</code> مشخص شود؛ ظاهر آن در صورت نیاز با CSS تنظیم می‌شود.</div>
+<h3>جمع‌بندی</h3>
+<ul><li>عنصر معنایی را برای معنای متن انتخاب کنید، نه صرفاً شکل پیش‌فرضش.</li><li><code>strong</code> با <code>b</code> و <code>em</code> با <code>i</code> یکسان نیستند.</li><li>برای ظاهر صرف از CSS استفاده کنید و از عنصرهای منسوخ دوری کنید.</li></ul>
+<p>در درس‌های بعد، این انتخاب‌ها را جداگانه تمرین می‌کنیم: <a href="lesson-30.html">پررنگ‌کردن</a>، <a href="lesson-31.html">تأکید و متن کج</a>، <a href="lesson-32.html">خط زیر</a> و <a href="lesson-33.html">متن خط‌خورده</a>. مرجع تکمیلی: <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Emphasis_and_importance" target="_blank" rel="noopener noreferrer">راهنمای معنا و اهمیت متن در MDN</a>.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-28.html">→ درس قبلی: ویژگی‌های عمومی</a><a class="nav-btn next" href="lesson-30.html">درس بعدی: بولد کردن متن ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>
@@ -502,7 +527,7 @@ a:focus-visible,button:focus-visible{
 <a class="toc-link" href="lesson-09.html"><span>9.</span> برچسب‌های پایه‌ای در HTML</a>
 <a class="toc-link" href="lesson-10.html"><span>10.</span> برچسب‌های تیتر</a>
 <a class="toc-link" href="lesson-11.html"><span>11.</span> برچسب پاراگراف</a>
-<a class="toc-link" href="lesson-12.html"><span>12.</span> برچسب شکست لینک</a>
+<a class="toc-link" href="lesson-12.html"><span>12.</span> برچسب شکست خط</a>
 <a class="toc-link" href="lesson-13.html"><span>13.</span> مرکزگذاری متن</a>
 <a class="toc-link" href="lesson-14.html"><span>14.</span> خطوط افقی</a>
 <a class="toc-link" href="lesson-15.html"><span>15.</span> حفظ طراحی</a>
@@ -515,7 +540,7 @@ a:focus-visible,button:focus-visible{
 <a class="toc-link" href="lesson-22.html"><span>22.</span> ویژگی title</a>
 <a class="toc-link" href="lesson-23.html"><span>23.</span> ویژگی class</a>
 <a class="toc-link" href="lesson-24.html"><span>24.</span> ویژگی style</a>
-<a class="toc-link" href="lesson-25.html"><span>25.</span> درونی کردن ویژگی‌ها</a>
+<a class="toc-link" href="lesson-25.html"><span>25.</span> ویژگی‌های بین‌المللی‌سازی HTML</a>
 <a class="toc-link" href="lesson-26.html"><span>26.</span> ویژگی dir</a>
 <a class="toc-link" href="lesson-27.html"><span>27.</span> ویژگی xml:lang</a>
 <a class="toc-link" href="lesson-28.html"><span>28.</span> ویژگی‌های عمومی</a>

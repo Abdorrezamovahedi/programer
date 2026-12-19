@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
+<meta content="عنصر u در HTML را از خط زیر تزئینی جدا کنید؛ کاربرد معنایی annotation، خطر اشتباه‌شدن با پیوند و روش کنترل ظاهر با CSS را ببینید." name="description"/>
 <title>32. آندرلاین کردن متن | MCD Code Up</title>
 <style>
 
@@ -486,7 +486,34 @@ a:focus-visible,button:focus-visible{
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-31.html">→ درس قبلی: ایتالیک کردن متن</a><a class="nav-btn next" href="lesson-33.html">درس بعدی: خط کشیدن روی متن ←</a></div>
-<section class="lesson" data-title="آندرلاین کردن متن" id="lesson-32"><h2>32. آندرلاین کردن متن</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-31.html">→ درس قبلی: ایتالیک کردن متن</a><a class="nav-btn next" href="lesson-33.html">درس بعدی: خط کشیدن روی متن ←</a></div>
+<section class="lesson" data-title="آندرلاین کردن متن" id="lesson-32">
+<h2>32. زیرخط‌دار کردن متن در HTML</h2>
+<p>عنصر <code>u</code> یک نشانه‌گذاری متنی را نمایش می‌دهد که به‌طور قراردادی با خط زیر شناخته می‌شود؛ برای نمونه، می‌توان در یک متن آموزشی غلط املایی را علامت زد. این عنصر ابزار عمومیِ «هر متنی را زیرخط‌دار کن» نیست.</p>
+<div class="note"><strong>هشدار برای طراحی وب:</strong> کاربرها معمولاً زیرخط را نشانهٔ پیوند می‌دانند. متن غیرپیوندی را بی‌دلیل زیرخط‌دار نکنید تا مقصدهای قابل کلیک با نوشتهٔ معمولی اشتباه نشوند.</div>
+<h3>u برای نشانه‌گذاری، نه صرفاً آرایش</h3>
+<p>در این نمونه کلاس، نوع نشانه را روشن می‌کند. برای ظاهر موج‌دار و رنگ آن از CSS کمک می‌گیریم؛ عنصر HTML نقش نشانه‌گذاری را منتقل می‌کند.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p&gt;این واژه را &lt;u class="spelling-error"&gt;درست‌نویسی&lt;/u&gt; بررسی کنید.&lt;/p&gt;
+
+.spelling-error {
+  text-decoration: red wavy underline;
+}</code></pre>
+<p>در مثال واقعی، واژهٔ نشانه‌گذاری‌شده باید واقعاً خطای مورد بحث باشد. اگر مسئله فقط رنگ یا خط تزئینی است، لازم نیست معنای annotation به سند اضافه کنید.</p>
+<h3>خط زیر تزئینی با CSS</h3>
+<p>برای خط زیرِ تزئینی می‌توانید از <code>text-decoration</code> روی یک کلاس استفاده کنید. این کار همچنان باید با وضوح پیوندها سازگار باشد؛ خط زیر را برای پیوندهای واقعی نگه دارید یا نشانهٔ دیگری برای متن غیرپیوندی انتخاب کنید.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;span class="underline-style"&gt;متن با آرایش زیرخط&lt;/span&gt;
+
+.underline-style {
+  text-decoration: underline;
+}</code></pre>
+<h3>عناصر دیگری که با زیرخط اشتباه می‌شوند</h3>
+<ul><li>برای تأکید معنایی از <code>em</code> استفاده کنید؛ کاربرد آن الزاماً خط زیر نیست.</li><li>برای اهمیت زیاد از <code>strong</code> استفاده کنید.</li><li>برای متن مرتبط در یک بافت خاص، <code>mark</code> ممکن است مناسب باشد.</li><li>برای پیوند به مقصدی دیگر، عنصر <code>a</code> بسازید؛ ظاهر زیرخط به تنهایی پیوند ایجاد نمی‌کند.</li></ul>
+<h3>تمرین و پاسخ</h3>
+<p>در یک صفحه، یک کلمهٔ غلط املایی و یک پیوند دارید. کدام عنصر برای هرکدام مناسب‌تر است؟</p>
+<div class="note"><strong>پاسخ:</strong> برای نشانه‌گذاری غلط املایی می‌توان <code>u</code> با کلاس مشخص به کار برد؛ برای رفتن به مقصد، از <code>a href="..."</code> استفاده کنید. زیرخط تزئینی به تنهایی پیوند نیست.</div>
+<h3>جمع‌بندی</h3>
+<ul><li><code>u</code> برای annotation قراردادی است، نه استایل عمومی.</li><li>ظاهر زیرخط را می‌توان با CSS کنترل کرد.</li><li>زیرخط در وب انتظارِ پیوند ایجاد می‌کند؛ مراقب وضوح و دسترس‌پذیری باشید.</li></ul>
+<p>در <a href="lesson-31.html">درس قبل</a> با em و i آشنا شدید. در <a href="lesson-33.html">درس بعد</a> تفاوت محتوای حذف‌شده با متنِ دیگر معتبر نیست را می‌بینید. مرجع: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/u" target="_blank" rel="noopener noreferrer">مرجع u در MDN</a>.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-31.html">→ درس قبلی: ایتالیک کردن متن</a><a class="nav-btn next" href="lesson-33.html">درس بعدی: خط کشیدن روی متن ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>
@@ -502,7 +529,7 @@ a:focus-visible,button:focus-visible{
 <a class="toc-link" href="lesson-09.html"><span>9.</span> برچسب‌های پایه‌ای در HTML</a>
 <a class="toc-link" href="lesson-10.html"><span>10.</span> برچسب‌های تیتر</a>
 <a class="toc-link" href="lesson-11.html"><span>11.</span> برچسب پاراگراف</a>
-<a class="toc-link" href="lesson-12.html"><span>12.</span> برچسب شکست لینک</a>
+<a class="toc-link" href="lesson-12.html"><span>12.</span> برچسب شکست خط</a>
 <a class="toc-link" href="lesson-13.html"><span>13.</span> مرکزگذاری متن</a>
 <a class="toc-link" href="lesson-14.html"><span>14.</span> خطوط افقی</a>
 <a class="toc-link" href="lesson-15.html"><span>15.</span> حفظ طراحی</a>
@@ -515,7 +542,7 @@ a:focus-visible,button:focus-visible{
 <a class="toc-link" href="lesson-22.html"><span>22.</span> ویژگی title</a>
 <a class="toc-link" href="lesson-23.html"><span>23.</span> ویژگی class</a>
 <a class="toc-link" href="lesson-24.html"><span>24.</span> ویژگی style</a>
-<a class="toc-link" href="lesson-25.html"><span>25.</span> درونی کردن ویژگی‌ها</a>
+<a class="toc-link" href="lesson-25.html"><span>25.</span> ویژگی‌های بین‌المللی‌سازی HTML</a>
 <a class="toc-link" href="lesson-26.html"><span>26.</span> ویژگی dir</a>
 <a class="toc-link" href="lesson-27.html"><span>27.</span> ویژگی xml:lang</a>
 <a class="toc-link" href="lesson-28.html"><span>28.</span> ویژگی‌های عمومی</a>
