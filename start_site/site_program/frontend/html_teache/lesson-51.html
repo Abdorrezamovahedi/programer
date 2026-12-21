@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>51. تعیین تنظیم کاراکتر | MCD Code Up</title>
+<meta content="آموزش charset در HTML و انتخاب UTF-8 برای نمایش درست حروف فارسی، عربی و نشانه‌ها؛ شامل مثال، خطاهای رایج و تمرین." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>51. تنظیم charset و UTF-8 در HTML | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,78 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>51. تنظیم نویسه‌گذاری UTF-8 در HTML</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-50.html">→ درس قبلی: تنظیم نام نگارنده</a><a class="nav-btn next" href="lesson-52.html">درس بعدی: آموزش استفاده از comment در HTML ←</a></div>
-<section class="lesson" data-title="تعیین تنظیم کاراکتر" id="lesson-51"><h2>51. تعیین تنظیم کاراکتر</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-50.html">→ درس قبلی: تنظیم نام نگارنده</a><a class="nav-btn next" href="lesson-52.html">درس بعدی: آموزش استفاده از comment در HTML ←</a></div>
+<section class="lesson" data-title="تنظیم charset و UTF-8 در HTML" id="lesson-51">
+<h2>51. تنظیم charset و UTF-8 در HTML</h2>
+<p>مرورگر برای نمایش درست متن باید بداند نویسه‌های فایل با چه روشی ذخیره شده‌اند. این روش را <span class="key-term">نویسه‌گذاری</span> یا <span class="key-term">character encoding</span> می‌نامیم. اگر روش فایل و تنظیم صفحه با هم هماهنگ نباشند، ممکن است حروف فارسی به شکل علامت‌های ناخوانا دیده شوند.</p>
+<h3>UTF-8 چیست؟</h3>
+<p><code>UTF-8</code> روش رایجی برای نگهداری متن در وب است و زبان‌های گوناگون، از جمله فارسی، را پشتیبانی می‌کند. در HTML این تنظیم را با ویژگی <code>charset</code> مشخص می‌کنیم:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;صفحهٔ فارسی&lt;/title&gt;
+&lt;/head&gt;</code></pre>
+<p class="note"><strong>جای درست:</strong> تگ <code>charset</code> را نزدیک ابتدای بخش <code>head</code> قرار دهید تا مرورگر پیش از خواندن بیشتر صفحه، روش نویسه‌گذاری را بداند.</p>
+<h3>تنظیم HTML به‌تنهایی کافی نیست</h3>
+<p>بهتر است خود فایل نیز هنگام ذخیره‌سازی با روش <code>UTF-8</code> ذخیره شود. اگر فایل با روش دیگری ذخیره شده اما در صفحه <code>UTF-8</code> نوشته‌اید، فقط تغییر تگ ممکن است متن خراب‌شده را درست نکند؛ باید فایل را در ویرایشگر با رمزگذاری مناسب ذخیره کنید.</p>
+<h3>نشانه‌های تنظیم نادرست</h3>
+<p>اگر به‌جای حروف فارسی علامت سؤال، مربع یا رشته‌هایی مانند «Ø» می‌بینید، تنظیم نویسه‌گذاری فایل و صفحه را بررسی کنید. سپس فایل را دوباره ذخیره کنید و صفحه را تازه‌سازی کنید. اگر متن فقط در یک بخش خراب است، منبع همان متن یا فایل واردشده را هم بررسی کنید.</p>
+<h3>نمونهٔ کامل برای صفحهٔ فارسی</h3>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fa" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;نمونهٔ صفحهٔ فارسی&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;سلام، دنیای وب!&lt;/h1&gt;
+  &lt;p&gt;این صفحه حروف فارسی را نمایش می‌دهد.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>ویژگی <code>lang="fa"</code> زبان محتوای صفحه را معرفی می‌کند و <code>dir="rtl"</code> جهت راست‌به‌چپ را مشخص می‌کند. این دو ویژگی با <code>charset</code> فرق دارند و هرکدام وظیفهٔ جداگانه‌ای دارند.</p>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>مقدار <code>UTF-8</code> را نادرست ننویسید؛ تفاوت حروف بزرگ و کوچک معمولاً مهم نیست، اما املای نام باید درست باشد.</li>
+<li>وجود تگ در HTML را با روش ذخیرهٔ واقعی فایل در ویرایشگر یکی ندانید.</li>
+<li>جهت راست‌به‌چپ را جایگزین نویسه‌گذاری نکنید؛ <code>dir</code> و <code>charset</code> دو کار متفاوت انجام می‌دهند.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: بررسی نمایش متن فارسی</h3>
+<p>فایل زیر را با ویرایشگری که امکان انتخاب UTF-8 دارد ذخیره کنید و آن را در مرورگر باز کنید:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fa" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;آزمایش متن فارسی&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;زبان فارسی در HTML&lt;/h1&gt;
+  &lt;p&gt;حروف، عددها و نشانه‌ها باید خوانا باشند.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> حروف فارسی باید خوانا باشند و متن راست‌به‌چپ نمایش داده شود. اگر حروف خراب‌اند، هم تنظیم ذخیرهٔ فایل و هم تگ <code>charset</code> را بررسی کنید.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>متن فارسی نمونه را با جملهٔ دلخواه خود جایگزین کنید.</li><li>مقدار <code>charset</code> را پیدا کنید و مطمئن شوید <code>UTF-8</code> است.</li><li>مقدار <code>lang</code> و <code>dir</code> را پیدا کنید و وظیفهٔ هرکدام را جدا توضیح دهید.</li><li>فایل را در ویرایشگر با UTF-8 ذخیره کنید، سپس آن را ببندید و دوباره در مرورگر باز کنید.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> صفحه‌ای بسازید که در آن فارسی و چند واژهٔ انگلیسی کنار هم آمده باشد. مطمئن شوید متن فارسی خواناست و زبان سند، جهت متن و نویسه‌گذاری را با هم اشتباه نگرفته‌اید.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>فایل واقعاً با UTF-8 ذخیره شده است.</li><li>تگ charset نزدیک ابتدای head آمده است.</li><li>زبان فارسی با <code>lang="fa"</code> مشخص شده است.</li><li>جهت راست‌به‌چپ با <code>dir="rtl"</code> تعیین شده است.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>اگر meta charset را اضافه کنم، هر متن خراب‌شده‌ای درست می‌شود؟</strong><br>نه همیشه؛ خود فایل هم باید با همان روش ذخیره شده باشد. اگر قبلاً با روش دیگری ذخیره شده، آن را از ویرایشگر به UTF-8 تبدیل و دوباره ذخیره کنید.</p>
+<p><strong>آیا UTF-8 فقط برای فارسی است؟</strong><br>خیر. این روش برای نوشتن متن بسیاری از زبان‌ها و نشانه‌ها استفاده می‌شود.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-50.html">→ درس قبلی: تنظیم نام نگارنده</a><a class="nav-btn next" href="lesson-52.html">درس بعدی: آموزش استفاده از comment در HTML ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>62. تنظیم حاشیه تصویر | MCD Code Up</title>
+<meta content="افزودن کادر و گوشه‌های گرد به تصویر با CSS را یاد بگیرید و تفاوت border در CSS با ویژگی منسوخ HTML را با مثال ببینید." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>62. افزودن کادر به تصویر با CSS | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,78 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>62. کادر تصویر با CSS</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-61.html">→ درس قبلی: تنظیم طول و عرض تصویر</a><a class="nav-btn next" href="lesson-63.html">درس بعدی: تنظیم هم‌ترازی تصویر ←</a></div>
-<section class="lesson" data-title="تنظیم حاشیه تصویر" id="lesson-62"><h2>62. تنظیم حاشیه تصویر</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-61.html">→ درس قبلی: تنظیم طول و عرض تصویر</a><a class="nav-btn next" href="lesson-63.html">درس بعدی: تنظیم هم‌ترازی تصویر ←</a></div>
+<section class="lesson" data-title="افزودن کادر و حاشیه به تصویر با CSS" id="lesson-62">
+<h2>62. افزودن کادر به تصویر با CSS</h2>
+<p>برای کشیدن کادر دور تصویر، در صفحه‌های امروزی از ویژگی <code>border</code> در CSS استفاده می‌کنیم. این ویژگی می‌تواند ضخامت، نوع خط و رنگ کادر را مشخص کند. تگ <code>img</code> محتوای تصویر را معرفی می‌کند و شیوه‌نامه ظاهر کادر را کنترل می‌کند.</p>
+<h3>ساخت یک کادر ساده</h3>
+<p>در این نمونه، کادر دو پیکسل ضخامت دارد، خط آن پیوسته است و رنگ سبز دارد:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;img class="framed-image" src="images/garden.jpg"
+     alt="گل‌ها در باغچه" width="600" height="400"&gt;
+
+&lt;style&gt;
+  .framed-image {
+    border: 2px solid #16794a;
+  }
+&lt;/style&gt;</code></pre>
+<p>سه بخش اصلی مقدار <code>border</code> عبارت‌اند از ضخامت، نوع خط و رنگ. اگر نوع خط را نیاورید، ممکن است کادر دیده نشود؛ <code>solid</code> خط پیوسته می‌سازد.</p>
+<h3>گوشه‌های گرد و فاصله</h3>
+<p>می‌توانید با <code>border-radius</code> گوشه‌ها را گرد و با <code>padding</code> فاصلهٔ درونی ایجاد کنید. چون تصویر خودش محتواست، برای فاصلهٔ بیرونی از <code>margin</code> استفاده می‌شود؛ اگر به ظرف و فاصلهٔ داخلی نیاز دارید، تصویر را داخل یک عنصر گروه‌بندی قرار دهید.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>.framed-image {
+  border: 2px solid #16794a;
+  border-radius: 12px;
+  margin: 12px 0;
+}</code></pre>
+<h3>ویژگی قدیمی border در HTML</h3>
+<p>در کدهای قدیمی ممکن است روی تصویر ویژگی‌ای مانند <code>border="1"</code> ببینید. برای ساخت صفحهٔ تازه، ظاهر را با CSS تنظیم کنید. این کار رنگ، ضخامت و حالت کادر را در یک جای روشن نگه می‌دارد و با طراحی بقیهٔ سایت هماهنگ‌تر است.</p>
+<h3>کادر نباید جای توضیح تصویر را بگیرد</h3>
+<p>کادر فقط ظاهر را عوض می‌کند و چیزی دربارهٔ معنای تصویر نمی‌گوید. برای تصویر معنادار همچنان متن <code>alt</code> مناسب لازم است. رنگ کادر را هم طوری انتخاب کنید که با پس‌زمینه تفاوت کافی داشته باشد و بخش مهم تصویر را نپوشاند.</p>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>برای ساخت کادر جدید به ویژگی قدیمی <code>border</code> در HTML تکیه نکنید.</li>
+<li>بدون تعیین نوع خط، انتظار نداشته باشید کادر دیده شود.</li>
+<li>کادر خیلی ضخیم یا رنگی انتخاب نکنید که توجه را از خود تصویر بگیرد.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: ساخت تصویر قاب‌دار</h3>
+<p>نمونه را در صفحهٔ خود قرار دهید و مقدارهای رنگ و گردی گوشه را تغییر دهید:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;img class="photo-frame" src="images/park.jpg"
+     alt="مسیر پیاده‌روی در پارک"
+     width="640" height="420"&gt;
+
+&lt;style&gt;
+  .photo-frame {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 3px solid #16794a;
+    border-radius: 10px;
+    margin-block: 16px;
+  }
+&lt;/style&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> تصویر کادری سبز و گوشه‌های گرد دارد؛ در صفحهٔ باریک نیز از ظرف خود بیرون نمی‌زند.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>یک کادر پیوسته با ضخامت دو پیکسل اضافه کنید.</li><li>رنگ کادر را عوض و تفاوت آن را روی پس‌زمینه بررسی کنید.</li><li>مقدار <code>border-radius</code> را تغییر دهید.</li><li>ویژگی قدیمی border را از نمونهٔ قدیمی حذف و ظاهر را با CSS دوباره بسازید.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> تصویری برای کارت معرفی بسازید که کادر آن با رنگ اصلی سایت هماهنگ باشد، اما از خود تصویر مهم‌تر به نظر نرسد. اندازهٔ واکنش‌گرا و متن جایگزین را هم حفظ کنید.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>کادر با CSS تعریف شده است.</li><li>ضخامت، نوع خط و رنگ قابل‌مشاهده‌اند.</li><li>تصویر در اندازهٔ کوچک از ظرف بیرون نمی‌زند.</li><li>متن alt به‌خاطر افزودن کادر حذف نشده است.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا کادر بخشی از فایل تصویر می‌شود؟</strong><br>خیر. کادر CSS است و فقط هنگام نمایش روی تصویر دیده می‌شود؛ فایل اصلی تغییر نمی‌کند.</p>
+<p><strong>برای کادر مستطیلی یا گرد باید از HTML استفاده کنم؟</strong><br>ساختار تصویر با HTML می‌آید و شکل کادر را با CSS، مانند <code>border</code> و <code>border-radius</code>، تنظیم می‌کنید.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-61.html">→ درس قبلی: تنظیم طول و عرض تصویر</a><a class="nav-btn next" href="lesson-63.html">درس بعدی: تنظیم هم‌ترازی تصویر ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

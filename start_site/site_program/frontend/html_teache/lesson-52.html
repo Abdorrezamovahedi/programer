@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>52. آموزش استفاده از comment در HTML | MCD Code Up</title>
+<meta content="آموزش نوشتن کامنت در HTML با نشانه‌های <!-- و -->؛ کاربرد برای توضیح کد، نکته‌های امنیتی و تمرین عملی." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>52. کامنت در HTML چیست؟ آموزش نوشتن comment | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,73 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>52. کامنت‌نویسی در HTML</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-51.html">→ درس قبلی: تعیین تنظیم کاراکتر</a><a class="nav-btn next" href="lesson-53.html">درس بعدی: کامنت‌های معتبر در مقابل کامنت‌های نامعتبر ←</a></div>
-<section class="lesson" data-title="آموزش استفاده از comment در HTML" id="lesson-52"><h2>52. آموزش استفاده از comment در HTML</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-51.html">→ درس قبلی: تعیین تنظیم کاراکتر</a><a class="nav-btn next" href="lesson-53.html">درس بعدی: کامنت‌های معتبر در مقابل کامنت‌های نامعتبر ←</a></div>
+<section class="lesson" data-title="کامنت در HTML چیست؟" id="lesson-52">
+<h2>52. نوشتن کامنت در HTML</h2>
+<p>کامنت یا <span class="key-term">comment</span> یادداشتی در کد است که مرورگر آن را به‌عنوان متن معمولی صفحه نمایش نمی‌دهد. می‌توان از کامنت برای توضیح بخش‌های کد یا گذاشتن یادآوری کوتاه برای خود و همکاران استفاده کرد.</p>
+<h3>ساختار کامنت در HTML</h3>
+<p>کامنت با <code>&lt;!--</code> شروع می‌شود و با <code>--&gt;</code> پایان می‌یابد:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;!-- این یک توضیح برای برنامه‌نویس است --&gt;
+&lt;h1&gt;صفحهٔ آموزش HTML&lt;/h1&gt;</code></pre>
+<p class="note"><strong>نتیجه:</strong> مرورگر تیتر را نشان می‌دهد، اما خود جملهٔ داخل کامنت به‌صورت عادی در صفحه دیده نمی‌شود.</p>
+<h3>کامنت در میانهٔ صفحه</h3>
+<p>می‌توان کامنت را پیش یا پس از یک عنصر گذاشت. اگر کامنت بین دو تکهٔ متن درون یک پاراگراف قرار گیرد، متن پیش و پس از آن همچنان در همان پاراگراف نمایش داده می‌شود:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p&gt;این بخش دیده می‌شود.
+  &lt;!-- یادداشت کوتاه در کد --&gt;
+  این بخش هم دیده می‌شود.
+&lt;/p&gt;</code></pre>
+<h3>کامنت برای غیرفعال‌کردن موقت کد</h3>
+<p>در زمان آزمایش می‌توان یک عنصر را موقتاً داخل کامنت گذاشت تا مرورگر آن را تفسیر نکند. اما این روش جای حذف دائمی کد استفاده‌نشده یا روش روشن‌تر برای فعال‌کردن و غیرفعال‌کردن قابلیت‌ها را نمی‌گیرد.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;!--
+&lt;p&gt;این بند موقتاً در صفحه نمایش داده نمی‌شود.&lt;/p&gt;
+--&gt;</code></pre>
+<h3>کامنت را امن فرض نکنید</h3>
+<p>کامنت‌ها در فایل HTML یا کد منبعی که به مرورگر فرستاده می‌شود وجود دارند و کاربر ممکن است آن‌ها را با ابزارهای مرورگر بخواند. پس رمز عبور، کلید دسترسی، اطلاعات شخصی یا هر دادهٔ محرمانه‌ای را داخل کامنت قرار ندهید. کامنت فقط برای مرتب‌کردن و توضیح کد است، نه پنهان‌کردن اطلاعات.</p>
+<h3>چه زمانی کامنت مفید است؟</h3>
+<ul>
+<li>وقتی دلیل یک انتخاب در کد از خود کد روشن نیست.</li>
+<li>برای مشخص‌کردن بخش‌های بزرگ یک فایل، مانند بخش سرآیند یا پاورقی.</li>
+<li>برای یادداشت کوتاه و به‌روز دربارهٔ کاری که هنوز نیاز به پیگیری دارد.</li>
+</ul>
+<p>برای توضیح کاری که کد خودش به‌روشنی انجام می‌دهد، کامنت اضافه نکنید. توضیح‌های نادرست یا قدیمی ممکن است از خود کد گمراه‌کننده‌تر باشند.</p>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>علامت پایانی <code>--&gt;</code> را فراموش نکنید؛ کامنتِ بسته‌نشده ممکن است بخش بزرگی از صفحه را پنهان کند.</li>
+<li>کامنت را با برچسبی که متن را در صفحه نشان می‌دهد اشتباه نگیرید.</li>
+<li>برای مخفی‌کردن رمز یا کد حساس به کامنت تکیه نکنید.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: توضیح بخش‌های صفحه</h3>
+<p>کد زیر را اجرا کنید. خط‌های کامنت در خروجی عادی دیده نمی‌شوند:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;!-- سرآغاز محتوای صفحه --&gt;
+&lt;main&gt;
+  &lt;h1&gt;راهنمای کتابخانه&lt;/h1&gt;
+  &lt;p&gt;در این صفحه کتاب‌های پیشنهادی را می‌بینید.&lt;/p&gt;
+&lt;/main&gt;
+&lt;!-- پایان محتوای اصلی --&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> تیتر و پاراگراف روی صفحه دیده می‌شوند؛ یادداشت‌های آغاز و پایان فقط در کد وجود دارند.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>یک کامنت کوتاه پیش از تیتر بنویسید.</li><li>یک پاراگراف را در یک کامنت جداگانه قرار دهید و بررسی کنید که نمایش داده نمی‌شود.</li><li>کامنت پایانی را موقتاً حذف کنید تا متوجه شوید چرا پایان‌دادن درست اهمیت دارد؛ سپس آن را برگردانید.</li><li>هرگز اطلاعات محرمانه را در یادداشت‌های خود قرار ندهید.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> صفحه‌ای با سه بخش بسازید و فقط برای بخش‌هایی که نام یا دلیلشان از کد روشن نیست کامنت بنویسید. از همکلاسی بخواهید کد را بخواند و بگوید آیا کامنت‌ها کمک‌کننده‌اند.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>کامنت با <code>&lt;!--</code> آغاز و با <code>--&gt;</code> پایان می‌یابد.</li><li>یادداشت اطلاعات محرمانه ندارد.</li><li>کامنت کوتاه، درست و هنوز به‌روز است.</li><li>برای توضیح واضح هر خط، کامنت اضافی نوشته نشده است.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا کامنت در صفحهٔ وب نمایش داده می‌شود؟</strong><br>در نمایش عادی صفحه خیر، اما ممکن است در کد منبع یا ابزارهای مرورگر قابل‌دیدن باشد.</p>
+<p><strong>آیا می‌توان کامنت را داخل کامنت دیگری نوشت؟</strong><br>کامنت‌های HTML تو‌در‌تو نیستند؛ نشانه‌های پایان ممکن است زودتر از انتظار کامنت بیرونی را ببندند. در درس بعدی این محدودیت را با نمونه بررسی می‌کنیم.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-51.html">→ درس قبلی: تعیین تنظیم کاراکتر</a><a class="nav-btn next" href="lesson-53.html">درس بعدی: کامنت‌های معتبر در مقابل کامنت‌های نامعتبر ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

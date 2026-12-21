@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>40. متن کوچک‌تر | MCD Code Up</title>
+<meta content="کاربرد درست عنصر small در HTML برای یادداشت‌های جانبی و نوشته‌های ریز را با مثال، تفاوت آن با CSS و تمرین یاد بگیرید." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>40. متن کوچک و عنصر small در HTML | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,67 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>40. عنصر small در HTML</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-39.html">→ درس قبلی: متن بزرگ‌تر</a><a class="nav-btn next" href="lesson-41.html">درس بعدی: گروه‌بندی محتوا ←</a></div>
-<section class="lesson" data-title="متن کوچک‌تر" id="lesson-40"><h2>40. متن کوچک‌تر</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-39.html">→ درس قبلی: متن بزرگ‌تر</a><a class="nav-btn next" href="lesson-41.html">درس بعدی: گروه‌بندی محتوا ←</a></div>
+<section class="lesson" data-title="متن کوچک و عنصر small در HTML" id="lesson-40">
+<h2>40. نمایش نوشتهٔ جانبی با عنصر small</h2>
+<p>عنصر <code>&lt;small&gt;</code> برای نوشته‌های جانبی و ریزتر به کار می‌رود؛ مانند توضیح حقوق نشر، شرط کوتاه یا یادداشت تکمیلی. مرورگر معمولاً متن آن را کوچک‌تر نشان می‌دهد. نکتهٔ مهم این است که <code>small</code> فقط ابزار کوچک‌کردن هر متن دلخواه نیست؛ باید نوشته واقعاً نقش یک توضیح جانبی داشته باشد.</p>
+<h3>ساختار عنصر small</h3>
+<p>نوشتهٔ جانبی را درون برچسب‌های <code>small</code> قرار دهید. این عنصر می‌تواند داخل جمله یا در پایان یک بخش بیاید:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p&gt;این راهنما برای شروع HTML نوشته شده است.
+  &lt;small&gt;آخرین بازبینی: آذر ۱۴۰۵&lt;/small&gt;
+&lt;/p&gt;</code></pre>
+<p class="note"><strong>نتیجه:</strong> عبارت «آخرین بازبینی» معمولاً کوچک‌تر دیده می‌شود و همچنان بخشی از همان بند است.</p>
+<h3>کاربردهای مناسب</h3>
+<ul>
+<li>یادداشت کوتاه و جانبی دربارهٔ یک مطلب.</li>
+<li>متن حقوق نشر یا توضیح کوتاه شرایط استفاده.</li>
+<li>اطلاعات تکمیلی که از متن اصلی اهمیت کمتری دارد، اما هنوز باید خوانده شود.</li>
+</ul>
+<p>برای نمونه، در انتهای صفحه می‌توان متن حق نشر را با <code>small</code> مشخص کرد. اگر اندازهٔ آن را می‌خواهید تغییر دهید، می‌توانید ظاهرش را با CSS تنظیم کنید؛ اما نقش عنصر را بر اساس معنی متن انتخاب کنید.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;footer&gt;
+  &lt;p&gt;راهنمای مقدماتی HTML&lt;/p&gt;
+  &lt;small&gt;© ۱۴۰۵ — استفاده از این متن با ذکر منبع مجاز است.&lt;/small&gt;
+&lt;/footer&gt;</code></pre>
+<h3>تفاوت small و CSS</h3>
+<p>اگر فقط می‌خواهید یک متن را از نظر ظاهری کوچک‌تر کنید، CSS گزینهٔ مناسب‌تری است. عنصر <code>small</code> برای محتوای جانبی است و نباید جایگزین انتخاب درست عنوان‌ها یا بندها شود. همچنین متن مهم را فقط به دلیل کوچک‌بودن با <code>small</code> پنهان یا کم‌اهمیت نکنید.</p>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>کل بندها یا تیترهای مهم را داخل <code>small</code> نگذارید؛ ابتدا نقش واقعی محتوا را مشخص کنید.</li>
+<li>برای کوچک‌کردن متن صفحه از برچسب‌های قدیمیِ مربوط به ظاهر استفاده نکنید؛ ظاهر را با CSS کنترل کنید.</li>
+<li>متن کوچک را آن‌قدر ریز نکنید که خواندنش برای کاربران دشوار شود.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: افزودن یادداشت پایانی</h3>
+<p>یک فایل HTML بسازید و این نمونه را در آن قرار دهید. سپس آن را در مرورگر باز کنید.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;h1&gt;راهنمای نگهداری کتاب&lt;/h1&gt;
+&lt;p&gt;کتاب را در جای خشک و دور از نور مستقیم نگه دارید.&lt;/p&gt;
+&lt;p&gt;از تا کردن صفحه‌ها خودداری کنید.&lt;/p&gt;
+&lt;footer&gt;
+  &lt;small&gt;این نوشته یک راهنمای عمومی است.&lt;/small&gt;
+&lt;/footer&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> دو بند اصلی با اندازهٔ عادی نمایش داده می‌شوند و یادداشت پایانی معمولاً کوچک‌تر است.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>نمونه را اجرا و یادداشت پایانی را پیدا کنید.</li><li>یک توضیح کوتاه مرتبط با بند اول اضافه کنید و بررسی کنید آیا نقش جانبی دارد.</li><li>برای یک عنوان مهم از <code>small</code> استفاده نکنید؛ عنصر عنوان مناسب را نگه دارید.</li><li>اندازهٔ یادداشت را با CSS تغییر دهید و ببینید ظاهر و معنی دو موضوع جدا هستند.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> یک کارت معرفی برای یک کتاب بسازید که نام، توضیح اصلی و یک یادداشت کوتاه دربارهٔ نویسنده داشته باشد. فقط یادداشت جانبی را با <code>small</code> نشانه‌گذاری کنید.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>متن داخل <code>small</code> واقعاً جانبی و تکمیلی است.</li><li>عنوان و متن اصلی بی‌دلیل کوچک نشده‌اند.</li><li>اندازهٔ متن کوچک هنوز خواناست.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا small همیشه باید در انتهای صفحه باشد؟</strong><br>خیر. می‌تواند کنار هر محتوای مرتبطی بیاید؛ مهم این است که متن نقش توضیح جانبی داشته باشد.</p>
+<p><strong>اگر فقط ظاهر کوچک می‌خواهم، چه کار کنم؟</strong><br>از CSS استفاده کنید و ساختار HTML را بر پایهٔ معنی محتوا انتخاب کنید.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-39.html">→ درس قبلی: متن بزرگ‌تر</a><a class="nav-btn next" href="lesson-41.html">درس بعدی: گروه‌بندی محتوا ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

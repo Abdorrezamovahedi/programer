@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>41. گروه‌بندی محتوا | MCD Code Up</title>
+<meta content="یاد بگیرید چگونه با عنصر div در HTML محتوای مرتبط را گروه‌بندی کنید، چه زمانی از آن استفاده نکنید و نمونهٔ عملی بسازید." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>41. گروه‌بندی محتوا در HTML با عنصر div | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,79 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>41. گروه‌بندی محتوا با div</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-40.html">→ درس قبلی: متن کوچک‌تر</a><a class="nav-btn next" href="lesson-42.html">درس بعدی: آموزش Meta Tag در HTML ←</a></div>
-<section class="lesson" data-title="گروه‌بندی محتوا" id="lesson-41"><h2>41. گروه‌بندی محتوا</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-40.html">→ درس قبلی: متن کوچک‌تر</a><a class="nav-btn next" href="lesson-42.html">درس بعدی: آموزش Meta Tag در HTML ←</a></div>
+<section class="lesson" data-title="گروه‌بندی محتوا در HTML با عنصر div" id="lesson-41">
+<h2>41. گروه‌بندی محتوا با عنصر div</h2>
+<p>عنصر <code>&lt;div&gt;</code> یک ظرف عمومی برای گروه‌کردن بخش‌هایی از صفحه است. خودش معنی ویژه‌ای مثل «مقاله» یا «منوی راهبری» ندارد، اما کمک می‌کند چند عنصر مرتبط را کنار هم قرار دهیم و بعد با CSS یا JavaScript روی آن گروه کار کنیم.</p>
+<h3>ساختار سادهٔ div</h3>
+<p>هر چیزی که داخل برچسب باز و بستهٔ <code>div</code> قرار بگیرد، عضو همان گروه است:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;div&gt;
+  &lt;h2&gt;کتاب‌های پیشنهادی&lt;/h2&gt;
+  &lt;p&gt;چند کتاب برای شروع یادگیری وب.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+<p class="note"><strong>نتیجه:</strong> تیتر و پاراگراف هر دو در یک گروه قرار می‌گیرند. خود <code>div</code> ظاهر ویژه‌ای ندارد و بدون CSS معمولاً به‌صورت یک بخش عادی در صفحه دیده می‌شود.</p>
+<h3>گروه‌بندی برای استایل‌دهی</h3>
+<p>معمولاً با ویژگی <code>class</code> نامی برای گروه می‌گذاریم تا بتوانیم آن را در CSS پیدا کنیم. نام کلاس باید کوتاه و مرتبط با کاربرد آن بخش باشد:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;div class="book-card"&gt;
+  &lt;h2&gt;سفر به دنیای وب&lt;/h2&gt;
+  &lt;p&gt;یک راهنمای مقدماتی برای یادگیری وب.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+<p>ویژگی <code>class</code> ظاهر را به‌تنهایی تغییر نمی‌دهد. بعداً در CSS می‌توانیم برای کلاس <code>book-card</code> رنگ، فاصله یا کادر تعریف کنیم. در این درس، هدف فقط شناخت گروه‌بندی در HTML است.</p>
+<h3>چه زمانی div انتخاب خوبی نیست؟</h3>
+<p>اگر عنصر معناییِ مناسب‌تری برای محتوا وجود دارد، همان را انتخاب کنید. برای محتوای مستقل، <code>article</code>؛ برای بخش موضوعی دارای تیتر، <code>section</code>؛ و برای بخش اصلی صفحه، <code>main</code> معنی روشن‌تری از <code>div</code> دارند. از <code>div</code> زمانی استفاده کنید که فقط به یک ظرف عمومی نیاز دارید و عنصر معنایی دقیق‌تری مناسب نیست.</p>
+<h3>گروه‌های تو‌در‌تو</h3>
+<p>می‌توان یک <code>div</code> را داخل <code>div</code> دیگر قرار داد؛ برای نمونه، یک گروه بیرونی برای فهرست کارت‌ها و یک گروه جدا برای هر کارت. برچسب‌ها را مرتب ببندید و از تو‌در‌توییِ بی‌دلیل پرهیز کنید تا ساختار صفحه خوانا بماند.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;div class="book-list"&gt;
+  &lt;div class="book-card"&gt;
+    &lt;h2&gt;کتاب اول&lt;/h2&gt;
+    &lt;p&gt;توضیح کوتاه کتاب اول.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="book-card"&gt;
+    &lt;h2&gt;کتاب دوم&lt;/h2&gt;
+    &lt;p&gt;توضیح کوتاه کتاب دوم.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>برای هر عنصر یک <code>div</code> جدا نسازید؛ فقط وقتی گروه‌بندی به ساختار یا کار بعدی کمک می‌کند از آن استفاده کنید.</li>
+<li>برای تیتر، فهرست یا پاراگراف از <code>div</code> به‌جای عنصر درست استفاده نکنید.</li>
+<li>نام کلاس‌هایی مانند <code>red</code> را بر اساس رنگ انتخاب نکنید؛ نامی برگزینید که نقش بخش را توضیح دهد، مانند <code>book-card</code>.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: ساخت دو کارت کتاب</h3>
+<p>نمونه را اجرا کنید. در این مرحله گروه‌ها فقط ساختار HTML هستند و هنوز ظاهر اختصاصی ندارند.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;h1&gt;پیشنهادهای مطالعه&lt;/h1&gt;
+&lt;div class="book-card"&gt;
+  &lt;h2&gt;کتاب اول&lt;/h2&gt;
+  &lt;p&gt;مناسب شروع یادگیری وب.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="book-card"&gt;
+  &lt;h2&gt;کتاب دوم&lt;/h2&gt;
+  &lt;p&gt;مناسب تمرین ساخت صفحه.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> یک تیتر اصلی و دو گروه شامل تیتر و توضیح نمایش داده می‌شود. بدون CSS، کارت‌ها ممکن است شبیه جعبه‌های جدا دیده نشوند؛ گروه‌بندی در ساختار کد وجود دارد.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>برای هر کتاب یک <code>div</code> جدا بسازید.</li><li>برای هر گروه یک کلاس با نامی مرتبط قرار دهید.</li><li>یک گروه بیرونی برای هر دو کارت بسازید و برچسب پایانی آن را در جای درست بنویسید.</li><li>برای بخش اصلی مقاله تصمیم بگیرید آیا <code>main</code> یا <code>section</code> معنی دقیق‌تری از <code>div</code> دارد.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> سه گروه برای یک صفحهٔ معرفی بسازید: معرفی دوره، فهرست سه درس و یادداشت پایانی. برای هر بخش انتخاب کنید آیا ظرف عمومی <code>div</code> مناسب است یا عنصر معنایی دیگری بهتر است.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>هر گروه واقعاً چند محتوای مرتبط را کنار هم قرار می‌دهد.</li><li>عنصر معنایی مناسب‌تر بی‌دلیل با <code>div</code> جایگزین نشده است.</li><li>همهٔ برچسب‌ها درست و به ترتیب بسته شده‌اند.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا div چیزی را در صفحه نمایش می‌دهد؟</strong><br>خودش محتوایی اضافه نمی‌کند؛ عناصر درون آن دیده می‌شوند و CSS می‌تواند برای گروه ظاهر تعریف کند.</p>
+<p><strong>آیا هر div باید class داشته باشد؟</strong><br>خیر. فقط وقتی لازم است گروه را در CSS، JavaScript یا ابزارهای دیگر پیدا کنید، به آن کلاس بدهید.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-40.html">→ درس قبلی: متن کوچک‌تر</a><a class="nav-btn next" href="lesson-42.html">درس بعدی: آموزش Meta Tag در HTML ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

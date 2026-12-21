@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>56. استفاده از برچسب کامنت | MCD Code Up</title>
+<meta content="آیا در HTML تگ comment وجود دارد؟ تفاوت تگ خیالی comment با نشانه‌های واقعی <!-- --> و روش درست نوشتن یادداشت را بیاموزید." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>56. آیا تگ comment در HTML وجود دارد؟ | MCD Code Up</title>
 <style>
 
 
@@ -482,11 +485,47 @@ a:focus-visible,button:focus-visible{
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>56. روش درست کامنت‌نویسی در HTML</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-55.html">→ درس قبلی: کامنت‌های شرطی</a><a class="nav-btn next" href="lesson-57.html">درس بعدی: کد اسکریپت کامنت ←</a></div>
-<section class="lesson" data-title="استفاده از برچسب کامنت" id="lesson-56"><h2>56. استفاده از برچسب کامنت</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-55.html">→ درس قبلی: کامنت‌های شرطی</a><a class="nav-btn next" href="lesson-57.html">درس بعدی: کد اسکریپت کامنت ←</a></div>
+<section class="lesson" data-title="روش درست کامنت‌نویسی در HTML" id="lesson-56">
+<h2>56. آیا در HTML تگ comment وجود دارد؟</h2>
+<p>در HTML تگی به نام <code>&lt;comment&gt;</code> برای یادداشت برنامه‌نویس وجود ندارد. کامنت با نشانه‌های ویژهٔ <code>&lt;!--</code> و <code>--&gt;</code> نوشته می‌شود. این نشانه‌ها بخشی از دستور زبان HTML هستند، نه یک عنصر معمولی با تگ آغاز و پایان.</p>
+<h3>روش درست نوشتن کامنت</h3>
+<p>توضیح را بین دو نشانه قرار دهید. مرورگر آن را در نمایش عادی صفحه نشان نمی‌دهد:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;!-- توضیحی کوتاه دربارهٔ بخش بعدی --&gt;
+&lt;h1&gt;صفحهٔ معرفی دوره&lt;/h1&gt;</code></pre>
+<h3>چرا از تگ comment استفاده نکنیم؟</h3>
+<p>نوشتن <code>&lt;comment&gt;</code> کامنت HTML نمی‌سازد. مرورگر ممکن است آن را به‌عنوان تگی ناشناخته پردازش کند یا رفتاری غیرمنتظره داشته باشد؛ در هر صورت، این راه معتبر و قابل‌اعتماد برای پنهان‌کردن یادداشت نیست.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;!-- درست: این متن یک کامنت HTML است --&gt;
+
+&lt;comment&gt;این روش کامنت HTML نیست.&lt;/comment&gt;</code></pre>
+<p class="note"><strong>توجه:</strong> کامنت از نمایش معمول صفحه پنهان می‌ماند، اما ممکن است در کد منبع دیده شود؛ پس اطلاعات خصوصی را در آن ننویسید.</p>
+<h3>کامنت را با متن قابل‌دیدن اشتباه نگیرید</h3>
+<p>اگر یادداشتی برای خواننده لازم است، آن را درون یک پاراگراف یا بخش مناسب بنویسید. کامنت برای توضیح کد به برنامه‌نویس است و نباید محتوای مهمی را که کاربر باید بخواند در خود پنهان کند.</p>
+<h3>پرسش‌هایی برای انتخاب روش</h3>
+<ul>
+<li>آیا متن باید در صفحه دیده شود؟ اگر بله، از عنصر محتوایی مانند <code>p</code> استفاده کنید.</li>
+<li>آیا متن فقط برای توضیح کد است؟ اگر بله، از کامنت HTML استفاده کنید.</li>
+<li>آیا متن محرمانه است؟ آن را نه در کامنت و نه در کد ارسالی به مرورگر قرار ندهید.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: مقایسهٔ کامنت و تگ ناشناخته</h3>
+<p>ابتدا نسخهٔ درست را در فایل خود اجرا کنید. خط کامنت نباید در خروجی عادی دیده شود:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;!-- توضیح فقط برای خوانندهٔ کد --&gt;
+&lt;p&gt;این پیام برای بازدیدکننده است.&lt;/p&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> فقط جملهٔ داخل پاراگراف روی صفحه دیده می‌شود؛ توضیح کامنت در نمایش عادی حضور ندارد.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>یک کامنت کوتاه پیش از پاراگراف بنویسید.</li><li>متنی را که کاربر باید بخواند داخل یک <code>p</code> قرار دهید، نه داخل کامنت.</li><li>نمونهٔ <code>comment</code> را از کد واقعی خود حذف کنید؛ به‌جای آن نشانه‌های کامنت HTML را به کار ببرید.</li><li>بررسی کنید هیچ رمز یا دادهٔ خصوصی در یادداشت‌ها نیست.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> سه جمله بنویسید: یکی برای بازدیدکننده، یکی برای برنامه‌نویس، و یکی محرمانه. جملهٔ اول را در بدنه، جملهٔ دوم را در کامنت، و جملهٔ سوم را اصلاً در فایل HTML قرار ندهید.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>از <code>&lt;!-- --&gt;</code> برای کامنت استفاده شده است.</li><li>از <code>&lt;comment&gt;</code> به‌عنوان تگ کامنت استفاده نشده است.</li><li>محتوای لازم برای بازدیدکننده در خود صفحه دیده می‌شود.</li><li>کامنت هیچ اطلاعات محرمانه‌ای ندارد.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا &lt;!--&gt; یک تگ HTML است؟</strong><br>این نشانه‌ها دستور نوشتن کامنت‌اند و عنصر محتوایی مانند <code>p</code> یا <code>div</code> نمی‌سازند.</p>
+<p><strong>آیا کامنت‌ها در اینترنت پنهان می‌مانند؟</strong><br>در نمایش عادی پنهان‌اند، اما هرکس به کد صفحه دسترسی داشته باشد ممکن است آن‌ها را بخواند.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-55.html">→ درس قبلی: کامنت‌های شرطی</a><a class="nav-btn next" href="lesson-57.html">درس بعدی: کد اسکریپت کامنت ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

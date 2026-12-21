@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>57. کد اسکریپت کامنت | MCD Code Up</title>
+<meta content="تفاوت کامنت HTML با کامنت JavaScript را یاد بگیرید؛ آشنایی با // و /* */، جایگاه script و نکته‌های امنیتی." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>57. کامنت در JavaScript داخل HTML | MCD Code Up</title>
 <style>
 
 
@@ -482,11 +485,60 @@ a:focus-visible,button:focus-visible{
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>57. کامنت در JavaScript و HTML</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-56.html">→ درس قبلی: استفاده از برچسب کامنت</a><a class="nav-btn next" href="lesson-58.html">درس بعدی: کامنت صفحات طراحی ←</a></div>
-<section class="lesson" data-title="کد اسکریپت کامنت" id="lesson-57"><h2>57. کد اسکریپت کامنت</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-56.html">→ درس قبلی: استفاده از برچسب کامنت</a><a class="nav-btn next" href="lesson-58.html">درس بعدی: کامنت صفحات طراحی ←</a></div>
+<section class="lesson" data-title="کامنت در JavaScript داخل HTML" id="lesson-57">
+<h2>57. تفاوت کامنت JavaScript با کامنت HTML</h2>
+<p>وقتی داخل سند HTML یک بخش <code>&lt;script&gt;</code> می‌نویسیم، کد درونی آن با دستور زبان <span class="key-term">JavaScript</span> خوانده می‌شود. به همین دلیل، برای توضیح کد JavaScript باید از نشانه‌های کامنت همان زبان استفاده کنیم، نه از کامنت HTML.</p>
+<h3>کامنت تک‌خطی JavaScript</h3>
+<p>دو خط مورب <code>//</code> باعث می‌شوند باقی همان خط در JavaScript به‌عنوان یادداشت در نظر گرفته شود:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;script&gt;
+  // این یک کامنت JavaScript است
+  const message = "سلام";
+  console.log(message);
+&lt;/script&gt;</code></pre>
+<h3>کامنت چندخطی JavaScript</h3>
+<p>برای یادداشت چندخطی در JavaScript از <code>/*</code> برای آغاز و <code>*/</code> برای پایان استفاده می‌کنیم:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;script&gt;
+  /*
+    این یادداشت چندخطی است.
+    کد پس از پایان آن اجرا می‌شود.
+  */
+  console.log("صفحه آماده است");
+&lt;/script&gt;</code></pre>
+<h3>کامنت HTML در برابر کامنت JavaScript</h3>
+<ul>
+<li>در بخش معمولی HTML، از <code>&lt;!-- توضیح --&gt;</code> استفاده کنید.</li>
+<li>داخل کد JavaScript، از <code>// توضیح</code> یا <code>/* توضیح */</code> استفاده کنید.</li>
+<li>کد داخل <code>script</code> را با نشانه‌های JavaScript بنویسید؛ مرورگر آن بخش را به‌عنوان HTML معمولی نمی‌خواند.</li>
+</ul>
+<p class="note"><strong>نکته:</strong> قرار دادن نشانهٔ کامنت HTML در کد JavaScript می‌تواند گیج‌کننده باشد و در بعضی موقعیت‌ها نتیجهٔ دلخواه ندهد. در کد تازه، دستور زبان همان زبانی را که می‌نویسید به کار ببرید.</p>
+<h3>برای CSS هم نشانهٔ جداگانه‌ای وجود دارد</h3>
+<p>در CSS از <code>/* ... */</code> استفاده می‌شود، اما کامنت تک‌خطی <code>//</code> در CSS معمولی معتبر نیست. درس بعدی این تفاوت را در شیوه‌نامه بررسی می‌کند.</p>
+<h3>امنیت و اطلاعات پنهان</h3>
+<p>کد JavaScript درون صفحه به مرورگر فرستاده می‌شود و کاربر می‌تواند آن را ببیند. کامنت JavaScript را برای مخفی‌کردن رمز، کلید API یا اطلاعات خصوصی به کار نبرید. داده‌های محرمانه را در کد سمت مرورگر قرار ندهید.</p>
+<div class="practice-workshop">
+<h3>کارگاه عملی: شناخت محدودهٔ کامنت</h3>
+<p>نمونه را اجرا کنید. یک توضیح HTML بیرون از script و یک توضیح JavaScript درون آن قرار دارد:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;!-- این توضیح برای ساختار HTML است --&gt;
+&lt;p&gt;برای دیدن پیام، کنسول مرورگر را باز کنید.&lt;/p&gt;
+&lt;script&gt;
+  // این توضیح برای کد JavaScript است
+  console.log("سلام از JavaScript");
+&lt;/script&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> پاراگراف در صفحه دیده می‌شود؛ پیام در کنسول مرورگر ثبت می‌شود و هر دو کامنت فقط برای خوانندهٔ کد هستند.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>یک توضیح HTML پیش از پاراگراف اضافه کنید.</li><li>یک توضیح JavaScript پیش از <code>console.log</code> بنویسید.</li><li>نشانه‌های کامنت را جابه‌جا کنید و با نگاه به ساختار تشخیص دهید هر کدام به کدام زبان تعلق دارند.</li><li>کد را بررسی کنید تا هیچ کلید یا رمز محرمانه‌ای در آن نباشد.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> یک سند بسازید که در آن کامنت HTML، کامنت یک‌خطی JavaScript و کامنت چندخطی JavaScript هرکدام در جای درست باشند. برای هرکدام بنویسید چرا از همان نشانه استفاده کرده‌اید.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>کامنت ساختار HTML با <code>&lt;!-- --&gt;</code> نوشته شده است.</li><li>کامنت JavaScript از <code>//</code> یا <code>/* */</code> استفاده می‌کند.</li><li>داخل script نشانه‌گذاری HTML به‌جای دستور زبان JavaScript نیامده است.</li><li>اطلاعات محرمانه در کد یا کامنت نیست.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا می‌توان داخل script از کامنت HTML استفاده کرد؟</strong><br>برای کد امروزی از نشانه‌های JavaScript استفاده کنید؛ آن‌ها روشن‌تر و درست‌تر با دستور زبان بخش script هماهنگ‌اند.</p>
+<p><strong>آیا کامنت JavaScript در مرورگر پنهان می‌ماند؟</strong><br>در خروجی عادی صفحه دیده نمی‌شود، اما چون کد سمت کاربر فرستاده می‌شود ممکن است در ابزارهای مرورگر خوانده شود.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-56.html">→ درس قبلی: استفاده از برچسب کامنت</a><a class="nav-btn next" href="lesson-58.html">درس بعدی: کامنت صفحات طراحی ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

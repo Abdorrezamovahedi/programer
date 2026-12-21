@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>44. مشخص کردن کلمات کلیدی | MCD Code Up</title>
+<meta content="با متای keywords در HTML آشنا شوید و یاد بگیرید چرا تکرار کلمات کلیدی رتبه را بالا نمی‌برد و سئوی مفید چه اصولی دارد." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>44. کلمات کلیدی در HTML و سئوی امروزی | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,67 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>44. کلمات کلیدی و سئو</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-43.html">→ درس قبلی: افزودن برچسب‌های متا به داکیومنت‌ها</a><a class="nav-btn next" href="lesson-45.html">درس بعدی: توصیف داکیومنت ←</a></div>
-<section class="lesson" data-title="مشخص کردن کلمات کلیدی" id="lesson-44"><h2>44. مشخص کردن کلمات کلیدی</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-43.html">→ درس قبلی: افزودن برچسب‌های متا به داکیومنت‌ها</a><a class="nav-btn next" href="lesson-45.html">درس بعدی: توصیف داکیومنت ←</a></div>
+<section class="lesson" data-title="کلمات کلیدی در HTML و سئوی امروزی" id="lesson-44">
+<h2>44. کلمات کلیدی در HTML و سئوی امروزی</h2>
+<p>در صفحه‌های قدیمی ممکن است تگی به نام <code>&lt;meta name="keywords"&gt;</code> ببینید. این تگ فهرستی از واژه‌های مرتبط با صفحه را نگه می‌داشت، اما <strong>Google از متای keywords برای رتبه‌بندی نتایج جست‌وجو استفاده نمی‌کند</strong>. بنابراین افزودن این تگ برای بهترشدن جایگاه صفحه در گوگل فایده‌ای ندارد.</p>
+<h3>شکل قدیمی متای keywords</h3>
+<p>نمونهٔ زیر را فقط برای شناخت کدهای قدیمی می‌بینید؛ برای صفحهٔ تازه لازم نیست آن را اضافه کنید:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;!-- نمونهٔ قدیمی؛ برای سئوی گوگل نیازی به افزودن آن نیست --&gt;
+&lt;meta name="keywords" content="HTML, آموزش وب, ساخت صفحه"&gt;</code></pre>
+<p>تگ متا به‌تنهایی چیزی را به متن قابل‌دیدن صفحه اضافه نمی‌کند. اگر موضوع صفحه روشن نباشد، نوشتن فهرستی از واژه‌ها در این تگ مشکل را حل نمی‌کند.</p>
+<h3>کلمات کلیدی را کجا به‌کار ببریم؟</h3>
+<p>واژه‌ها و عبارت‌هایی را پیدا کنید که مخاطب واقعاً برای جست‌وجوی موضوع به کار می‌برد. سپس آن‌ها را فقط در جاهایی بیاورید که طبیعی و مفید هستند:</p>
+<ul>
+<li>عنوان صفحه باید موضوع اصلی را روشن کند.</li>
+<li>تیتر اصلی و تیترهای بخش‌ها باید محتوای همان بخش را درست توضیح دهند.</li>
+<li>مقدمه باید زود به پرسش اصلی مخاطب پاسخ دهد.</li>
+<li>متن باید مثال، توضیح و پاسخ واقعی بدهد؛ نه اینکه یک عبارت را بارها تکرار کند.</li>
+<li>پیوندهای داخلی باید خواننده را به درس مرتبط بعدی راهنمایی کنند.</li>
+</ul>
+<h3>از تکرار مصنوعی پرهیز کنید</h3>
+<p>تکرار یک واژه در هر جمله، چسباندن فهرست بلند عبارت‌ها به صفحه یا نوشتن متن فقط برای موتور جست‌وجو، خواندن را سخت می‌کند و راه مناسبی برای بهبود سئو نیست. یک بار موضوع را روشن بیان کنید و از واژه‌های طبیعی و نزدیک به همان موضوع استفاده کنید. اگر جمله برای انسان عجیب به نظر می‌رسد، احتمالاً باید آن را بازنویسی کنید.</p>
+<h3>نمونهٔ بهتر و بدتر</h3>
+<p><strong>بد:</strong> «آموزش HTML، بهترین آموزش HTML، یادگیری HTML، کلاس HTML»؛ این فهرست به پرسش کاربر جواب نمی‌دهد.</p>
+<p><strong>بهتر:</strong> «در این درس با ساختار یک سند HTML آشنا می‌شوید و یک صفحهٔ ساده را در مرورگر اجرا می‌کنید.» این جمله موضوع و نتیجهٔ درس را طبیعی توضیح می‌دهد.</p>
+<h3>کارهایی که به سئوی صفحه کمک می‌کنند</h3>
+<ul>
+<li>برای هر صفحه عنوان و توضیح متای یکتا و دقیق بنویسید.</li>
+<li>محتوای کامل، درست و خوانا تهیه کنید و مثال‌هایی بدهید که واقعاً کار می‌کنند.</li>
+<li>از تیترها برای مرتب‌کردن موضوع‌ها استفاده کنید، نه برای پرکردن صفحه از واژه‌های جست‌وجو.</li>
+<li>پیوندها و تصویرها را با متن جایگزین و توضیح مناسب، در جای درست به کار ببرید.</li>
+<li>صفحه را برای تلفن همراه و خواندن سریع مناسب نگه دارید.</li>
+</ul>
+<p class="note"><strong>نکتهٔ مهم:</strong> هیچ تگ یا عبارت جادویی رتبهٔ خوب را تضمین نمی‌کند. سئوی پایدار از صفحه‌ای شروع می‌شود که پاسخ روشن و مفیدی به نیاز خواننده می‌دهد.</p>
+<div class="practice-workshop">
+<h3>کارگاه عملی: نوشتن عنوان و توضیح طبیعی</h3>
+<p>برای یک صفحهٔ فرضی دربارهٔ ساخت فهرست در HTML، این عنوان و توضیح را بررسی کنید:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;title&gt;ساخت فهرست در HTML با مثال ساده | دفترچهٔ وب&lt;/title&gt;
+&lt;meta name="description"
+  content="با یک مثال ساده یاد بگیرید فهرست مرتب و نامرتب را در HTML بسازید."&gt;</code></pre>
+<p class="practice-result"><strong>چرا مناسب است؟</strong> عنوان موضوع صفحه را روشن می‌کند و توضیح می‌گوید خواننده چه چیزی یاد می‌گیرد. عبارت‌ها طبیعی‌اند و وعدهٔ غیرواقعی نمی‌دهند.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>موضوع یک درس را در یک جمله برای دوستتان توضیح دهید.</li><li>از همان جمله یک عنوان کوتاه و روشن بسازید.</li><li>یک توضیح متا بنویسید که فایدهٔ واقعی درس را بیان کند.</li><li>هر واژهٔ تکراری یا عبارت نامرتبط را حذف کنید و متن را دوباره بخوانید.</li><li>متای قدیمی <code>keywords</code> را در کد نمونه پیدا کنید و توضیح دهید چرا برای رتبهٔ گوگل به آن تکیه نمی‌کنیم.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> برای صفحهٔ معرفی یک دورهٔ HTML، عنوان، توضیح متا و یک تیتر اصلی بنویسید. هر سه باید دربارهٔ یک موضوع باشند، اما لازم نیست یک عبارت را عیناً چند بار تکرار کنند.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>موضوع صفحه برای خواننده روشن است.</li><li>عنوان و توضیح با محتوای واقعی صفحه هماهنگ‌اند.</li><li>متای keywords را عامل رتبه‌گیری در گوگل فرض نکرده‌اید.</li><li>واژه‌ها طبیعی‌اند و بی‌دلیل تکرار نشده‌اند.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا هنوز باید meta keywords را در صفحه بگذارم؟</strong><br>برای رتبه‌گیری در گوگل نیازی به آن نیست. اگر سایت یا ابزار خاصی نیاز ویژه‌ای دارد، مستندات همان ابزار را بررسی کنید.</p>
+<p><strong>پس کلمات مهم صفحه را کجا بنویسم؟</strong><br>در عنوان، تیترها و متن مفید صفحه؛ هرجا که به فهم موضوع کمک می‌کند و طبیعی به نظر می‌رسد.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-43.html">→ درس قبلی: افزودن برچسب‌های متا به داکیومنت‌ها</a><a class="nav-btn next" href="lesson-45.html">درس بعدی: توصیف داکیومنت ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

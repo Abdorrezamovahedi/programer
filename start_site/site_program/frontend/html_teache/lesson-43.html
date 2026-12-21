@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>43. افزودن برچسب‌های متا به داکیومنت‌ها | MCD Code Up</title>
+<meta content="روش افزودن charset، viewport، عنوان و توضیح یکتا به head سند HTML را همراه با ساختار کامل صفحه و نکته‌های سئو تمرین کنید." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>43. افزودن تگ‌های متا به سند HTML | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,81 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>43. افزودن تگ‌های متا به سند HTML</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-42.html">→ درس قبلی: آموزش Meta Tag در HTML</a><a class="nav-btn next" href="lesson-44.html">درس بعدی: مشخص کردن کلمات کلیدی ←</a></div>
-<section class="lesson" data-title="افزودن برچسب‌های متا به داکیومنت‌ها" id="lesson-43"><h2>43. افزودن برچسب‌های متا به داکیومنت‌ها</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-42.html">→ درس قبلی: آموزش Meta Tag در HTML</a><a class="nav-btn next" href="lesson-44.html">درس بعدی: مشخص کردن کلمات کلیدی ←</a></div>
+<section class="lesson" data-title="افزودن تگ‌های متا به سند HTML" id="lesson-43">
+<h2>43. افزودن تگ‌های متا به سند HTML</h2>
+<p>در درس قبل با کاربرد تگ <code>meta</code> آشنا شدید. حالا این تگ‌ها را در جای درست یک سند کامل می‌گذاریم و برای یک صفحه عنوان و توضیح مناسب می‌نویسیم. متادیتا باید با محتوای واقعی صفحه هماهنگ باشد؛ نوشتن چند تگ بی‌ارتباط، جای محتوای خوب را نمی‌گیرد.</p>
+<h3>ساختار پیشنهادی بخش head</h3>
+<p>در یک صفحهٔ فارسی، ابتدا زبان و جهت سند را مشخص کنید. سپس در <code>head</code>، رمزگذاری نویسه‌ها، نمایش سازگار با دستگاه، عنوان و توضیح صفحه را بنویسید:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fa" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;راهنمای شروع HTML برای تازه‌کارها&lt;/title&gt;
+  &lt;meta name="description" content="در این راهنما با ساخت نخستین صفحهٔ HTML و اجرای آن در مرورگر آشنا می‌شوید."&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;ساخت نخستین صفحه با HTML&lt;/h1&gt;
+  &lt;p&gt;این صفحه یک نمونهٔ ساده برای شروع یادگیری است.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<h3>چطور عنوان صفحه را بنویسیم؟</h3>
+<p>عنوان داخل <code>title</code> معمولاً در زبانهٔ مرورگر و در بسیاری از نتیجه‌های جست‌وجو دیده می‌شود. عنوان را کوتاه، روشن و ویژهٔ همان صفحه بنویسید. موضوع اصلی را طبیعی بیاورید و نام سایت را در صورت نیاز اضافه کنید؛ از فهرست‌کردن چندین عبارت نامرتبط خودداری کنید.</p>
+<h3>چطور توضیح متا بنویسیم؟</h3>
+<p>توضیح متا باید در یک یا دو جمله بگوید صفحه دربارهٔ چیست و خواننده چه چیزی یاد می‌گیرد. آن را برای همان صفحه بنویسید، نه اینکه یک متن یکسان را در همهٔ صفحه‌ها کپی کنید. موتور جست‌وجو ممکن است برای یک جست‌وجوی مشخص، بخش دیگری از صفحه را در خلاصه نشان دهد؛ پس نمایش دقیق توضیح تضمین‌شده نیست.</p>
+<h3>ترتیب و نگهداری متاها</h3>
+<ul>
+<li><code>charset</code> را نزدیک ابتدای <code>head</code> قرار دهید تا مرورگر متن را درست بخواند.</li>
+<li>هر صفحه عنوان و توضیح متناسب با محتوای خودش داشته باشد.</li>
+<li>تگ‌های متا را داخل <code>head</code> نگه دارید و برچسب پایانی برای آن‌ها ننویسید.</li>
+<li>ویژگی‌های اضافی را فقط وقتی استفاده کنید که کاربردشان را می‌دانید؛ هر صفحه به همهٔ متاهای ممکن نیاز ندارد.</li>
+</ul>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>عنوان، توضیح و تیتر اصلی صفحه را با هم اشتباه نگیرید؛ <code>title</code> داخل <code>head</code> است، اما <code>h1</code> محتوای قابل‌دیدن صفحه را معرفی می‌کند.</li>
+<li>توضیحی ننویسید که با محتوای واقعی صفحه سازگار نیست.</li>
+<li>عبارت‌های کلیدی را پشت سر هم و غیرطبیعی در عنوان یا توضیح نچینید.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: آماده‌کردن صفحهٔ آموزشی</h3>
+<p>یک صفحه دربارهٔ موضوع دلخواه بسازید و بخش‌های <code>title</code> و <code>description</code> را متناسب با همان موضوع تغییر دهید.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fa" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;آموزش ساخت فهرست با HTML | دفترچهٔ وب&lt;/title&gt;
+  &lt;meta name="description" content="با یک مثال ساده یاد بگیرید چگونه فهرست مرتب و نامرتب را در HTML بسازید."&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;ساخت فهرست در HTML&lt;/h1&gt;
+  &lt;p&gt;در این آموزش، دو نوع فهرست رایج را بررسی می‌کنیم.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> تیتر و بند در بدنهٔ صفحه دیده می‌شوند. عنوان در زبانهٔ مرورگر می‌آید و توضیح متا معمولاً در بدنه دیده نمی‌شود.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>موضوع نمونه را با موضوع صفحهٔ خودتان عوض کنید.</li><li>عنوانی بنویسید که دقیق و ویژهٔ صفحه باشد.</li><li>توضیح یک‌جمله‌ای بنویسید که محتوای واقعی صفحه را خلاصه کند.</li><li>مطمئن شوید تگ‌های متا در <code>head</code> و تیتر اصلی در <code>body</code> است.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> برای دو صفحهٔ متفاوت، دو عنوان و دو توضیح متای یکتا بنویسید. اگر توضیح یکی را روی صفحهٔ دیگر بگذارید، باید نادرست به نظر برسد؛ این نشانهٔ اختصاصی‌بودن متن است.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>هر دو صفحه عنوان متناسب با موضوع خود دارند.</li><li>توضیح هر صفحه، وعده‌ای فراتر از محتوای آن نمی‌دهد.</li><li>عنوان زبانه با تیتر قابل‌دیدن صفحه اشتباه نشده است.</li><li>برای کلمات کلیدی از تکرار مصنوعی استفاده نشده است.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا توضیح متا حتماً در نتیجهٔ جست‌وجو نمایش داده می‌شود؟</strong><br>خیر. موتور جست‌وجو ممکن است با توجه به جست‌وجوی کاربر، بخش دیگری از صفحه را انتخاب کند.</p>
+<p><strong>آیا باید یک meta description برای کل سایت داشته باشم؟</strong><br>هر صفحه بهتر است توضیح کوتاه و ویژهٔ خودش را داشته باشد.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-42.html">→ درس قبلی: آموزش Meta Tag در HTML</a><a class="nav-btn next" href="lesson-44.html">درس بعدی: مشخص کردن کلمات کلیدی ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>42. آموزش Meta Tag در HTML | MCD Code Up</title>
+<meta content="با meta tag در HTML آشنا شوید: محل قرارگیری در head، تفاوت آن با محتوای صفحه و کاربرد charset، viewport و description." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>42. تگ meta در HTML چیست؟ | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,75 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>42. تگ meta در HTML</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-41.html">→ درس قبلی: گروه‌بندی محتوا</a><a class="nav-btn next" href="lesson-43.html">درس بعدی: افزودن برچسب‌های متا به داکیومنت‌ها ←</a></div>
-<section class="lesson" data-title="آموزش Meta Tag در HTML" id="lesson-42"><h2>42. آموزش Meta Tag در HTML</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-41.html">→ درس قبلی: گروه‌بندی محتوا</a><a class="nav-btn next" href="lesson-43.html">درس بعدی: افزودن برچسب‌های متا به داکیومنت‌ها ←</a></div>
+<section class="lesson" data-title="تگ meta در HTML چیست؟" id="lesson-42">
+<h2>42. تگ meta در HTML چیست؟</h2>
+<p>تگ <code>&lt;meta&gt;</code> اطلاعاتی دربارهٔ خود صفحه نگه می‌دارد؛ مانند نوع نویسه‌ها، تنظیم نمایش روی تلفن همراه یا خلاصهٔ صفحه. این اطلاعات معمولاً به شکل نوشتهٔ اصلی در بدنهٔ صفحه دیده نمی‌شوند. مرورگرها، موتورهای جست‌وجو و ابزارهای دیگر می‌توانند از آن‌ها استفاده کنند.</p>
+<h3>تگ meta کجا نوشته می‌شود؟</h3>
+<p>تگ‌های متا را داخل بخش <code>head</code> سند قرار می‌دهیم، نه داخل <code>body</code>. این تگ <strong>تهی</strong> است؛ یعنی محتوای درونی و برچسب پایانی جداگانه ندارد.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;صفحهٔ نمونه&lt;/title&gt;
+&lt;/head&gt;</code></pre>
+<h3>ویژگی‌های رایج</h3>
+<ul>
+<li><code>charset</code> نوع نویسه‌های فایل را مشخص می‌کند. در صفحه‌های فارسی معمولاً از <code>UTF-8</code> استفاده می‌شود تا حروف درست نمایش داده شوند.</li>
+<li><code>name</code> نوع اطلاعات را معرفی می‌کند؛ برای نمونه، <code>description</code> برای توضیح کوتاه صفحه.</li>
+<li><code>content</code> مقدار همان اطلاعات را در خود دارد.</li>
+<li><code>http-equiv</code> در بعضی کاربردهای مشخص، اطلاعاتی شبیه سرآیند HTTP را به مرورگر می‌دهد؛ برای شروع، بیشتر صفحه‌ها به آن نیاز ندارند.</li>
+</ul>
+<p class="note"><strong>به خاطر بسپارید:</strong> شکل تگ به کاربردش بستگی دارد. نمونهٔ <code>charset</code> یک ویژگی ویژه دارد و از جفت <code>name</code> و <code>content</code> استفاده نمی‌کند.</p>
+<h3>دو متای مهم برای نمایش صفحه</h3>
+<p>ویژگی <code>viewport</code> به مرورگر می‌گوید عرض صفحه را با عرض دستگاه هماهنگ کند. این تنظیم برای نمایش درست صفحه روی تلفن و تبلت مهم است. متای <code>description</code> هم خلاصه‌ای از موضوع صفحه را نگه می‌دارد؛ موتور جست‌وجو ممکن است از آن برای متن نتیجهٔ جست‌وجو استفاده کند، اما نمایش همین متن را تضمین نمی‌کند.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;meta name="description" content="آموزش گام‌به‌گام ساخت یک صفحهٔ ساده با HTML."&gt;</code></pre>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>تگ <code>meta</code> را داخل <code>body</code> قرار ندهید؛ جای معمول آن در <code>head</code> است.</li>
+<li>برای <code>meta</code> برچسب پایانی ننویسید؛ این تگ تهی است.</li>
+<li>توضیح صفحه را کپی و در همهٔ صفحه‌ها تکرار نکنید؛ هر صفحه باید خلاصهٔ مرتبط خودش را داشته باشد.</li>
+<li>قرار دادن متا به‌تنهایی جای محتوای روشن و مفید داخل صفحه را نمی‌گیرد.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: افزودن تنظیم‌های پایه</h3>
+<p>کد زیر یک سند کوچک و کامل است. آن را با نام <code>meta-demo.html</code> ذخیره کنید و در مرورگر باز کنید.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fa" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;meta name="description" content="نمونه‌ای برای یادگیری تگ‌های متا در HTML."&gt;
+  &lt;title&gt;نمونهٔ تگ‌های متا&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;صفحهٔ آزمایشی&lt;/h1&gt;
+  &lt;p&gt;اطلاعات متا در بخش head قرار دارد.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> تیتر و پاراگراف در صفحه دیده می‌شوند. توضیح متا معمولاً در خود صفحه دیده نمی‌شود؛ عنوان سند در زبانهٔ مرورگر نمایش داده می‌شود.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>مقدار <code>title</code> را تغییر دهید و زبانهٔ مرورگر را بررسی کنید.</li><li>متن <code>description</code> را طوری عوض کنید که دقیقاً صفحهٔ خودتان را توضیح دهد.</li><li>صفحه را روی پنجرهٔ باریک مرورگر باز کنید و اثر تنظیم <code>viewport</code> را بررسی کنید.</li><li>جای <code>meta</code> را موقتاً از <code>head</code> به <code>body</code> ببرید؛ سپس آن را به جای معمولش برگردانید.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> برای یک صفحهٔ دستور پخت، عنوان و توضیح متای کوتاه بنویسید. توضیح باید موضوع واقعی صفحه را بیان کند و چیزی را که در محتوا وجود ندارد وعده ندهد.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>متاها داخل <code>head</code> هستند.</li><li>صفحه برای فارسی از <code>UTF-8</code> استفاده می‌کند.</li><li>مقدار <code>viewport</code> روی دستگاه‌های باریک تنظیم شده است.</li><li>توضیح متا با موضوع صفحه هماهنگ است.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا تگ meta در صفحه دیده می‌شود؟</strong><br>معمولاً نه؛ این تگ اطلاعات صفحه را به ابزارهای دیگر می‌دهد.</p>
+<p><strong>آیا meta description رتبهٔ جست‌وجو را مستقیم بالا می‌برد؟</strong><br>این توضیح بیشتر برای شناخت صفحه و گاهی نمایش خلاصه در نتیجهٔ جست‌وجو است. موتور جست‌وجو ممکن است متن دیگری را انتخاب کند و نوشتن توضیح به‌تنهایی رتبه را تضمین نمی‌کند.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-41.html">→ درس قبلی: گروه‌بندی محتوا</a><a class="nav-btn next" href="lesson-43.html">درس بعدی: افزودن برچسب‌های متا به داکیومنت‌ها ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

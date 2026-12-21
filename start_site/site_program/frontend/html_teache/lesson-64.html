@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>64. آموزش Table در HTML | MCD Code Up</title>
+<meta content="آموزش ساخت جدول داده در HTML با table، tr، th و td؛ یادگیری caption، سرستون و نکته‌های دسترس‌پذیری همراه مثال." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>64. ساخت جدول در HTML با table و th و td | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,115 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>64. ساخت جدول داده در HTML</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-63.html">→ درس قبلی: تنظیم هم‌ترازی تصویر</a><a class="nav-btn next" href="lesson-65.html">درس بعدی: تیتر جدول ←</a></div>
-<section class="lesson" data-title="آموزش Table در HTML" id="lesson-64"><h2>64. آموزش Table در HTML</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-63.html">→ درس قبلی: تنظیم هم‌ترازی تصویر</a><a class="nav-btn next" href="lesson-65.html">درس بعدی: تیتر جدول ←</a></div>
+<section class="lesson" data-title="ساخت جدول داده در HTML" id="lesson-64">
+<h2>64. ساخت جدول داده در HTML با table</h2>
+<p>جدول زمانی مفید است که چند دسته اطلاعات را بتوان در سطر و ستون با هم مقایسه کرد؛ مانند برنامهٔ هفتگی یا فهرست نتیجه‌ها. در HTML، ظرف جدول را با <code>&lt;table&gt;</code> می‌سازیم و هر سطر را با <code>&lt;tr&gt;</code> مشخص می‌کنیم.</p>
+<h3>اجزای اصلی جدول</h3>
+<ul>
+<li><code>table</code> کل جدول را در بر می‌گیرد.</li>
+<li><code>tr</code> یک سطر می‌سازد.</li>
+<li><code>th</code> سلول سرستون یا سربرگ است و موضوع داده‌های مربوط را معرفی می‌کند.</li>
+<li><code>td</code> سلول عادیِ داده است.</li>
+</ul>
+<h3>یک جدول ساده</h3>
+<p>نمونهٔ زیر برنامهٔ سه روز را در دو ستون نشان می‌دهد:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;روز&lt;/th&gt;
+    &lt;th&gt;موضوع&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;شنبه&lt;/td&gt;
+    &lt;td&gt;ساختار HTML&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;یکشنبه&lt;/td&gt;
+    &lt;td&gt;تیتر و پاراگراف&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+<p>مرورگر سطرها و سلول‌ها را نمایش می‌دهد، اما شکل ظاهری دقیق و فاصله‌ها به CSS و تنظیم پیش‌فرض مرورگر بستگی دارند.</p>
+<h3>افزودن توضیح و گروه‌بندی سطرها</h3>
+<p>عنصر <code>caption</code> عنوان یا توضیح کوتاه جدول را مشخص می‌کند. برای گروه‌بندی سطرهای سرستون و بدنه نیز می‌توان از <code>thead</code> و <code>tbody</code> استفاده کرد:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;table&gt;
+  &lt;caption&gt;جلسه‌های هفته&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;روز&lt;/th&gt;
+      &lt;th scope="col"&gt;موضوع&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;شنبه&lt;/td&gt;
+      &lt;td&gt;ساختار سند&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+<p>ویژگی <code>scope="col"</code> می‌گوید هر <code>th</code> سرستون مربوط به یک ستون است. این کار رابطهٔ عنوان و داده را برای فناوری‌های کمکی روشن‌تر می‌کند.</p>
+<h3>جدول برای داده است، نه چیدمان صفحه</h3>
+<p>در گذشته از جدول برای کنار هم قراردادن بخش‌های صفحه استفاده می‌شد، اما این کار ساختار را دشوار می‌کرد. برای چیدمان صفحه از CSS و ابزارهایی مانند Flexbox یا Grid استفاده کنید. جدول را زمانی انتخاب کنید که داده‌ها واقعاً رابطهٔ سطر و ستون دارند.</p>
+<h3>نکته‌های دسترس‌پذیری و خوانایی</h3>
+<ul>
+<li>برای جدول، توضیح یا عنوان روشنی با <code>caption</code> در نظر بگیرید.</li>
+<li>برای عنوان سطر یا ستون از <code>th</code> استفاده کنید و جهت آن را با <code>scope</code> مشخص کنید.</li>
+<li>ترتیب سطرها و ستون‌ها را منطقی نگه دارید؛ سلول‌ها را فقط برای ظاهر خالی نگذارید.</li>
+<li>برای جدول‌های پهن در صفحهٔ باریک، امکان پیمایش افقی یا نمایش مناسب با CSS را در نظر بگیرید.</li>
+</ul>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>برای داده‌ها همهٔ سلول‌ها را <code>td</code> نگذارید؛ سرستون باید با <code>th</code> مشخص شود.</li>
+<li>برای قراردادن دو بخش صفحه کنار هم، از <code>table</code> استفاده نکنید.</li>
+<li>سطرهای جدول را ناهماهنگ نسازید؛ در یک جدول ساده، هر سطر باید تعداد سلول‌های متناسب با ستون‌ها داشته باشد.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: ساخت جدول برنامهٔ مطالعه</h3>
+<p>نمونه را اجرا کنید و رابطهٔ هر سرستون با داده‌های زیر آن را بررسی کنید:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;table&gt;
+  &lt;caption&gt;برنامهٔ مطالعهٔ هفته&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;روز&lt;/th&gt;
+      &lt;th scope="col"&gt;موضوع&lt;/th&gt;
+      &lt;th scope="col"&gt;زمان تمرین&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;شنبه&lt;/td&gt;
+      &lt;td&gt;ساختار صفحه&lt;/td&gt;
+      &lt;td&gt;۳۰ دقیقه&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;دوشنبه&lt;/td&gt;
+      &lt;td&gt;تصویر و پیوند&lt;/td&gt;
+      &lt;td&gt;۴۵ دقیقه&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> یک عنوان جدول، سه سرستون و دو سطر داده دیده می‌شود. مرزبندی و رنگ جدول را می‌توانید در درس‌های CSS با شیوه‌نامه تنظیم کنید.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>عنوان جدول را با <code>caption</code> اضافه کنید.</li><li>سطر نخست را با سلول‌های <code>th</code> بسازید.</li><li>دست‌کم سه سطر داده در <code>tbody</code> بنویسید.</li><li>برای هر سرستون <code>scope="col"</code> قرار دهید.</li><li>در پایان بررسی کنید آیا این داده واقعاً جدولی است یا فقط برای چیدمان از جدول استفاده کرده‌اید.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> جدولی برای مقایسهٔ سه کتاب با ستون‌های نام، موضوع و سطح بسازید. برای جدول عنوان روشن انتخاب کنید و مطمئن شوید خواننده بتواند هر مقدار را به سرستون درست وصل کند.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>از <code>table</code> برای داده‌های سطری و ستونی استفاده شده است.</li><li>سرستون‌ها با <code>th</code> و داده‌ها با <code>td</code> مشخص شده‌اند.</li><li>جدول عنوانی روشن دارد.</li><li>سطرها تعداد سلول هماهنگ دارند.</li><li>جدول برای چیدمان کلی صفحه به کار نرفته است.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا باید همیشه از thead و tbody استفاده کنم؟</strong><br>برای گروه‌بندی روشن بخش سرستون و داده مفیدند، به‌خصوص وقتی جدول بزرگ‌تر است؛ اما جدول ساده هم می‌تواند بدون آن‌ها ساخته شود.</p>
+<p><strong>آیا جدول را می‌توان با CSS رنگی کرد؟</strong><br>بله. ساختار جدول با HTML و ظاهر آن، مانند کادر و رنگ، با CSS تنظیم می‌شود.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-63.html">→ درس قبلی: تنظیم هم‌ترازی تصویر</a><a class="nav-btn next" href="lesson-65.html">درس بعدی: تیتر جدول ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

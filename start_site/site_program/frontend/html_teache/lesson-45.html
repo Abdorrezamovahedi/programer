@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>45. توصیف داکیومنت | MCD Code Up</title>
+<meta content="آموزش نوشتن توضیح متای صفحه در HTML؛ نمونه‌های خوب و بد، جایگاه description و نکته‌های کاربردی سئو." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>45. نوشتن توضیح صفحه در HTML و meta description | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,65 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>45. نوشتن توضیح صفحه</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-44.html">→ درس قبلی: مشخص کردن کلمات کلیدی</a><a class="nav-btn next" href="lesson-46.html">درس بعدی: بازبینی تاریخ داکیومنت ←</a></div>
-<section class="lesson" data-title="توصیف داکیومنت" id="lesson-45"><h2>45. توصیف داکیومنت</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-44.html">→ درس قبلی: مشخص کردن کلمات کلیدی</a><a class="nav-btn next" href="lesson-46.html">درس بعدی: بازبینی تاریخ داکیومنت ←</a></div>
+<section class="lesson" data-title="نوشتن توضیح صفحه در HTML با meta description" id="lesson-45">
+<h2>45. نوشتن توضیح صفحه با meta description</h2>
+<p>توضیح صفحه یا <span class="key-term">meta description</span> جملهٔ کوتاهی است که موضوع یک صفحه را خلاصه می‌کند. آن را با تگ <code>meta</code> در بخش <code>head</code> می‌نویسیم. این متن معمولاً در بدنهٔ صفحه دیده نمی‌شود، اما موتور جست‌وجو ممکن است از آن برای خلاصهٔ نتیجهٔ جست‌وجو استفاده کند.</p>
+<h3>ساختار توضیح متا</h3>
+<p>مقدار توضیح داخل ویژگی <code>content</code> قرار می‌گیرد:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;head&gt;
+  &lt;meta name="description"
+    content="در این درس با ساخت فهرست مرتب و نامرتب در HTML آشنا می‌شوید."&gt;
+&lt;/head&gt;</code></pre>
+<p>این تگ را داخل <code>body</code> نگذارید. اگر در خود صفحه خلاصه‌ای می‌خواهید، همان متن را به‌صورت یک پاراگراف قابل‌دیدن نیز بنویسید.</p>
+<h3>توضیح خوب چه ویژگی‌هایی دارد؟</h3>
+<ul>
+<li>ویژهٔ همان صفحه است و با موضوع واقعی آن هماهنگی دارد.</li>
+<li>با زبان روشن می‌گوید خواننده چه چیزی پیدا می‌کند یا یاد می‌گیرد.</li>
+<li>طبیعی خوانده می‌شود و فهرستی از واژه‌های جست‌وجو نیست.</li>
+<li>وعده‌ای نمی‌دهد که محتوای صفحه انجام نمی‌دهد.</li>
+</ul>
+<p>برای نمونه، اگر صفحه فقط دربارهٔ ساخت پیوند در HTML است، توضیح را هم به پیوندها محدود کنید. جملهٔ کلی «بهترین سایت آموزش همه‌چیز» نه موضوع را روشن می‌کند و نه به انتخاب خواننده کمک می‌کند.</p>
+<h3>آیا موتور جست‌وجو حتماً همین توضیح را نشان می‌دهد؟</h3>
+<p>خیر. موتور جست‌وجو ممکن است برای هر عبارت جست‌وجو، بخشی از متن صفحه را که مناسب‌تر می‌داند نمایش دهد. بااین‌حال، توضیح دقیق و اختصاصی به معرفی درست صفحه کمک می‌کند و می‌تواند به خواننده در تصمیم برای بازکردن نتیجه کمک کند؛ نمایش یا رتبهٔ مشخص را تضمین نمی‌کند.</p>
+<h3>نمونهٔ نامناسب و مناسب</h3>
+<p><strong>نامناسب:</strong> «HTML، آموزش HTML، بهترین HTML، یادگیری HTML رایگان»؛ این عبارت‌ها توضیح روشنی نمی‌دهند.</p>
+<p><strong>مناسب‌تر:</strong> «در این آموزش، تفاوت فهرست مرتب و نامرتب را با کد ساده یاد می‌گیرید و نتیجه را در مرورگر می‌بینید.» این جمله موضوع و فایدهٔ واقعی صفحه را بیان می‌کند.</p>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>یک توضیح یکسان را برای همهٔ صفحه‌ها کپی نکنید.</li>
+<li>توضیح را از واژه‌های کلیدی انباشته نکنید؛ آن را برای انسان بنویسید.</li>
+<li>محتوای نادیده یا تضمین‌نشده را در توضیح وعده ندهید.</li>
+<li>توضیح متا را با عنوان صفحه یا تیتر قابل‌دیدن اشتباه نگیرید؛ این‌ها بخش‌های جداگانه‌اند.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: نوشتن توضیح برای یک درس</h3>
+<p>فرض کنید صفحه‌ای با عنوان «ساخت پیوند در HTML» دارید و در آن ویژگی <code>href</code> را با یک نمونه معرفی می‌کنید. توضیح متا را در بخش <code>head</code> اضافه کنید:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;meta name="description"
+  content="با ویژگی href در HTML پیوند بسازید و مقصد آن را در مرورگر آزمایش کنید."&gt;</code></pre>
+<p class="practice-result"><strong>بررسی:</strong> جمله دربارهٔ همان موضوع است، کاربرد را می‌گوید و از نتیجهٔ ناممکن یا تضمین رتبه حرف نمی‌زند.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>موضوع یکی از صفحه‌های خود را در یک جمله ساده توضیح دهید.</li><li>همان جمله را کوتاه کنید تا فقط نکتهٔ اصلی بماند.</li><li>جمله را در <code>content</code> متای description قرار دهید.</li><li>بررسی کنید آیا توضیح به صفحهٔ دیگری هم می‌خورد؛ اگر بله، آن را ویژه‌تر کنید.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> برای دو درس متفاوت، دو توضیح متای مستقل بنویسید. هر توضیح باید به‌تنهایی به مخاطب بگوید در همان درس چه چیزی یاد می‌گیرد.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>توضیح داخل <code>head</code> است.</li><li>متن کوتاه و ویژهٔ همان صفحه است.</li><li>عبارت‌ها طبیعی‌اند و تکرار مصنوعی ندارند.</li><li>محتوای واقعی صفحه را درست معرفی می‌کند.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا توضیح متا باید تعداد واژهٔ مشخصی داشته باشد؟</strong><br>اندازهٔ نمایش بسته به دستگاه و عبارت جست‌وجو تغییر می‌کند؛ بهتر است روی خلاصه‌بودن و روشن‌بودن تمرکز کنید، نه پرکردن یک شمارش ثابت.</p>
+<p><strong>آیا گوگل همیشه توضیح من را نمایش می‌دهد؟</strong><br>خیر. ممکن است با توجه به جست‌وجو، بخش دیگری از صفحه را انتخاب کند.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-44.html">→ درس قبلی: مشخص کردن کلمات کلیدی</a><a class="nav-btn next" href="lesson-46.html">درس بعدی: بازبینی تاریخ داکیومنت ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>63. تنظیم هم‌ترازی تصویر | MCD Code Up</title>
+<meta content="روش هم‌ترازکردن تصویر در کنار متن یا وسط صفحه را با CSS یاد بگیرید؛ تفاوت ویژگی قدیمی align با float و flexbox." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>63. هم‌ترازی تصویر در HTML با CSS | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,108 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>63. هم‌ترازی تصویر با CSS</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-62.html">→ درس قبلی: تنظیم حاشیه تصویر</a><a class="nav-btn next" href="lesson-64.html">درس بعدی: آموزش Table در HTML ←</a></div>
-<section class="lesson" data-title="تنظیم هم‌ترازی تصویر" id="lesson-63"><h2>63. تنظیم هم‌ترازی تصویر</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-62.html">→ درس قبلی: تنظیم حاشیه تصویر</a><a class="nav-btn next" href="lesson-64.html">درس بعدی: آموزش Table در HTML ←</a></div>
+<section class="lesson" data-title="هم‌ترازی تصویر در HTML با CSS" id="lesson-63">
+<h2>63. هم‌ترازکردن تصویر در صفحه</h2>
+<p>برای هم‌ترازکردن تصویر، اول مشخص کنید چه چیدمانی می‌خواهید: تصویر وسط یک ردیف باشد، در کنار نوشته قرار بگیرد، یا در یک کارت همراه متن نمایش داده شود. سپس روش مناسب CSS را انتخاب کنید. ویژگی‌های قدیمی HTML مانند <code>align</code> برای صفحهٔ تازه انتخاب مناسبی نیستند.</p>
+<h3>وسط‌چین‌کردن تصویر</h3>
+<p>برای تصویر مستقل، آن را بلوکی کنید و حاشیهٔ افقی خودکار بدهید:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>.center-image {
+  display: block;
+  margin-inline: auto;
+  max-width: 100%;
+  height: auto;
+}</code></pre>
+<h3>قرار دادن تصویر و متن کنار هم با Flexbox</h3>
+<p>برای کارت یا بخش دو ستونه، ظرف را به <code>display: flex</code> تبدیل کنید. با <code>align-items</code> می‌توانید محتوای دو طرف را در راستای عمودی هم‌تراز کنید و با <code>gap</code> میان آن‌ها فاصله بدهید:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;div class="media-card"&gt;
+  &lt;img src="images/park.jpg" alt="مسیر پارک"
+       width="240" height="160"&gt;
+  &lt;p&gt;این مسیر برای پیاده‌روی کوتاه مناسب است.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+  .media-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .media-card img {
+    max-width: 40%;
+    height: auto;
+  }
+&lt;/style&gt;</code></pre>
+<p>اگر صفحه باریک باشد، می‌توانید با پرس‌وجوی رسانه‌ای، تصویر و متن را زیر هم قرار دهید. جزئیات چنین چیدمانی با CSS مدیریت می‌شود؛ ساختار HTML همچنان باید به ترتیب معنادار باشد.</p>
+<h3>تفاوت align، float و Flexbox</h3>
+<ul>
+<li><code>align</code> روی تصویر، روش قدیمی است و در کد تازه بهتر است استفاده نشود.</li>
+<li><code>float</code> متن را دور تصویر می‌پیچاند؛ فقط وقتی همین رفتار را می‌خواهید از آن استفاده کنید.</li>
+<li><code>flex</code> برای قرار دادن تصویر و متن کنار هم و کنترل فاصله و هم‌ترازی مناسب‌تر است.</li>
+</ul>
+<h3>هم‌ترازی دیداری با ترتیب محتوا یکی نیست</h3>
+<p>تغییر جای تصویر با CSS نباید رابطهٔ آن با متن را نامفهوم کند. عناصر را در HTML به ترتیبی قرار دهید که خواندنشان منطقی باشد و برای تصویر معنادار متن <code>alt</code> بنویسید. رنگ یا جای تصویر جای توضیح دسترس‌پذیر را نمی‌گیرد.</p>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>برای حرکت تصویر، فاصله‌های خالی در متن یا چندین عنصر بی‌دلیل نسازید.</li>
+<li>برای کنار هم قراردادن عناصر از float استفاده نکنید، مگر اینکه واقعاً بخواهید متن دور تصویر بپیچد.</li>
+<li>تغییر دیداری را طوری انجام ندهید که ترتیب خواندن محتوا گیج‌کننده شود.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: کارت تصویر و توضیح</h3>
+<p>این نمونه تصویر و توضیح را کنار هم قرار می‌دهد. آن را اجرا کنید و اندازهٔ پنجره را تغییر دهید:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;div class="place-card"&gt;
+  &lt;img src="images/library.jpg"
+       alt="نمای بیرونی کتابخانه"
+       width="320" height="220"&gt;
+  &lt;div&gt;
+    &lt;h2&gt;کتابخانهٔ محله&lt;/h2&gt;
+    &lt;p&gt;این مکان فضای آرامی برای مطالعه دارد.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+  .place-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .place-card img {
+    width: 40%;
+    height: auto;
+  }
+  @media (max-width: 600px) {
+    .place-card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .place-card img {
+      width: 100%;
+    }
+  }
+&lt;/style&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> در صفحهٔ پهن تصویر کنار توضیح است؛ در صفحهٔ باریک، تصویر و متن زیر هم می‌آیند. مسیر تصویر باید در پروژهٔ شما وجود داشته باشد.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>کلاس Flexbox را به نمونه اضافه کنید.</li><li>مقدار <code>gap</code> را کم و زیاد کنید و فاصله را ببینید.</li><li>پنجره را باریک کنید و بررسی کنید تصویر و متن زیر هم قرار می‌گیرند.</li><li>نمونهٔ قدیمی دارای <code>align</code> را به CSS تبدیل کنید.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> یک کارت برای معرفی مکان دلخواه بسازید که تصویر در یک سوی متن و در موبایل بالای متن باشد. ترتیب HTML را طوری انتخاب کنید که محتوا بدون CSS هم قابل‌فهم بماند.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>روش CSS با نوع چیدمان مورد نظر هماهنگ است.</li><li>در صفحهٔ باریک تصویر بیرون از ظرف نمی‌رود.</li><li>ترتیب خواندن محتوا روشن است.</li><li>ویژگی alt برای تصویر معنادار نوشته شده است.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>برای چسباندن متن کنار تصویر از کدام روش استفاده کنم؟</strong><br>برای چیدمان منظم کنار هم، Flexbox اغلب انتخاب ساده‌ای است؛ float برای پیچیدن متن دور تصویر کاربرد دارد.</p>
+<p><strong>آیا align هنوز در مرورگر کار می‌کند؟</strong><br>ممکن است در بعضی کدهای قدیمی رفتار آن را ببینید، اما در صفحهٔ تازه از CSS استفاده کنید.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-62.html">→ درس قبلی: تنظیم حاشیه تصویر</a><a class="nav-btn next" href="lesson-64.html">درس بعدی: آموزش Table در HTML ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

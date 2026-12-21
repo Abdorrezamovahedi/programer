@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>47. تازه‌سازی داکیومنت | MCD Code Up</title>
+<meta content="روش انتقال خودکار با meta refresh در HTML را بشناسید و بیاموزید چرا پیوند مستقیم و انتقال سمت سرور معمولاً انتخاب بهتری است." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>47. انتقال خودکار صفحه در HTML با meta refresh | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,61 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>47. انتقال خودکار صفحه در HTML</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-46.html">→ درس قبلی: بازبینی تاریخ داکیومنت</a><a class="nav-btn next" href="lesson-48.html">درس بعدی: Redirect کردن صفحه ←</a></div>
-<section class="lesson" data-title="تازه‌سازی داکیومنت" id="lesson-47"><h2>47. تازه‌سازی داکیومنت</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-46.html">→ درس قبلی: بازبینی تاریخ داکیومنت</a><a class="nav-btn next" href="lesson-48.html">درس بعدی: Redirect کردن صفحه ←</a></div>
+<section class="lesson" data-title="انتقال خودکار صفحه با meta refresh در HTML" id="lesson-47">
+<h2>47. انتقال خودکار صفحه با meta refresh</h2>
+<p>گاهی یک نشانی صفحه عوض می‌شود و لازم است بازدیدکننده به نشانی تازه برسد. یکی از روش‌های قدیمی، استفاده از <code>meta refresh</code> است. می‌توان آن را طوری نوشت که کاربر پس از چند ثانیه به نشانی دیگری منتقل شود.</p>
+<h3>ساختار انتقال با تأخیر</h3>
+<p>در این نمونه، عدد صفر یعنی انتقال بی‌درنگ؛ اگر عدد دیگری بگذارید، همان مقدار زمان انتظار بر حسب ثانیه خواهد بود:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;meta http-equiv="refresh"
+  content="0; url=https://example.com/new-page.html"&gt;</code></pre>
+<p>تگ را داخل <code>head</code> می‌گذاریم. هنگام استفاده، نشانی نمونه را با نشانی واقعی و قابل‌اعتماد جایگزین کنید. در همین صفحهٔ آموزشی، این کد فقط نمونه است و اجرا نمی‌شود.</p>
+<h3>چرا این روش معمولاً انتخاب اول نیست؟</h3>
+<p>انتقال بی‌خبر می‌تواند کاربر را سردرگم کند؛ به‌خصوص اگر آدرس مقصد معلوم نباشد یا او فرصت خواندن پیام را نداشته باشد. همچنین ابزارهای کمکی و بعضی مرورگرها ممکن است رفتار انتقال را متفاوت مدیریت کنند. اگر مقصد جایگزین شده، یک پیوند روشن در صفحه بگذارید تا کاربر خودش انتخاب کند.</p>
+<h3>راه‌های بهتر برای انتقال</h3>
+<ul>
+<li><strong>پیوند HTML:</strong> برای راهنمایی بازدیدکننده در یک صفحهٔ قابل‌دیدن، پیوندی با متن روشن بسازید.</li>
+<li><strong>انتقال سمت سرور:</strong> اگر کل نشانی واقعاً برای همیشه جابه‌جا شده، مدیر سایت معمولاً باید انتقال مناسب را در سرور تنظیم کند؛ این روش از تگ داخل صفحه روشن‌تر است.</li>
+<li><strong>JavaScript:</strong> فقط وقتی انتقال بخشی از رفتار تعاملی لازم است و کاربر از آن آگاه است، این راه را بررسی کنید؛ برای انتقال اصلی سایت نباید به فعال‌بودن JavaScript تکیه کرد.</li>
+</ul>
+<p>هر انتقال باید به مقصد مرتبط برسد. کاربران نباید بی‌دلیل میان چند صفحه جابه‌جا شوند یا به نشانی‌ای بروند که انتظارش را ندارند.</p>
+<h3>اگر ناچار به استفاده از meta refresh هستید</h3>
+<p>کاربرد آن را به موقعیت‌های محدود نگه دارید، زمان کافی بدهید، مقصد را آشکار کنید و یک پیوند دستی هم ارائه دهید. انتقال بی‌درنگ را بدون دلیل روشن در صفحهٔ عادی قرار ندهید.</p>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>نشانی مقصد را اشتباه یا نامرتبط ننویسید.</li>
+<li>تأخیر را آن‌قدر کوتاه نگذارید که کاربر فرصت فهمیدن اتفاق را نداشته باشد.</li>
+<li>برای جابه‌جایی دائمی کل سایت به‌جای تنظیم درست سرور، به این روش تکیه نکنید.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: ساخت صفحهٔ راهنمای انتقال</h3>
+<p>برای تمرین امن، به‌جای انتقال خودکار یک صفحهٔ راهنما بسازید که مقصد را واضح نشان دهد:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;h1&gt;نشانی این درس تغییر کرده است&lt;/h1&gt;
+&lt;p&gt;می‌توانید از پیوند زیر برای رفتن به نسخهٔ تازه استفاده کنید.&lt;/p&gt;
+&lt;a href="new-page.html"&gt;رفتن به نسخهٔ تازهٔ درس&lt;/a&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> پیام دربارهٔ تغییر نشانی دیده می‌شود و کاربر با انتخاب پیوند، خودش به صفحهٔ تازه می‌رود.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>متن پیام را طوری بنویسید که دلیل انتقال روشن باشد.</li><li>متن پیوند را از «اینجا کلیک کنید» به عبارتی توصیفی‌تر تغییر دهید.</li><li>مقصد را بررسی کنید تا به صفحهٔ درست برسد.</li><li>توضیح دهید در چه شرایطی انتقال سمت سرور مناسب‌تر از meta refresh است.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> صفحهٔ قدیمی یک راهنمای آموزشی را در نظر بگیرید. یک پیام کوتاه و پیوند قابل‌فهم برای نسخهٔ تازه بنویسید و توضیح دهید چرا این کار از انتقال بی‌خبر بهتر است.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>مقصد انتقال مرتبط و قابل‌اعتماد است.</li><li>کاربر از مقصد و دلیل تغییر باخبر می‌شود.</li><li>برای انتقال دائمی، راهکار سمت سرور را بررسی کرده‌اید.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا meta refresh همان تازه‌سازی صفحه است؟</strong><br>همان سازوکار می‌تواند صفحه را دوباره بارگذاری کند یا با نشانی تازه به صفحهٔ دیگری برود؛ مقدار <code>url</code> مقصد را مشخص می‌کند.</p>
+<p><strong>برای انتقال دائمی صفحه چه راهی بهتر است؟</strong><br>معمولاً انتقال سمت سرور که مدیر سایت تنظیم می‌کند، انتخاب روشن‌تری است. جزئیات آن به سرویس میزبانی و نوع سرور بستگی دارد.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-46.html">→ درس قبلی: بازبینی تاریخ داکیومنت</a><a class="nav-btn next" href="lesson-48.html">درس بعدی: Redirect کردن صفحه ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

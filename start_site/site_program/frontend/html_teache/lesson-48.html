@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>48. Redirect کردن صفحه | MCD Code Up</title>
+<meta content="تفاوت انتقال صفحه با پیوند HTML، meta refresh و انتقال سمت سرور را یاد بگیرید و یک صفحهٔ راهنمای انتقال بسازید." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>48. انتقال یا Redirect صفحه در HTML | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,63 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>48. انتقال یا Redirect صفحه</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-47.html">→ درس قبلی: تازه‌سازی داکیومنت</a><a class="nav-btn next" href="lesson-49.html">درس بعدی: تنظیم cookies ←</a></div>
-<section class="lesson" data-title="Redirect کردن صفحه" id="lesson-48"><h2>48. Redirect کردن صفحه</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-47.html">→ درس قبلی: تازه‌سازی داکیومنت</a><a class="nav-btn next" href="lesson-49.html">درس بعدی: تنظیم cookies ←</a></div>
+<section class="lesson" data-title="انتقال یا Redirect صفحه در HTML" id="lesson-48">
+<h2>48. انتقال یا Redirect صفحه</h2>
+<p>واژهٔ <span class="key-term">redirect</span> یعنی فرستادن درخواست یک نشانی به نشانی دیگر. این کار ممکن است هنگام جابه‌جایی صفحه، تغییر دامنه یا پایان یک مسیر قدیمی لازم شود. برای انجام درست آن باید بدانیم انتقال را کجا تنظیم کنیم؛ HTML به‌تنهایی همهٔ انواع انتقال را انجام نمی‌دهد.</p>
+<h3>پیوند با انتقال خودکار فرق دارد</h3>
+<p>عنصر <code>&lt;a&gt;</code> یک پیوند قابل‌انتخاب می‌سازد. کاربر مقصد را می‌بیند و خودش روی آن می‌زند. این گزینه برای صفحهٔ راهنما، لینک به نسخهٔ تازه و حرکت معمول میان صفحه‌ها مناسب است:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p&gt;نسخهٔ تازهٔ این راهنما در صفحهٔ زیر قرار دارد:&lt;/p&gt;
+&lt;a href="new-guide.html"&gt;مشاهدهٔ نسخهٔ تازهٔ راهنما&lt;/a&gt;</code></pre>
+<h3>انواع کلی انتقال</h3>
+<ul>
+<li><strong>انتقال سمت سرور:</strong> پیش از ارسال صفحهٔ اصلی انجام می‌شود و معمولاً برای تغییر دائمی یا موقت نشانی، روش مناسب‌تری است. تنظیم آن به سرور یا سرویس میزبانی وابسته است.</li>
+<li><strong>meta refresh:</strong> مرورگر پس از دریافت سند، به کمک تگی در <code>head</code> دوباره بارگذاری می‌کند یا به نشانی دیگری می‌رود. این روش ممکن است به کاربر فرصت کافی ندهد و معمولاً انتخاب اول نیست.</li>
+<li><strong>پیوند دستی:</strong> کاربر با انتخاب یک پیوند به مقصد می‌رود. برای اطلاع‌رسانی به بازدیدکننده روشن و قابل‌کنترل است.</li>
+<li><strong>انتقال با JavaScript:</strong> می‌تواند در یک تجربهٔ تعاملی کاربرد داشته باشد، اما برای دسترسی به مقصد اصلی نباید فعال‌بودن JavaScript را شرط کرد.</li>
+</ul>
+<h3>انتقال دائمی و موقت</h3>
+<p>انتقال دائمی یعنی نشانی قبلی دیگر محل همیشگی محتوا نیست؛ انتقال موقت یعنی تغییر نشانی فقط برای مدتی انجام می‌شود. انتخاب نوع درست انتقال، وظیفهٔ تنظیمات سرور یا پلتفرم است. اگر مطمئن نیستید، نوع انتقال را حدس نزنید و پیش از اعمال آن مستندات سرویس میزبانی را بررسی کنید.</p>
+<h3>چرا مقصد باید مرتبط باشد؟</h3>
+<p>فرستادن همهٔ نشانی‌های قدیمی به صفحهٔ اصلی ممکن است برای مخاطب گیج‌کننده باشد. اگر صفحه‌ای جابه‌جا شده، مقصد نزدیک و هم‌موضوع را انتخاب کنید. اگر جایگزینی وجود ندارد، یک صفحهٔ راهنما بسازید که مشکل را توضیح دهد و چند مسیر مفید پیشنهاد کند.</p>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>هر پیوند را «redirect» ننامید؛ پیوند معمولی فقط وقتی کاربر آن را انتخاب می‌کند باز می‌شود.</li>
+<li>از JavaScript یا meta refresh تنها راه رسیدن به محتوای اصلی نسازید.</li>
+<li>انتقال دائمی یا موقت را بدون آگاهی از اثرش در سرور تنظیم نکنید.</li>
+<li>کاربر را به صفحهٔ نامرتبط نفرستید و دلیل انتقال را پنهان نکنید.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: صفحهٔ راهنمای نشانی تازه</h3>
+<p>این نمونه انتقال خودکار انجام نمی‌دهد؛ پیام و پیوندی روشن می‌سازد تا کاربر خودش تصمیم بگیرد:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;main&gt;
+  &lt;h1&gt;این درس جابه‌جا شده است&lt;/h1&gt;
+  &lt;p&gt;نسخهٔ جدید درس در نشانی تازه قرار دارد.&lt;/p&gt;
+  &lt;a href="lesson-new.html"&gt;رفتن به نسخهٔ جدید درس&lt;/a&gt;
+&lt;/main&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> عنوان و توضیح، دلیل تغییر را می‌گویند و متن پیوند مقصد را روشن می‌کند.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>نام فایل مقصد را با صفحهٔ تمرینی خود هماهنگ کنید.</li><li>متن پیوند را طوری بنویسید که بدون خواندن جملهٔ قبل هم مقصد را مشخص کند.</li><li>صفحهٔ مقصد را باز کنید و مطمئن شوید پیوند خراب نیست.</li><li>یک نمونهٔ تغییر دائمی و یک نمونهٔ تغییر موقت تصور کنید و بگویید چرا تنظیم سمت سرور باید با دقت انتخاب شود.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> برای صفحه‌ای که نشانی آن تغییر کرده، دو راه طراحی کنید: انتقال خودکار و صفحهٔ راهنما با پیوند. مزیت و خطر هرکدام را برای خواننده مقایسه کنید.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>نوع انتقال با هدف آن هماهنگ است.</li><li>مقصد محتوا مرتبط و قابل دسترس است.</li><li>کاربر در صورت نیاز از علت یا مقصد آگاه می‌شود.</li><li>برای تغییر دائمی، تنظیم سرور یا پلتفرم بررسی شده است.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا یک پیوند HTML کاربر را خودکار منتقل می‌کند؟</strong><br>خیر. کاربر باید آن را انتخاب کند؛ برای انتقال خودکار باید روش دیگری تنظیم شود.</p>
+<p><strong>آیا HTML می‌تواند انتقال دائمی سرور را تنظیم کند؟</strong><br>خیر. انتقال دائمی واقعی معمولاً در سرور یا تنظیمات میزبانی انجام می‌شود، نه با یک پیوند در بدنهٔ HTML.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-47.html">→ درس قبلی: تازه‌سازی داکیومنت</a><a class="nav-btn next" href="lesson-49.html">درس بعدی: تنظیم cookies ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

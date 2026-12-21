@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>37. متن مندرج | MCD Code Up</title>
+<meta content="آموزش عنصر ins در HTML برای نشان‌دادن متن افزوده‌شده؛ آشنایی با کاربرد معنایی، نمونه کد، ویژگی datetime و تمرین." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>37. متن افزوده‌شده در HTML با عنصر ins | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,69 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+/* Shared visual language from the MCD Code Up home page */
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>37. متن افزوده‌شده در HTML</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-36.html">→ درس قبلی: متن subscript (چاپ شده در زیر)</a><a class="nav-btn next" href="lesson-38.html">درس بعدی: متن حذف شده ←</a></div>
-<section class="lesson" data-title="متن مندرج" id="lesson-37"><h2>37. متن مندرج</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-36.html">→ درس قبلی: متن subscript (چاپ شده در زیر)</a><a class="nav-btn next" href="lesson-38.html">درس بعدی: متن حذف شده ←</a></div>
+<section class="lesson" data-title="متن افزوده‌شده در HTML با عنصر ins" id="lesson-37">
+<h2>37. نمایش متن افزوده‌شده با عنصر ins</h2>
+<p>وقتی بخشی از یک سند بعداً به آن اضافه شده و لازم است این تغییر برای خواننده روشن باشد، می‌توان از عنصر <code>&lt;ins&gt;</code> استفاده کرد. نام آن از واژهٔ <span class="key-term">inserted</span> می‌آید. مرورگر معمولاً متن داخل این عنصر را زیرخط‌دار نشان می‌دهد، اما هدف اصلی آن فقط ایجاد زیرخط نیست؛ عنصر، معنای «این متن به سند افزوده شده است» را هم می‌رساند.</p>
+<h3>ساختار عنصر ins</h3>
+<p>متن تازه را میان برچسب‌های <code>ins</code> قرار دهید:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p&gt;جلسهٔ بعدی روز &lt;ins&gt;سه‌شنبه&lt;/ins&gt; برگزار می‌شود.&lt;/p&gt;</code></pre>
+<p class="note"><strong>نکته:</strong> ظاهر زیرخط‌دار ممکن است با شیوه‌نامهٔ صفحه تغییر کند. معنای عنصر را از ظاهر آن جدا در نظر بگیرید.</p>
+<h3>کاربرد در متن و سندهای تغییریافته</h3>
+<p>عنصر <code>ins</code> برای نشان‌دادن اصلاح یا افزوده‌شدن واقعی در یک سند مناسب است؛ برای مثال، در نسخهٔ تازهٔ برنامهٔ یک رویداد یا در صفحه‌ای که تغییرهای یک متن را نمایش می‌دهد. اگر فقط می‌خواهید یک واژه را زیرخط‌دار کنید، استفاده از <code>ins</code> درست نیست؛ برای ظاهر تزئینی از CSS استفاده کنید.</p>
+<h3>ویژگی‌های اختیاری datetime و cite</h3>
+<p>ویژگی <code>datetime</code> می‌تواند زمان افزوده‌شدن متن را با قالب تاریخ و زمان استاندارد ثبت کند. ویژگی <code>cite</code> هم می‌تواند نشانی منبعی را بدهد که دلیل تغییر را توضیح می‌دهد. این ویژگی‌ها معمولاً در صفحه به شکل متن جداگانه دیده نمی‌شوند و برای هر استفادهٔ ساده لازم نیستند.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p&gt;
+  محل برگزاری:
+  &lt;ins datetime="2026-12-19"&gt;سالن شمارهٔ ۲&lt;/ins&gt;
+&lt;/p&gt;</code></pre>
+<p>اگر تاریخ دقیق تغییر را نمی‌دانید، مقدار ساختگی ننویسید؛ می‌توانید ویژگی <code>datetime</code> را حذف کنید.</p>
+<h3>در کنار متن حذف‌شده</h3>
+<p>برای نشان‌دادن هر دو سوی یک تغییر، متن قبلی را با <code>del</code> و متن جایگزین را با <code>ins</code> مشخص می‌کنند. در درس بعدی عنصر <code>del</code> را جداگانه بررسی می‌کنیم.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p&gt;
+  زمان حرکت:
+  &lt;del&gt;ساعت ۹&lt;/del&gt;
+  &lt;ins&gt;ساعت ۱۰&lt;/ins&gt;
+&lt;/p&gt;</code></pre>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>برای زیرخط‌دار کردن تزئینی، از <code>ins</code> استفاده نکنید؛ این عنصر دربارهٔ تغییر محتواست.</li>
+<li>متنی را که در واقع تغییر نکرده، به‌عنوان متن افزوده‌شده نشانه‌گذاری نکنید.</li>
+<li>اگر ویژگی <code>datetime</code> می‌نویسید، از تاریخ واقعی و قالب معتبر استفاده کنید.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: ثبت یک تغییر در برنامه</h3>
+<p>نمونه را اجرا کنید. در آن، زمان تازه با <code>ins</code> مشخص شده است.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;h1&gt;برنامهٔ بازدید&lt;/h1&gt;
+&lt;p&gt;شروع بازدید:
+  &lt;del&gt;ساعت ۹ صبح&lt;/del&gt;
+  &lt;ins&gt;ساعت ۱۰ صبح&lt;/ins&gt;
+&lt;/p&gt;
+&lt;p&gt;محل دیدار: ورودی اصلی&lt;/p&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> مرورگر معمولاً زمان قبلی را خط‌خورده و زمان تازه را زیرخط‌دار نشان می‌دهد. مهم‌تر از ظاهر، مشخص‌بودن متن حذف‌شده و افزوده‌شده در ساختار HTML است.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>متن «ساعت ۱۰ صبح» را با زمان تازهٔ دلخواه جایگزین کنید.</li><li>برای یک جملهٔ تازه‌شده، فقط عبارت جدید را داخل <code>ins</code> قرار دهید.</li><li>ویژگی <code>datetime</code> را با تاریخ واقعی پر کنید یا اگر تاریخ را نمی‌دانید، آن را حذف کنید.</li><li>یک واژهٔ صرفاً تزئینی را زیرخط‌دار کنید و توضیح دهید چرا نباید برای آن از <code>ins</code> استفاده کرد.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> برنامهٔ کوتاهی برای یک رویداد بنویسید که زمان یا محل آن تغییر کرده باشد. با <code>del</code> و <code>ins</code> تغییر را روشن کنید و یک جمله اضافه کنید تا خواننده بداند کدام مقدار فعلی است.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>عنصر <code>ins</code> فقط متن واقعاً افزوده‌شده را در بر می‌گیرد.</li><li>ظاهر زیرخط با معنای تغییر محتوا اشتباه گرفته نشده است.</li><li>مقدار تاریخ، اگر آمده، واقعی و معتبر است.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا لازم است همیشه تاریخ را با <code>datetime</code> بنویسم؟</strong><br>خیر. این ویژگی اختیاری است؛ فقط وقتی تاریخ تغییر را می‌دانید و ثبت آن مفید است از آن استفاده کنید.</p>
+<p><strong>آیا <code>ins</code> فقط متن را زیرخط‌دار می‌کند؟</strong><br>خیر. زیرخط ظاهر پیش‌فرض مرورگر است؛ معنای عنصر نشان‌دادن متن افزوده‌شده است.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-36.html">→ درس قبلی: متن subscript (چاپ شده در زیر)</a><a class="nav-btn next" href="lesson-38.html">درس بعدی: متن حذف شده ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

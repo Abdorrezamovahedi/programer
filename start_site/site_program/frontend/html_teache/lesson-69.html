@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>69. طول و عرض جدول | MCD Code Up</title>
+<meta content="کنترل عرض جدول HTML با CSS و طراحی واکنش‌گرا را یاد بگیرید؛ تفاوت اندازهٔ ثابت و درصدی و نکته‌های خوانایی." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>69. تنظیم عرض جدول HTML با CSS | MCD Code Up</title>
 <style>
 
 
@@ -482,11 +485,97 @@ a:focus-visible,button:focus-visible{
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>69. تنظیم اندازهٔ جدول با CSS</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-68.html">→ درس قبلی: پس‌زمینه جدول</a><a class="nav-btn next" href="lesson-70.html">درس بعدی: تیتر، بدنه و پاورقی جدول ←</a></div>
-<section class="lesson" data-title="طول و عرض جدول" id="lesson-69"><h2>69. طول و عرض جدول</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-68.html">→ درس قبلی: پس‌زمینه جدول</a><a class="nav-btn next" href="lesson-70.html">درس بعدی: تیتر، بدنه و پاورقی جدول ←</a></div>
+<section class="lesson" data-title="تنظیم اندازهٔ جدول HTML با CSS" id="lesson-69">
+<h2>69. تنظیم عرض و اندازهٔ جدول</h2>
+<p>جدول باید به اندازه‌ای باشد که داده‌ها خوانده شوند و از محدودهٔ صفحه بیرون نزنند. برای کنترل اندازهٔ آن، از ویژگی‌های CSS مانند <code>width</code> و <code>max-width</code> استفاده می‌کنیم. ویژگی‌های قدیمی HTML برای تعیین عرض و ارتفاع، انتخاب مناسبی برای کد تازه نیستند.</p>
+<h3>عرض ثابت و عرض نسبی</h3>
+<p>عرض ثابت مانند <code>600px</code> همیشه همان اندازه را هدف می‌گیرد و ممکن است در تلفن همراه از صفحه بیرون بزند. عرض نسبی مانند <code>100%</code> با ظرف خود هماهنگ می‌شود؛ برای جدول‌های معمولی، این انتخاب اغلب انعطاف‌پذیرتر است:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>table {
+  width: 100%;
+  border-collapse: collapse;
+}</code></pre>
+<h3>محدودکردن عرض جدول</h3>
+<p>اگر نمی‌خواهید جدول در نمایشگر بزرگ بیش از اندازه پهن شود، می‌توانید حداکثر عرض مشخص کنید و آن را در مرکز ظرف قرار دهید:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>.table-wrap {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.table-wrap table {
+  width: 100%;
+}</code></pre>
+<h3>جدول پهن در صفحهٔ کوچک</h3>
+<p>اگر جدول ستون‌های زیادی دارد، روی تلفن ممکن است خواندن آن دشوار شود. یکی از راه‌ها قرار دادن جدول در ظرفی با پیمایش افقی است:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;div class="table-wrap"&gt;
+  &lt;table&gt;
+    &lt;!-- سطرها و سلول‌های جدول --&gt;
+  &lt;/table&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+  .table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .table-wrap table {
+    min-width: 520px;
+  }
+&lt;/style&gt;</code></pre>
+<p>این روش اجازه می‌دهد ظرف جدول در صفحه بماند و کاربر در صورت نیاز محتوای پهن را افقی جابه‌جا کند. جدول را بی‌دلیل خیلی پهن نسازید؛ اگر می‌توان داده‌ها را ساده‌تر کرد، ابتدا همان کار را انجام دهید.</p>
+<h3>ارتفاع جدول معمولاً از محتوا می‌آید</h3>
+<p>ارتفاع جدول با مقدار متن و فاصلهٔ سلول‌ها تغییر می‌کند. بهتر است برای هر جدول ارتفاع ثابت نگذارید؛ اگر نوشته بیشتر شود ممکن است بریده یا فشرده شود. برای ارتفاع، فقط وقتی نیاز مشخصی دارید قانون CSS اضافه کنید و نتیجه را با محتوای واقعی آزمایش کنید.</p>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>عرض ثابت بزرگی نگذارید که جدول از صفحهٔ کوچک بیرون بزند.</li>
+<li>به‌جای اندازهٔ درست، ستون‌ها را با فاصله یا متن خالی تنظیم نکنید.</li>
+<li>برای کوتاه‌کردن جدول، دادهٔ لازم را حذف نکنید؛ به ساختار و شیوهٔ نمایش واکنش‌گرا فکر کنید.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: جدول قابل‌استفاده روی موبایل</h3>
+<p>جدول را داخل یک ظرف قرار دهید و اندازهٔ صفحه را تغییر دهید:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;div class="table-wrap"&gt;
+  &lt;table&gt;
+    &lt;caption&gt;برنامهٔ تمرین&lt;/caption&gt;
+    &lt;tr&gt;
+      &lt;th&gt;روز&lt;/th&gt;
+      &lt;th&gt;موضوع&lt;/th&gt;
+      &lt;th&gt;زمان&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;شنبه&lt;/td&gt;
+      &lt;td&gt;ساخت صفحهٔ وب&lt;/td&gt;
+      &lt;td&gt;۳۰ دقیقه&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 10px;
+  border: 1px solid #dcebe1;
+}</code></pre>
+<p class="practice-result"><strong>چه چیزی باید بررسی کنید؟</strong> جدول در نمایشگر پهن، عرض ظرف را می‌گیرد. اگر ستون‌ها از ظرف بیرون بزنند، پیمایش افقی در دسترس است و صفحه به‌خاطر جدول از اندازهٔ خود بزرگ‌تر نمی‌شود.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>به جدول خود <code>width: 100%</code> اضافه کنید.</li><li>عرض مرورگر را کم کنید و بررسی کنید آیا جدول از صفحه بیرون می‌زند.</li><li>اگر ستون‌ها زیادند، ظرف پیمایش افقی بسازید.</li><li>مقدارهای ثابت غیرضروری را حذف و چیدمان را دوباره آزمایش کنید.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> جدولی با چهار ستون بسازید که روی صفحهٔ باریک قابل‌استفاده بماند. مشخص کنید آیا بهتر است ستون‌ها ساده شوند یا پیمایش افقی به کار رود و دلیل خود را بنویسید.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>عرض جدول با ظرف صفحه هماهنگ است.</li><li>جدول از صفحهٔ باریک بیرون نمی‌زند.</li><li>محتوای سلول‌ها بریده یا بی‌دلیل پنهان نشده است.</li><li>برای جدول پهن، راه استفاده در موبایل در نظر گرفته شده است.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا width را روی تگ table بنویسم یا در CSS؟</strong><br>برای کنترل ظاهر و واکنش‌گرایی، CSS انتخاب مناسب‌تری است.</p>
+<p><strong>آیا width: 100% همیشه کافی است؟</strong><br>برای جدول ساده اغلب کمک می‌کند، اما جدول‌های پهن ممکن است به ظرف پیمایش افقی یا طراحی دیگری نیاز داشته باشند.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-68.html">→ درس قبلی: پس‌زمینه جدول</a><a class="nav-btn next" href="lesson-70.html">درس بعدی: تیتر، بدنه و پاورقی جدول ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>65. تیتر جدول | MCD Code Up</title>
+<meta content="آموزش عنوان‌گذاری ستون‌های جدول HTML با th و ویژگی scope؛ تفاوت سرستون با caption و نکته‌های دسترس‌پذیری." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>65. سرستون و عنوان جدول در HTML با th | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,95 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>65. سرستون‌های جدول با th</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-64.html">→ درس قبلی: آموزش Table در HTML</a><a class="nav-btn next" href="lesson-66.html">درس بعدی: ویژگی‌های cellpadding و cellspacing ←</a></div>
-<section class="lesson" data-title="تیتر جدول" id="lesson-65"><h2>65. تیتر جدول</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-64.html">→ درس قبلی: آموزش Table در HTML</a><a class="nav-btn next" href="lesson-66.html">درس بعدی: ویژگی‌های cellpadding و cellspacing ←</a></div>
+<section class="lesson" data-title="سرستون و عنوان جدول در HTML" id="lesson-65">
+<h2>65. عنوان و سرستون جدول در HTML</h2>
+<p>جدول ممکن است یک توضیح کلی و چند عنوان برای ستون‌ها داشته باشد. برای هرکدام عنصر جداگانه‌ای داریم: <code>&lt;caption&gt;</code> عنوان یا توضیح کل جدول را می‌دهد و <code>&lt;th&gt;</code> عنوان یک سطر یا ستون را مشخص می‌کند. این دو را با هم اشتباه نگیرید.</p>
+<h3>سرستون با th</h3>
+<p>سلول‌های <code>th</code> معمولاً به‌شکل برجسته نمایش داده می‌شوند و رابطهٔ عنوان با داده‌ها را برای مرورگر و فناوری‌های کمکی روشن می‌کنند. با ویژگی <code>scope</code> می‌گوییم عنوان مربوط به کدام جهت است:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th scope="col"&gt;نام کتاب&lt;/th&gt;
+    &lt;th scope="col"&gt;موضوع&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;راهنمای وب&lt;/td&gt;
+    &lt;td&gt;HTML&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+<p>مقدار <code>scope="col"</code> یعنی این سرستون به سلول‌های همان ستون مربوط است. اگر هر سطر یک موضوع جدا دارد، می‌توانید اولین سلول آن سطر را با <code>th scope="row"</code> مشخص کنید.</p>
+<h3>عنوان کلی جدول با caption</h3>
+<p>عنصر <code>caption</code> را پس از تگ آغازین <code>table</code> و پیش از سطرها قرار دهید. عنوان باید کوتاه باشد و موضوع داده‌ها را مشخص کند:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;table&gt;
+  &lt;caption&gt;کتاب‌های پیشنهادی برای شروع وب&lt;/caption&gt;
+  &lt;tr&gt;
+    &lt;th scope="col"&gt;نام کتاب&lt;/th&gt;
+    &lt;th scope="col"&gt;سطح&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;راهنمای وب&lt;/td&gt;
+    &lt;td&gt;مقدماتی&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+<h3>سرستون سطر و سرستون ستون</h3>
+<p>در جدول‌هایی که هر سطر نام یک مورد است، می‌توان سلول نخست را عنوان همان سطر دانست. در این صورت <code>scope="row"</code> کمک می‌کند رابطه روشن شود:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;tr&gt;
+  &lt;th scope="row"&gt;شنبه&lt;/th&gt;
+  &lt;td&gt;ساختار HTML&lt;/td&gt;
+  &lt;td&gt;۳۰ دقیقه&lt;/td&gt;
+&lt;/tr&gt;</code></pre>
+<h3>چرا از th به‌جای td استفاده کنیم؟</h3>
+<p><code>td</code> فقط دادهٔ عادی را نشان می‌دهد. اگر برای عنوان‌های ستون هم <code>td</code> به کار ببرید، رابطهٔ داده با عنوان برای ابزارهای کمکی روشن نمی‌شود. ظاهر برجسته را می‌توان با CSS روی هر سلولی ساخت، اما شکل ظاهری جای نشانه‌گذاری معنایی را نمی‌گیرد.</p>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>برای عنوان کلی جدول از <code>th</code> به‌جای <code>caption</code> استفاده نکنید؛ هرکدام نقش جدا دارند.</li>
+<li>عنوان ستون را فقط با رنگ یا ضخیم‌کردن متن مشخص نکنید؛ از <code>th</code> استفاده کنید.</li>
+<li>برای سلولی که عنوان نیست، <code>th</code> به کار نبرید.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: جدول برنامهٔ هفتگی</h3>
+<p>در جدول زیر یک عنوان کلی، سه سرستون و دو سرستون سطر وجود دارد:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;table&gt;
+  &lt;caption&gt;برنامهٔ تمرین هفتگی&lt;/caption&gt;
+  &lt;tr&gt;
+    &lt;th scope="col"&gt;روز&lt;/th&gt;
+    &lt;th scope="col"&gt;موضوع&lt;/th&gt;
+    &lt;th scope="col"&gt;مدت&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;th scope="row"&gt;شنبه&lt;/th&gt;
+    &lt;td&gt;ساختار صفحه&lt;/td&gt;
+    &lt;td&gt;۳۰ دقیقه&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;th scope="row"&gt;دوشنبه&lt;/th&gt;
+    &lt;td&gt;تصویر و پیوند&lt;/td&gt;
+    &lt;td&gt;۴۵ دقیقه&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> عنوان کلی، سرستون‌های ستون و عنوان هر سطر به‌روشنی از هم جدا هستند.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>یک <code>caption</code> کوتاه برای جدول خود بنویسید.</li><li>عنوان هر ستون را با <code>th scope="col"</code> مشخص کنید.</li><li>اگر نخستین سلول هر سطر نام آن سطر است، از <code>th scope="row"</code> استفاده کنید.</li><li>مطمئن شوید بقیهٔ داده‌ها در <code>td</code> هستند.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> جدولی برای مقایسهٔ سه کتاب بسازید؛ نام کتاب‌ها سرستون سطر و ویژگی‌هایی مانند موضوع و سطح سرستون ستون باشند. برای جدول هم یک caption بنویسید.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>عنوان کل جدول با <code>caption</code> آمده است.</li><li>عنوان ستون‌ها با <code>th scope="col"</code> مشخص شده‌اند.</li><li>عنوان سطرها، اگر وجود دارند، با <code>th scope="row"</code> آمده‌اند.</li><li>داده‌های معمولی در <code>td</code> قرار دارند.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا caption همان تیتر صفحه است؟</strong><br>نه. caption عنوان یک جدول است؛ تیتر صفحه با عنصرهایی مانند <code>h1</code> ساخته می‌شود.</p>
+<p><strong>آیا th به‌طور پیش‌فرض ضخیم است؟</strong><br>مرورگر معمولاً چنین ظاهری دارد، اما مهم‌تر از ظاهر، نقش معنایی آن به‌عنوان سرستون یا سرسطر است.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-64.html">→ درس قبلی: آموزش Table در HTML</a><a class="nav-btn next" href="lesson-66.html">درس بعدی: ویژگی‌های cellpadding و cellspacing ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

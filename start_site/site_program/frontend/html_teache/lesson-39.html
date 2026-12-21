@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>39. متن بزرگ‌تر | MCD Code Up</title>
+<meta content="روش درست بزرگ‌ترکردن متن در HTML را یاد بگیرید؛ آشنایی با قدیمی‌شدن عنصر big و نمونهٔ جایگزین با font-size در CSS." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>39. بزرگ‌تر کردن متن در HTML؛ جایگزین عنصر big | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,63 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+/* Shared visual language from the MCD Code Up home page */
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>39. بزرگ‌تر کردن متن در HTML</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-38.html">→ درس قبلی: متن حذف شده</a><a class="nav-btn next" href="lesson-40.html">درس بعدی: متن کوچک‌تر ←</a></div>
-<section class="lesson" data-title="متن بزرگ‌تر" id="lesson-39"><h2>39. متن بزرگ‌تر</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-38.html">→ درس قبلی: متن حذف شده</a><a class="nav-btn next" href="lesson-40.html">درس بعدی: متن کوچک‌تر ←</a></div>
+<section class="lesson" data-title="بزرگ‌تر کردن متن در HTML و عنصر قدیمی big" id="lesson-39">
+<h2>39. بزرگ‌تر کردن متن در HTML</h2>
+<p>در نسخه‌های قدیمی HTML عنصری به نام <code>&lt;big&gt;</code> وجود داشت که متن را بزرگ‌تر نشان می‌داد. این عنصر در HTML امروزی منسوخ است و نباید در صفحه‌های تازه از آن استفاده کنید. اندازه و ظاهر متن، از جمله بزرگ‌ترکردن آن، وظیفهٔ <span class="key-term">CSS</span> است؛ HTML باید نقش و ساختار محتوا را مشخص کند.</p>
+<h3>چرا عنصر big را نباید به کار برد؟</h3>
+<p>عنصر <code>big</code> فقط دربارهٔ ظاهر حرف می‌زند و برای ساخت صفحه‌های امروزی راه مناسبی نیست. بهتر است متن را با عنصر HTML متناسب با نقش آن بنویسید و اندازه را جداگانه در CSS تنظیم کنید. برای نمونه، اگر متن یک عنوان است از عنصر عنوان مانند <code>h2</code> استفاده کنید؛ اگر فقط بخشی از پاراگراف باید بزرگ‌تر دیده شود، می‌توانید آن بخش را با <code>span</code> جدا کنید.</p>
+<h3>نمونهٔ امروزی با CSS</h3>
+<p>در این نمونه، <code>span</code> فقط بخشی از جمله را جدا می‌کند و ویژگی <code>font-size</code> اندازهٔ نمایش آن را تغییر می‌دهد:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p&gt;
+  این یک متن معمولی است و
+  &lt;span style="font-size: 1.25em;"&gt;این بخش کمی بزرگ‌تر است&lt;/span&gt;.
+&lt;/p&gt;</code></pre>
+<p class="note"><strong>توضیح:</strong> مقدار <code>1.25em</code> یعنی اندازهٔ متن حدود ۱٫۲۵ برابر اندازهٔ معمول همان بخش باشد. این مقدار با اندازهٔ پایهٔ متن تغییر می‌کند؛ برای همین معمولاً از عدد ثابتِ پیکسل انعطاف‌پذیرتر است.</p>
+<p>نوشتن استایل داخل ویژگی <code>style</code> برای یک نمونهٔ کوتاه قابل فهم است، اما در صفحهٔ واقعی بهتر است قانون CSS را در یک کلاس یا فایل شیوه‌نامه نگه دارید. این کار تغییر ظاهر چند بخش را ساده‌تر می‌کند.</p>
+<h3>تفاوت اندازه با اهمیت معنایی</h3>
+<p>بزرگ‌بودن متن به‌تنهایی به معنی مهم‌تر بودن آن نیست. برای ساختار صفحه، از تیترهای درست استفاده کنید و اندازهٔ آن‌ها را با CSS تغییر دهید. بزرگ‌کردن یک واژه با CSS آن را به تیتر تبدیل نمی‌کند؛ همان‌طور که استفاده از <code>h2</code> فقط برای بزرگ‌کردن متن انتخاب درستی نیست.</p>
+<h3>اگر در کد قدیمی big دیدید</h3>
+<p>ممکن است در نمونه‌های قدیمی یا صفحه‌های بسیار قدیمی با <code>&lt;big&gt;</code> روبه‌رو شوید. مرورگرهای امروزی ممکن است هنوز ظاهری برای آن نمایش دهند، اما این به معنی توصیه‌شدن آن نیست. هنگام نگهداری کد قدیمی، ظاهر مورد نظر را با CSS جایگزین کنید و ساختار محتوا را بر اساس معنای واقعی آن انتخاب کنید.</p>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>برای بزرگ‌کردن متن تازه از <code>big</code> استفاده نکنید؛ این عنصر منسوخ است.</li>
+<li>از تیترها فقط برای رسیدن به اندازهٔ دلخواه استفاده نکنید؛ سطح تیتر باید با ساختار محتوا هماهنگ باشد.</li>
+<li>برای هر کلمه یک اندازهٔ ثابت و نامرتبط تعریف نکنید؛ اندازه‌ها را طوری انتخاب کنید که خواندن متن در صفحه‌های مختلف راحت بماند.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: جداکردن محتوا از ظاهر</h3>
+<p>نمونه را در مرورگر باز کنید. سپس متن را تغییر دهید و ببینید که اندازه فقط به بخش جداشده مربوط است.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;h1&gt;معرفی کتاب&lt;/h1&gt;
+&lt;p&gt;
+  نام کتاب:
+  &lt;span style="font-size: 1.25em;"&gt;سفر به دنیای وب&lt;/span&gt;
+&lt;/p&gt;
+&lt;p&gt;این بند، توضیح معمولی دربارهٔ کتاب است.&lt;/p&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> فقط نام کتاب داخل <code>span</code> بزرگ‌تر است؛ عنوان صفحه و بند توضیح نقش جداگانهٔ خود را حفظ می‌کنند.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>نمونه را اجرا کنید و بخش بزرگ‌تر را پیدا کنید.</li><li>متن داخل <code>span</code> را تغییر دهید؛ اندازهٔ همان بخش باید حفظ شود.</li><li>ویژگی <code>style</code> را موقتاً حذف کنید و تفاوت را ببینید.</li><li>یک عنوان واقعی بسازید و برای آن از عنصر عنوان استفاده کنید، نه از <code>big</code>.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> یک پاراگراف معرفی بسازید که نام یک محصول در آن کمی بزرگ‌تر باشد. سپس توضیح دهید چرا برای نام محصول از <code>span</code> و CSS استفاده کرده‌اید و چرا <code>big</code> انتخاب مناسبی نیست.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>عنصر منسوخ <code>big</code> در نمونهٔ تازه استفاده نشده است.</li><li>ساختار HTML بر اساس نقش محتوا انتخاب شده است.</li><li>تغییر اندازه با CSS انجام شده است.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا <code>big</code> هنوز در مرورگر کار می‌کند؟</strong><br>ممکن است مرورگر برای سازگاری با صفحه‌های قدیمی آن را نمایش دهد، اما این عنصر منسوخ است و نباید در کد تازه استفاده شود.</p>
+<p><strong>برای بزرگ‌کردن یک بخش از جمله چه کار کنم؟</strong><br>آن بخش را با عنصری مانند <code>span</code> جدا کنید و اندازهٔ آن را با CSS تنظیم کنید.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-38.html">→ درس قبلی: متن حذف شده</a><a class="nav-btn next" href="lesson-40.html">درس بعدی: متن کوچک‌تر ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

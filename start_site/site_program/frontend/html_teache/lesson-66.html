@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>66. ویژگی‌های cellpadding و cellspacing | MCD Code Up</title>
+<meta content="تفاوت فاصلهٔ داخل سلول و فاصلهٔ میان سلول‌های جدول را یاد بگیرید؛ جایگزین امروزی cellpadding و cellspacing با CSS." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>66. فاصلهٔ سلول‌های جدول با CSS؛ cellpadding و cellspacing | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,93 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>66. فاصله‌گذاری در جدول با CSS</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-65.html">→ درس قبلی: تیتر جدول</a><a class="nav-btn next" href="lesson-67.html">درس بعدی: ویژگی‌های colspan و rowspan ←</a></div>
-<section class="lesson" data-title="ویژگی‌های cellpadding و cellspacing" id="lesson-66"><h2>66. ویژگی‌های cellpadding و cellspacing</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-65.html">→ درس قبلی: تیتر جدول</a><a class="nav-btn next" href="lesson-67.html">درس بعدی: ویژگی‌های colspan و rowspan ←</a></div>
+<section class="lesson" data-title="فاصله‌گذاری سلول‌های جدول با CSS" id="lesson-66">
+<h2>66. فاصلهٔ داخل و میان سلول‌های جدول</h2>
+<p>جدول وقتی خواناتر است که متن به کادر سلول نچسبد و فاصلهٔ میان بخش‌ها روشن باشد. در کدهای قدیمی ممکن است ویژگی‌های <code>cellpadding</code> و <code>cellspacing</code> را ببینید؛ برای صفحهٔ تازه، این فاصله‌ها را با CSS تنظیم کنید.</p>
+<h3>فاصلهٔ داخل سلول</h3>
+<p>فاصلهٔ میان متن و لبهٔ سلول را با <code>padding</code> روی <code>th</code> و <code>td</code> کنترل می‌کنیم:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>table th,
+table td {
+  padding: 10px 14px;
+}</code></pre>
+<p>مقدار اول معمولاً فاصلهٔ بالا و پایین و مقدار دوم فاصلهٔ راست و چپ را مشخص می‌کند. می‌توانید برای هر طرف مقدار جداگانه بنویسید، اما ابتدا همین شکل کوتاه را بشناسید.</p>
+<h3>فاصلهٔ میان سلول‌ها</h3>
+<p>برای جدول با مرزهای جدا، ویژگی <code>border-spacing</code> فاصلهٔ میان سلول‌ها را مشخص می‌کند. این ویژگی زمانی اثر دارد که مدل مرزهای جدول جدا باشد:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>table {
+  border-collapse: separate;
+  border-spacing: 8px;
+}</code></pre>
+<p>اگر می‌خواهید خطوط سلول‌ها به هم بچسبند و یک خط مشترک بسازند، از <code>border-collapse: collapse</code> استفاده کنید؛ در این حالت برای فاصلهٔ داخل سلول همچنان <code>padding</code> به کار می‌رود.</p>
+<h3>نمونهٔ کامل با فاصلهٔ خوانا</h3>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;table class="study-table"&gt;
+  &lt;tr&gt;
+    &lt;th&gt;روز&lt;/th&gt;
+    &lt;th&gt;موضوع&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;شنبه&lt;/td&gt;
+    &lt;td&gt;ساختار HTML&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;style&gt;
+  .study-table {
+    border-collapse: collapse;
+  }
+  .study-table th,
+  .study-table td {
+    border: 1px solid #d5e4d8;
+    padding: 10px 14px;
+  }
+&lt;/style&gt;</code></pre>
+<h3>cellpadding و cellspacing در کدهای قدیمی</h3>
+<p>در مثال‌های قدیمی ممکن است چیزی مانند <code>&lt;table cellpadding="8" cellspacing="2"&gt;</code> دیده شود. این ویژگی‌ها برای فاصله‌گذاری HTML قدیمی‌اند؛ هنگام بازنویسی، از <code>padding</code> و <code>border-spacing</code> در CSS استفاده کنید. اگر مجبور به نگهداری صفحهٔ قدیمی هستید، ابتدا رفتار فعلی آن را بررسی کنید.</p>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>فاصلهٔ داخل سلول را با فاصلهٔ میان سلول‌ها اشتباه نگیرید؛ اولی <code>padding</code> و دومی <code>border-spacing</code> است.</li>
+<li>برای جدول با مرزهای چسبیده از <code>border-spacing</code> انتظار نتیجهٔ یکسان نداشته باشید؛ حالت <code>border-collapse</code> مهم است.</li>
+<li>از فاصلهٔ بیش از اندازه استفاده نکنید؛ جدول باید در صفحهٔ کوچک هم قابل‌خواندن بماند.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: مقایسهٔ دو روش نمایش مرز</h3>
+<p>برای حالت اول مرزها را ادغام کنید و فاصلهٔ داخلی بدهید. سپس حالت را به مرزهای جدا تغییر دهید:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>.table-one {
+  border-collapse: collapse;
+}
+.table-one th,
+.table-one td {
+  padding: 12px;
+  border: 1px solid #16834a;
+}
+
+.table-two {
+  border-collapse: separate;
+  border-spacing: 6px;
+}</code></pre>
+<p class="practice-result"><strong>چه چیزی باید بررسی کنید؟</strong> <code>padding</code> فضای متن تا لبهٔ هر سلول را زیاد می‌کند؛ <code>border-spacing</code> فاصلهٔ میان سلول‌ها را در مدل مرز جدا تغییر می‌دهد.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>روی سلول‌های جدول <code>padding</code> بگذارید.</li><li>حالت <code>border-collapse</code> را تغییر و ظاهر خطوط را مقایسه کنید.</li><li>وقتی مرزها جدا هستند، <code>border-spacing</code> را تنظیم کنید.</li><li>یک نمونهٔ دارای <code>cellpadding</code> و <code>cellspacing</code> را به CSS تبدیل کنید.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> جدولی بسازید که در آن فاصلهٔ داخل سلول‌ها مناسب خواندن باشد، اما فاصلهٔ میان سلول‌ها زیاد نشود. دو حالت مرز ادغام‌شده و جدا را مقایسه کنید.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>برای فاصلهٔ متن از لبهٔ سلول از <code>padding</code> استفاده شده است.</li><li>برای فاصلهٔ میان سلول‌ها حالت مرز جدول بررسی شده است.</li><li>ویژگی‌های قدیمی صرفاً برای ظاهر در کد تازه به کار نرفته‌اند.</li><li>جدول در صفحهٔ باریک قابل‌خواندن مانده است.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>جایگزین cellpadding چیست؟</strong><br>برای فاصلهٔ داخلی سلول‌ها از <code>padding</code> در CSS استفاده کنید.</p>
+<p><strong>جایگزین cellspacing چیست؟</strong><br>در مرزهای جدا، از <code>border-spacing</code> استفاده کنید. اگر مرزها ادغام شده‌اند، این ویژگی نتیجهٔ مشابهی ندارد.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-65.html">→ درس قبلی: تیتر جدول</a><a class="nav-btn next" href="lesson-67.html">درس بعدی: ویژگی‌های colspan و rowspan ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

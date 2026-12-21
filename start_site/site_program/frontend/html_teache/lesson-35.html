@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>35. متن superscript (چاپ شده در بالا) | MCD Code Up</title>
+<meta content="آموزش بالانویس در HTML با عنصر sup؛ نوشتن توان‌ها و نشان‌های یادداشت با مثال، نکته‌های کاربردی و تمرین عملی." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>35. بالانویس در HTML با عنصر sup | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,64 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+/* Shared visual language from the MCD Code Up home page */
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>35. بالانویس در HTML</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-34.html">→ درس قبلی: فونت monospaced</a><a class="nav-btn next" href="lesson-36.html">درس بعدی: متن subscript (چاپ شده در زیر) ←</a></div>
-<section class="lesson" data-title="متن superscript (چاپ شده در بالا)" id="lesson-35"><h2>35. متن superscript (چاپ شده در بالا)</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-34.html">→ درس قبلی: فونت monospaced</a><a class="nav-btn next" href="lesson-36.html">درس بعدی: متن subscript (چاپ شده در زیر) ←</a></div>
+<section class="lesson" data-title="بالانویس در HTML با عنصر sup" id="lesson-35">
+<h2>35. بالانویس در HTML با عنصر sup</h2>
+<p>گاهی در نوشته لازم است یک عدد یا نشانه کمی بالاتر از خط معمول متن دیده شود؛ برای نمونه، توان در ریاضی یا شمارهٔ یک یادداشت. در HTML برای این کار از عنصر <code>&lt;sup&gt;</code> استفاده می‌کنیم. واژهٔ <span class="key-term">superscript</span> هم به همین نوشتهٔ بالانویس اشاره دارد.</p>
+<h3>ساختار عنصر sup</h3>
+<p>عنصر <code>sup</code> یک عنصر درون‌خطی است؛ یعنی می‌تواند بخشی از یک جمله یا عبارت باشد. متن مورد نظر را میان برچسب آغازین و پایانی آن قرار دهید:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p&gt;توان دوم عدد ۳ برابر ۳&lt;sup&gt;۲&lt;/sup&gt; است.&lt;/p&gt;</code></pre>
+<p class="note"><strong>نتیجه:</strong> عدد ۲ کمی بالاتر از خط متن دیده می‌شود. عنصر <code>sup</code> خودش عدد را محاسبه نمی‌کند؛ فقط جای نمایش آن را در متن مشخص می‌کند.</p>
+<h3>نمونه‌های رایج بالانویس</h3>
+<ul>
+<li><strong>توان ریاضی:</strong> <code>۳&lt;sup&gt;۲&lt;/sup&gt;</code> برای نمایش ۳ به توان ۲.</li>
+<li><strong>واحد سطح:</strong> <code>متر&lt;sup&gt;۲&lt;/sup&gt;</code> برای نوشتن متر مربع.</li>
+<li><strong>نشان یادداشت:</strong> شماره‌ای کوچک کنار جمله که خواننده را به توضیح پایین صفحه راهنمایی می‌کند.</li>
+</ul>
+<p>عنصر <code>sup</code> فقط ظاهر متن را کوچک نمی‌کند؛ نشان می‌دهد این بخش از متن باید به شکل بالانویس خوانده شود. برای کوچک‌کردن متن تزئینی، از روش‌های CSS استفاده کنید.</p>
+<h3>نمونهٔ کامل‌تر</h3>
+<p>کد زیر چند کاربرد را در یک صفحه نشان می‌دهد:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;h1&gt;نمونهٔ بالانویس&lt;/h1&gt;
+&lt;p&gt;۲ به توان ۳ برابر ۲&lt;sup&gt;۳&lt;/sup&gt; است.&lt;/p&gt;
+&lt;p&gt;مساحت اتاق ۱۲ متر&lt;sup&gt;۲&lt;/sup&gt; است.&lt;/p&gt;
+&lt;p&gt;این جمله یک یادداشت دارد.&lt;sup&gt;۱&lt;/sup&gt;&lt;/p&gt;</code></pre>
+<p>مرورگر عددهای داخل <code>sup</code> را بالاتر از خط پایه نشان می‌دهد. شکل دقیق و فاصلهٔ آن‌ها ممکن است با فونت و مرورگر کمی فرق کند.</p>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>برای جابه‌جایی همهٔ متن به بالای خط از <code>sup</code> استفاده نکنید؛ این عنصر فقط برای بخش‌هایی است که واقعاً نقش بالانویس دارند.</li>
+<li>برچسب پایانی <code>&lt;/sup&gt;</code> را فراموش نکنید؛ در غیر این صورت ممکن است بخش بیشتری از متن بالانویس شود.</li>
+<li>اگر فقط به ظاهر کوچک‌تر نیاز دارید، اندازه را با CSS تنظیم کنید و معنای متن را با عنصر اشتباه تغییر ندهید.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: نوشتن توان و واحد سطح</h3>
+<p>یک فایل HTML تازه بسازید و نمونهٔ زیر را درون بخش <code>body</code> قرار دهید. سپس آن را در مرورگر باز کنید.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;h1&gt;تمرین بالانویس&lt;/h1&gt;
+&lt;p&gt;مساحت باغچه ۲۰ متر&lt;sup&gt;۲&lt;/sup&gt; است.&lt;/p&gt;
+&lt;p&gt;در عبارت ۵&lt;sup&gt;۲&lt;/sup&gt;، عدد ۲ توان عدد ۵ را نشان می‌دهد.&lt;/p&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> عددهای ۲ در عبارت‌های «متر مربع» و «توان» بالاتر از خط متن قرار می‌گیرند؛ بقیهٔ جمله در جای معمول خود می‌ماند.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>نمونه را اجرا کنید و جای عددهای داخل <code>sup</code> را با متن معمولی مقایسه کنید.</li><li>عبارت «۴ به توان ۲» را با عدد ۲ به شکل بالانویس بنویسید.</li><li>یک جمله دربارهٔ مساحت بنویسید و واحد متر مربع را با <code>sup</code> نمایش دهید.</li><li>عنصر پایانی را موقتاً بردارید، تفاوت را ببینید و سپس کد را اصلاح کنید.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> یک توضیح کوتاه دربارهٔ توان بنویسید که در آن هم یک توان و هم واحد متر مربع آمده باشد. مطمئن شوید فقط عددهایی که نقش بالانویس دارند داخل <code>sup</code> هستند.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>از <code>sup</code> برای بخش درست استفاده شده است.</li><li>هر عنصر بازشده، برچسب پایانی دارد.</li><li>عدد بالانویس همچنان در جملهٔ مرتبط خود قرار دارد.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا <code>sup</code> مقدار توان را حساب می‌کند؟</strong><br>خیر. این عنصر فقط نمایش متن را تغییر می‌دهد؛ محاسبه باید جداگانه انجام شود.</p>
+<p><strong>آیا می‌توانم از آن برای هر متن کوچک استفاده کنم؟</strong><br>خیر. فقط وقتی متن واقعاً نقش بالانویس دارد از آن استفاده کنید. برای اندازه و جایگاه تزئینی، CSS مناسب‌تر است.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-34.html">→ درس قبلی: فونت monospaced</a><a class="nav-btn next" href="lesson-36.html">درس بعدی: متن subscript (چاپ شده در زیر) ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

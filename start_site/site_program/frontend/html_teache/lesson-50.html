@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>50. تنظیم نام نگارنده | MCD Code Up</title>
+<meta content="آموزش متای author در HTML برای ثبت نام نویسنده؛ آشنایی با کاربرد، محدودیت‌ها، مثال کامل و تمرین عملی." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>50. ثبت نام نویسنده در HTML با meta author | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,73 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>50. ثبت نام نویسنده در HTML</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-49.html">→ درس قبلی: تنظیم cookies</a><a class="nav-btn next" href="lesson-51.html">درس بعدی: تعیین تنظیم کاراکتر ←</a></div>
-<section class="lesson" data-title="تنظیم نام نگارنده" id="lesson-50"><h2>50. تنظیم نام نگارنده</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-49.html">→ درس قبلی: تنظیم cookies</a><a class="nav-btn next" href="lesson-51.html">درس بعدی: تعیین تنظیم کاراکتر ←</a></div>
+<section class="lesson" data-title="ثبت نام نویسنده در HTML با meta author" id="lesson-50">
+<h2>50. ثبت نام نویسنده در HTML با meta author</h2>
+<p>گاهی در کد صفحه تگی مانند <code>&lt;meta name="author"&gt;</code> می‌بینید. این تگ برای ثبت نام نویسنده یا گروه تهیه‌کنندهٔ صفحه به کار می‌رود. این اطلاعات داخل <code>head</code> قرار می‌گیرد و معمولاً به شکل نوشتهٔ اصلی در صفحه دیده نمی‌شود.</p>
+<h3>ساختار متای author</h3>
+<p>نام را در ویژگی <code>content</code> می‌نویسیم:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;head&gt;
+  &lt;meta name="author" content="نام نویسنده یا گروه"&gt;
+&lt;/head&gt;</code></pre>
+<p>به‌جای متن نمونه، نام درست را بنویسید. اگر چند نفر صفحه را تهیه کرده‌اند، می‌توانید نام گروه یا سازمان مسئول را ثبت کنید؛ بهتر است روش نام‌گذاری در همهٔ صفحه‌های یک سایت یکسان باشد.</p>
+<h3>این تگ چه کاری نمی‌کند؟</h3>
+<p>متای نویسنده به‌تنهایی نامی را در بدنهٔ صفحه نشان نمی‌دهد و نباید آن را عامل مستقیم افزایش رتبهٔ جست‌وجو فرض کرد. اگر می‌خواهید خواننده نویسنده را ببیند، نام و اطلاعات مرتبط را به‌صورت محتوای معمولی و قابل‌خواندن در صفحه قرار دهید.</p>
+<h3>نام نویسنده را در خود صفحه هم نشان دهید</h3>
+<p>در صفحهٔ مقاله می‌توانید نام نویسنده و تاریخ انتشار را در بخش قابل‌دیدن بیاورید. برای یک نمونهٔ مقدماتی، یک پاراگراف کافی است:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;article&gt;
+  &lt;h1&gt;راهنمای شروع HTML&lt;/h1&gt;
+  &lt;p&gt;نویسنده: گروه آموزش وب&lt;/p&gt;
+  &lt;p&gt;در این راهنما با ساخت صفحهٔ نخست آشنا می‌شوید.&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+<p>اگر در سایت نویسندگان صفحهٔ معرفی دارند، می‌توان نام نویسنده را به آن صفحه پیوند داد. از ثبت اطلاعات شخصی‌ای که انتشارشان لازم یا مورد رضایت نویسنده نیست خودداری کنید.</p>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>تگ را در <code>body</code> ننویسید؛ جای معمول آن در <code>head</code> است.</li>
+<li>نام نمایشی دلخواه یا نادرست را به‌جای نویسندهٔ واقعی ثبت نکنید.</li>
+<li>انتظار نداشته باشید متای author به‌تنهایی در صفحه دیده شود یا جای توضیح نویسنده را بگیرد.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: افزودن نام نویسنده</h3>
+<p>کد کامل را در فایل تازه ذخیره کنید و بخش <code>head</code> و نوشتهٔ صفحه را جداگانه بررسی کنید:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fa" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="author" content="گروه آموزش وب"&gt;
+  &lt;title&gt;راهنمای شروع HTML&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;article&gt;
+    &lt;h1&gt;راهنمای شروع HTML&lt;/h1&gt;
+    &lt;p&gt;نویسنده: گروه آموزش وب&lt;/p&gt;
+    &lt;p&gt;این صفحه یک نمونهٔ آموزشی است.&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> تیتر و نام نویسندهٔ نوشته‌شده در <code>body</code> دیده می‌شوند؛ مقدار متای author معمولاً در صفحه نمایش داده نمی‌شود.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>مقدار <code>content</code> متای author را با نام واقعی نویسنده یا گروه خود جایگزین کنید.</li><li>نام نویسنده را جداگانه در محتوای صفحه نیز بنویسید.</li><li>بررسی کنید آیا نام داخل <code>head</code> و نام قابل‌دیدن با هم هماهنگ‌اند.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> برای یک مقالهٔ فرضی بخش معرفی نویسنده بسازید؛ نام را در صفحه نشان دهید و متای author را هم در <code>head</code> اضافه کنید. توضیح دهید هرکدام برای چه کسی یا چه ابزاری قابل‌استفاده است.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>تگ author داخل <code>head</code> قرار دارد.</li><li>نام ثبت‌شده درست و با صفحه هماهنگ است.</li><li>اطلاعاتی که باید خواننده ببیند در بدنهٔ صفحه هم آمده است.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا meta author نام نویسنده را روی صفحه نشان می‌دهد؟</strong><br>خیر. برای نمایش نام، آن را در <code>body</code> بنویسید.</p>
+<p><strong>آیا افزودن این تگ رتبهٔ جست‌وجو را بهتر می‌کند؟</strong><br>این تگ به‌تنهایی رتبه را بالا نمی‌برد. معرفی روشن نویسنده در محتوای قابل‌دیدن و اطلاعات معتبر سایت برای خواننده مفیدتر است.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-49.html">→ درس قبلی: تنظیم cookies</a><a class="nav-btn next" href="lesson-51.html">درس بعدی: تعیین تنظیم کاراکتر ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

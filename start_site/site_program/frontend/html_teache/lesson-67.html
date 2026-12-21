@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>67. ویژگی‌های colspan و rowspan | MCD Code Up</title>
+<meta content="آموزش ادغام سلول‌های جدول HTML با colspan و rowspan؛ شمارش درست ستون و سطر، مثال برنامهٔ هفتگی و نکته‌های دسترس‌پذیری." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>67. ادغام سلول‌های جدول با colspan و rowspan | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,90 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>67. ادغام سلول‌های جدول HTML</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-66.html">→ درس قبلی: ویژگی‌های cellpadding و cellspacing</a><a class="nav-btn next" href="lesson-68.html">درس بعدی: پس‌زمینه جدول ←</a></div>
-<section class="lesson" data-title="ویژگی‌های colspan و rowspan" id="lesson-67"><h2>67. ویژگی‌های colspan و rowspan</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-66.html">→ درس قبلی: ویژگی‌های cellpadding و cellspacing</a><a class="nav-btn next" href="lesson-68.html">درس بعدی: پس‌زمینه جدول ←</a></div>
+<section class="lesson" data-title="ادغام سلول‌های جدول با colspan و rowspan" id="lesson-67">
+<h2>67. ادغام سلول‌های جدول با colspan و rowspan</h2>
+<p>گاهی یک سلول باید بیش از یک ستون یا سطر را بپوشاند. ویژگی <code>colspan</code> برای گسترش افقی روی چند ستون و <code>rowspan</code> برای گسترش عمودی روی چند سطر است. هر دو را روی سلول <code>td</code> یا <code>th</code> می‌نویسیم.</p>
+<h3>گسترش سلول روی چند ستون با colspan</h3>
+<p>مقدار <code>colspan="2"</code> یعنی این سلول جای دو ستون را می‌گیرد:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;روز&lt;/th&gt;
+    &lt;th colspan="2"&gt;برنامهٔ درس&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;شنبه&lt;/td&gt;
+    &lt;td&gt;HTML&lt;/td&gt;
+    &lt;td&gt;تمرین&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+<p>چون سلول عنوان دو ستون را می‌پوشاند، در سطر بعدی همچنان دو سلول جداگانه برای آن بخش داریم.</p>
+<h3>گسترش سلول روی چند سطر با rowspan</h3>
+<p>مقدار <code>rowspan="2"</code> یک سلول را در دو سطر ادامه می‌دهد. در سطر بعدی، برای همان جایگاه سلول تازه ننویسید؛ فضای آن را سلول گسترش‌یافته پر می‌کند:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th rowspan="2"&gt;شنبه&lt;/th&gt;
+    &lt;td&gt;درس HTML&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;تمرین HTML&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+<h3>تعداد ستون‌های جدول را حساب کنید</h3>
+<p>برای جلوگیری از جدول نامنظم، ببینید هر سطر چند ستون را پوشش می‌دهد. سلولی با <code>colspan="2"</code> دو ستون حساب می‌شود. سلولی با <code>rowspan</code> جای خود را در سطرهای بعدی اشغال می‌کند؛ پس تعداد سلول‌هایی که در ادامه می‌نویسید باید این جایگاه را در نظر بگیرند.</p>
+<h3>مقدار ویژگی‌ها</h3>
+<p>مقدار <code>colspan</code> و <code>rowspan</code> باید عددی مثبت و نشان‌دهندهٔ تعداد ستون یا سطرهایی باشد که سلول می‌پوشاند. معمولاً برای یک سلول ساده، اصلاً به این ویژگی‌ها نیاز نیست. آن‌ها را فقط وقتی رابطهٔ داده واقعاً چنین ادغامی را می‌طلبد به کار ببرید.</p>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>در سطر بعدی برای جایی که <code>rowspan</code> پر کرده، سلول اضافه نسازید.</li>
+<li>عدد <code>colspan</code> را با تعداد خانه‌های نوشته‌شده در همان تگ اشتباه نگیرید؛ این عدد تعداد ستون‌های پوشش‌داده‌شده است.</li>
+<li>سلول‌ها را فقط برای ظاهر ادغام نکنید؛ ساختار باید رابطهٔ داده‌ها را درست توضیح دهد.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: جدول برنامهٔ یک روز</h3>
+<p>در نمونهٔ زیر، عنوان «کارگاه» دو ستون را می‌پوشاند و «شنبه» دو سطر برنامه را در بر می‌گیرد:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th rowspan="2"&gt;روز&lt;/th&gt;
+    &lt;th colspan="2"&gt;کارگاه&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;th&gt;درس&lt;/th&gt;
+    &lt;th&gt;تمرین&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td rowspan="2"&gt;شنبه&lt;/td&gt;
+    &lt;td&gt;ساختار HTML&lt;/td&gt;
+    &lt;td&gt;ساخت فایل&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;پیوندها&lt;/td&gt;
+    &lt;td&gt;آزمایش مسیر&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> عنوان «کارگاه» روی دو ستون و روز «شنبه» روی دو سطر امتداد می‌یابد. ساختار هر سطر را با دقت بررسی کنید؛ سلول‌های ادغام‌شده، تعداد سلول‌های نوشته‌شده را تغییر می‌دهند.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>در یک جدول دو ستونی، یک سلول با <code>colspan="2"</code> بسازید.</li><li>یک نمونه با <code>rowspan="2"</code> ایجاد کنید و در سطر دوم سلول تکراری نسازید.</li><li>تعداد ستون‌های واقعی هر سطر را روی کاغذ حساب کنید.</li><li>جدول را در مرورگر باز کنید و اگر سلول‌ها جابه‌جا شده‌اند، سطرها را بازبینی کنید.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> جدول برنامه‌ای بسازید که یک عنوان گروهی دو ستون داشته باشد و یک روز دو فعالیت را پوشش دهد. همهٔ سرستون‌ها را با برچسب درست مشخص و رابطهٔ آن‌ها را با داده‌ها بررسی کنید.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li><code>colspan</code> برای ادغام افقی به‌کار رفته است.</li><li><code>rowspan</code> برای ادغام عمودی به‌کار رفته است.</li><li>سلول تکراری در جای پوشش‌داده‌شده ساخته نشده است.</li><li>ساختار سطرها تعداد ستون‌های مورد انتظار را حفظ می‌کند.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا colspan و rowspan اندازهٔ ظاهری سلول را بر حسب پیکسل تنظیم می‌کنند؟</strong><br>خیر. آن‌ها تعداد ستون‌ها و سطرهای پوشش‌داده‌شده را مشخص می‌کنند، نه اندازهٔ پیکسلی.</p>
+<p><strong>آیا برای هر جدول باید سلول‌ها را ادغام کنم؟</strong><br>خیر. فقط وقتی داده‌ها واقعاً عنوان یا مقدار مشترکی دارند از ادغام استفاده کنید.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-66.html">→ درس قبلی: ویژگی‌های cellpadding و cellspacing</a><a class="nav-btn next" href="lesson-68.html">درس بعدی: پس‌زمینه جدول ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

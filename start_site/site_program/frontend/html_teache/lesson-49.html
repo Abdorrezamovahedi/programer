@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>49. تنظیم cookies | MCD Code Up</title>
+<meta content="کوکی چیست و HTML چه نقشی در آن دارد؟ مفهوم کوکی، تفاوت آن با meta tag، تنظیم از سرور، حفظ حریم خصوصی و تمرین را بیاموزید." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>49. کوکی در وب چیست؟ نقش HTML و سرور | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,62 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>49. کوکی‌ها در وب و HTML</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-48.html">→ درس قبلی: Redirect کردن صفحه</a><a class="nav-btn next" href="lesson-50.html">درس بعدی: تنظیم نام نگارنده ←</a></div>
-<section class="lesson" data-title="تنظیم cookies" id="lesson-49"><h2>49. تنظیم cookies</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-48.html">→ درس قبلی: Redirect کردن صفحه</a><a class="nav-btn next" href="lesson-50.html">درس بعدی: تنظیم نام نگارنده ←</a></div>
+<section class="lesson" data-title="کوکی‌ها در وب و نقش HTML" id="lesson-49">
+<h2>49. کوکی‌ها در وب و نقش HTML</h2>
+<p>کوکی یا <span class="key-term">cookie</span> دادهٔ کوچکی است که مرورگر برای یک وب‌سایت نگه می‌دارد و ممکن است در درخواست‌های بعدی به همان سایت بفرستد. سایت‌ها از کوکی‌ها برای کارهایی مانند نگه‌داشتن ورود کاربر یا ذخیرهٔ یک انتخاب استفاده می‌کنند. کوکی خودش یک تگ HTML نیست.</p>
+<h3>HTML چه ارتباطی با کوکی دارد؟</h3>
+<p>HTML ساختار و محتوای صفحه را می‌سازد، اما تنظیم و مدیریت کوکی معمولاً کار برنامهٔ سمت سرور یا کد JavaScript است. تگ‌هایی مانند <code>&lt;meta&gt;</code> برای تعریف کوکی ساخته نشده‌اند. برای همین این درس مفهوم کوکی را توضیح می‌دهد، اما آن را به‌اشتباه به‌عنوان قابلیت HTML معرفی نمی‌کند.</p>
+<h3>کوکی در چه کارهایی به کار می‌رود؟</h3>
+<ul>
+<li>نگه‌داشتن شناسهٔ نشست برای ادامهٔ ورود کاربر.</li>
+<li>به‌خاطر سپردن یک انتخاب، مانند زبان یا تنظیمی که کاربر انجام داده است.</li>
+<li>برخی کاربردهای سنجش بازدید یا تبلیغات، بسته به نوع وب‌سایت و قوانین مربوط.</li>
+</ul>
+<p>کوکی معمولاً به دامنه و مسیر مشخصی وابسته است. هنگام درخواست به همان سایت، مرورگر ممکن است دادهٔ مربوط را بفرستد؛ بنابراین نباید اطلاعات حساس و غیرضروری را بی‌دلیل در آن ذخیره کرد.</p>
+<h3>چرا تنظیم امنیتی اهمیت دارد؟</h3>
+<p>کوکی‌های نشست و ورود باید با تنظیم‌های مناسب سرور ساخته شوند. ویژگی‌هایی مانند <code>Secure</code>، <code>HttpOnly</code> و <code>SameSite</code> رفتار کوکی را محدودتر می‌کنند؛ کاربرد دقیق آن‌ها به سامانه بستگی دارد. برای مثال، <code>HttpOnly</code> دسترسی مستقیم JavaScript به کوکی را می‌بندد و <code>Secure</code> ارسال آن را به اتصال امن HTTPS محدود می‌کند. این ویژگی‌ها جایگزین طراحی امن کل سامانه نیستند.</p>
+<h3>حریم خصوصی و انتخاب کاربر</h3>
+<p>اگر سایت داده‌ای ذخیره می‌کند، باید روشن باشد چه چیزی، چرا و برای چه مدتی نگه داشته می‌شود. نیازهای قانونی با کشور و نوع داده فرق می‌کنند؛ پس این توضیح جایگزین مشاورهٔ حقوقی نیست. از جمع‌آوری اطلاعاتی که برای کار سایت لازم نیست خودداری کنید و راهنمای حریم خصوصی را در دسترس بگذارید.</p>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>کوکی را با تگ HTML یا متای صفحه اشتباه نگیرید.</li>
+<li>اطلاعات حساس مانند رمز عبور را به شکل متن ساده در کوکی ذخیره نکنید.</li>
+<li>فرض نکنید هر مرورگری همیشه همهٔ کوکی‌ها را می‌پذیرد؛ کاربر می‌تواند آن‌ها را محدود یا پاک کند.</li>
+<li>تنظیم‌های امنیتی را فقط از روی یک مثال کپی نکنید؛ آن‌ها را با نیاز واقعی برنامه و روش احراز هویت هماهنگ کنید.</li>
+</ul>
+<p class="note"><strong>یادآوری:</strong> HTML فقط می‌تواند پیوندی به توضیح حریم خصوصی یا محتوای اطلاع‌رسانی نشان دهد؛ ایجاد کوکی به ابزارهای برنامه‌نویسی سمت کاربر یا سرور نیاز دارد.</p>
+<div class="practice-workshop">
+<h3>کارگاه عملی: تشخیص نقش HTML از کوکی</h3>
+<p>در این تمرین، صفحه‌ای ساده می‌سازیم که دربارهٔ کوکی توضیح می‌دهد. خود این HTML هیچ کوکی‌ای ذخیره نمی‌کند.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;main&gt;
+  &lt;h1&gt;تنظیم‌های سایت&lt;/h1&gt;
+  &lt;p&gt;این وب‌سایت برای حفظ ورود شما از کوکی نشست استفاده می‌کند.&lt;/p&gt;
+  &lt;a href="privacy.html"&gt;خواندن توضیح حریم خصوصی&lt;/a&gt;
+&lt;/main&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> یک تیتر، توضیح و پیوند نمایش داده می‌شود. هیچ کوکی‌ای صرفاً با نوشتن این عناصر ساخته نمی‌شود.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>نمونه را اجرا و هر سه عنصر قابل‌دیدن را پیدا کنید.</li><li>کنار هر خط توضیح دهید آن بخش HTML چه چیزی به صفحه اضافه می‌کند.</li><li>به زبانهٔ ذخیره‌سازی مرورگر نگاه کنید؛ نمونهٔ HTML ایستا به‌تنهایی کوکی نشست ایجاد نمی‌کند.</li><li>یک جمله دربارهٔ داده‌ای بنویسید که سایت فرضی ذخیره می‌کند و دلیل نیاز به آن را توضیح دهید.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> برای یک فروشگاه فرضی، یک متن ساده بنویسید که به کاربر بگوید چه نوع کوکی برای نگه‌داشتن سبد خرید به کار می‌رود. اطلاعات حساس نسازید و روشن کنید که صفحهٔ HTML به‌تنهایی کوکی را مدیریت نمی‌کند.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>کوکی با HTML اشتباه گرفته نشده است.</li><li>دادهٔ حساس یا غیرضروری برای ذخیره پیشنهاد نشده است.</li><li>دلیل استفاده از کوکی برای کاربر روشن است.</li><li>به محدودیت‌ها و انتخاب‌های مرورگر توجه شده است.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا با افزودن یک meta tag می‌توان کوکی ساخت؟</strong><br>خیر. کوکی را سرور یا کد JavaScript مدیریت می‌کند، نه تگ متای HTML.</p>
+<p><strong>آیا کوکی همیشه خطرناک است؟</strong><br>خیر؛ کاربرد و خطر آن به نوع داده، هدف، مدت نگهداری و تنظیم‌های امنیتی بستگی دارد. سایت باید دادهٔ لازم را با شفافیت و مراقبت مدیریت کند.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-48.html">→ درس قبلی: Redirect کردن صفحه</a><a class="nav-btn next" href="lesson-50.html">درس بعدی: تنظیم نام نگارنده ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

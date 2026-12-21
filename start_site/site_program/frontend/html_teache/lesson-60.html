@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>60. تنظیم موقعیت تصویر | MCD Code Up</title>
+<meta content="روش درست تعیین جای تصویر در صفحه با CSS را یاد بگیرید؛ تفاوت جایگاه در جریان متن با ویژگی‌های قدیمی و مثال عملی." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>60. تنظیم موقعیت تصویر در HTML با CSS | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,75 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>60. تنظیم جایگاه تصویر با CSS</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-59.html">→ درس قبلی: وارد کردن تصاویر در صفحات HTML</a><a class="nav-btn next" href="lesson-61.html">درس بعدی: تنظیم طول و عرض تصویر ←</a></div>
-<section class="lesson" data-title="تنظیم موقعیت تصویر" id="lesson-60"><h2>60. تنظیم موقعیت تصویر</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-59.html">→ درس قبلی: وارد کردن تصاویر در صفحات HTML</a><a class="nav-btn next" href="lesson-61.html">درس بعدی: تنظیم طول و عرض تصویر ←</a></div>
+<section class="lesson" data-title="تنظیم موقعیت تصویر در HTML با CSS" id="lesson-60">
+<h2>60. تنظیم موقعیت تصویر در صفحه</h2>
+<p>عنصر <code>&lt;img&gt;</code> به‌طور معمول در جریان متن قرار می‌گیرد و کنار نوشته می‌آید. برای جابه‌جایی، فاصله‌گذاری یا قرار دادن تصویر در مرکز، از <span class="key-term">CSS</span> استفاده کنید؛ جایگاه، ظاهر و چیدمان مسئولیت CSS است، نه یک ویژگی قدیمی در تگ تصویر.</p>
+<h3>مرکز قراردادن تصویر</h3>
+<p>برای تصویری که در یک خط مستقل قرار دارد، می‌توان آن را به یک عنصر بلوکی تبدیل و حاشیهٔ دو طرف را خودکار کرد:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;img class="centered-image"
+     src="images/garden.jpg"
+     alt="گل‌ها در باغچه"
+     width="600" height="400"&gt;
+
+&lt;style&gt;
+  .centered-image {
+    display: block;
+    margin-inline: auto;
+  }
+&lt;/style&gt;</code></pre>
+<p class="note"><strong>توضیح:</strong> <code>display: block</code> تصویر را در خط جدا قرار می‌دهد و <code>margin-inline: auto</code> فضای دو سوی آن را برابر می‌کند؛ در نتیجه تصویر در مرکز قرار می‌گیرد.</p>
+<h3>جای تصویر کنار متن</h3>
+<p>اگر تصویر باید در کنار یک بند شناور باشد، CSS ویژگی <code>float</code> را دارد؛ اما این روش متن را دور تصویر می‌پیچاند و برای چیدمان‌های پیچیده همیشه انتخاب خوبی نیست. برای طراحی کارت‌ها و ستون‌ها، روش‌های جدیدتری مانند Flexbox یا Grid در CSS معمولاً کنترل بهتری می‌دهند.</p>
+<h3>از ویژگی قدیمی align استفاده نکنید</h3>
+<p>در نمونه‌های قدیمی ممکن است ویژگی‌هایی مانند <code>align="left"</code> یا <code>align="right"</code> روی تصویر ببینید. این شیوه برای صفحه‌های جدید توصیه نمی‌شود؛ جایگاه را با کلاس و قانون CSS مشخص کنید تا HTML روی محتوا تمرکز داشته باشد.</p>
+<h3>متن جایگزین و جایگاه دو موضوع جدا هستند</h3>
+<p>ویژگی <code>alt</code> توضیح محتوای تصویر را می‌دهد؛ CSS جای آن را مشخص می‌کند. تغییر جای تصویر نباید متن جایگزین را از بین ببرد یا باعث شود توضیح تصویر نامرتبط شود.</p>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>برای وسط‌چین کردن تصویر از <code>align</code> قدیمی استفاده نکنید.</li>
+<li>از فاصله‌های زیاد یا نویسه‌های فاصله برای جا‌به‌جایی تصویر استفاده نکنید؛ در اندازه‌های مختلف صفحه به‌هم می‌ریزد.</li>
+<li>پیش از استفاده از <code>float</code> بررسی کنید آیا تصویر باید واقعاً در کنار متن باشد یا یک چیدمان معمولی مناسب‌تر است.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: سه جایگاه متفاوت</h3>
+<p>این نمونه را داخل سند کامل قرار دهید و کلاس‌های تصویر را در تگ <code>style</code> اضافه کنید:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;style&gt;
+  .image-center {
+    display: block;
+    margin-inline: auto;
+  }
+  .image-start {
+    display: block;
+    margin-inline-start: 0;
+  }
+&lt;/style&gt;
+
+&lt;img class="image-center" src="images/map.png"
+     alt="نقشهٔ مسیر پیاده‌روی" width="500" height="300"&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> تصویر با کلاس <code>image-center</code> در مرکز بخش خود قرار می‌گیرد. مسیر فایل باید در پروژهٔ واقعی وجود داشته باشد.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>کلاس <code>image-center</code> را روی یک تصویر محلی قرار دهید.</li><li>ویژگی <code>display</code> را موقتاً بردارید و تفاوت جایگاه را ببینید.</li><li>اندازهٔ پنجره را تغییر دهید تا مطمئن شوید جایگاه هنوز مناسب است.</li><li>ویژگی قدیمی <code>align</code> را در کد آزمایشی شناسایی کنید و آن را با CSS جایگزین کنید.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> برای یک بخش معرفی، یک تصویر مرکزی و یک بند توضیح بسازید. سپس نسخه‌ای دیگر تهیه کنید که در آن تصویر کنار متن باشد و دلیل انتخاب روش چیدمان را توضیح دهید.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>جایگاه تصویر با CSS تنظیم شده است.</li><li>ویژگی <code>alt</code> متناسب با محتوای تصویر است.</li><li>برای چیدمان از فاصله‌های دستی یا ویژگی قدیمی استفاده نشده است.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا می‌توان تصویر را با ویژگی align وسط‌چین کرد؟</strong><br>در کد قدیمی ممکن است آن را ببینید، اما برای صفحهٔ تازه از CSS استفاده کنید.</p>
+<p><strong>آیا CSS جای تصویر را برای صفحه‌خوان هم تغییر می‌دهد؟</strong><br>CSS جای دیداری را تنظیم می‌کند؛ معنی و ترتیب محتوا را با ساختار HTML و متن جایگزین درست نگه دارید.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-59.html">→ درس قبلی: وارد کردن تصاویر در صفحات HTML</a><a class="nav-btn next" href="lesson-61.html">درس بعدی: تنظیم طول و عرض تصویر ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

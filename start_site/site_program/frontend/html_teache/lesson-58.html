@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>58. کامنت صفحات طراحی | MCD Code Up</title>
+<meta content="روش نوشتن کامنت در CSS را یاد بگیرید؛ تفاوت /* */ با کامنت HTML و JavaScript، مثال در style و تمرین عملی." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>58. کامنت در CSS و شیوه‌نامهٔ HTML | MCD Code Up</title>
 <style>
 
 
@@ -482,11 +485,69 @@ a:focus-visible,button:focus-visible{
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>58. کامنت در CSS</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-57.html">→ درس قبلی: کد اسکریپت کامنت</a><a class="nav-btn next" href="lesson-59.html">درس بعدی: وارد کردن تصاویر در صفحات HTML ←</a></div>
-<section class="lesson" data-title="کامنت صفحات طراحی" id="lesson-58"><h2>58. کامنت صفحات طراحی</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-57.html">→ درس قبلی: کد اسکریپت کامنت</a><a class="nav-btn next" href="lesson-59.html">درس بعدی: وارد کردن تصاویر در صفحات HTML ←</a></div>
+<section class="lesson" data-title="کامنت در CSS و شیوه‌نامه" id="lesson-58">
+<h2>58. نوشتن کامنت در CSS</h2>
+<p>برای توضیح کدهای CSS از نشانه‌های <code>/*</code> و <code>*/</code> استفاده می‌کنیم. این نشانه‌ها در فایل CSS، تگ <code>style</code> یا ویژگی <code>style</code> به کار می‌روند. کامنت کمک می‌کند دلیل یا بخش‌بندی قانون‌ها روشن شود؛ اما مرورگر آن را به‌صورت نوشتهٔ قابل‌دیدن در صفحه نشان نمی‌دهد.</p>
+<h3>ساختار کامنت در CSS</h3>
+<p>متن میان نشانهٔ آغاز و پایان قرار می‌گیرد:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>/* رنگ اصلی صفحه */
+body {
+  color: #17251d;
+}</code></pre>
+<h3>کامنت در تگ style</h3>
+<p>درون <code>&lt;style&gt;</code> کد CSS می‌نویسیم؛ پس برای یادداشت از دستور زبان CSS استفاده می‌کنیم:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;style&gt;
+  /* این قانون، فاصلهٔ دور صفحه را تنظیم می‌کند */
+  body {
+    margin: 0;
+  }
+&lt;/style&gt;</code></pre>
+<h3>کامنت در ویژگی style</h3>
+<p>اگر چند قانون CSS را در ویژگی <code>style</code> یک عنصر بنویسید، همچنان درون مقدار همان ویژگی CSS قرار دارد و نشانهٔ <code>/* ... */</code> را می‌توان برای یادداشت به کار برد. بااین‌حال، استایل درون‌خطی برای نمونه‌های خیلی کوتاه است؛ برای صفحهٔ واقعی، نگه‌داشتن CSS در بخش جداگانه معمولاً خواناتر است.</p>
+<h3>کامنت CSS با HTML و JavaScript فرق دارد</h3>
+<ul>
+<li><strong>HTML:</strong> <code>&lt;!-- توضیح --&gt;</code></li>
+<li><strong>CSS:</strong> <code>/* توضیح */</code></li>
+<li><strong>JavaScript:</strong> <code>// توضیح</code> یا <code>/* توضیح */</code></li>
+</ul>
+<p>اگر نشانهٔ زبان دیگری را در CSS بنویسید، ممکن است مرورگر آن را به‌عنوان کامنت تشخیص ندهد و قانون‌ها درست خوانده نشوند.</p>
+<h3>قواعد و نکته‌های مهم</h3>
+<ul>
+<li>کامنت CSS باید با <code>*/</code> بسته شود؛ کامنت بسته‌نشده ممکن است بقیهٔ شیوه‌نامه را از کار بیندازد.</li>
+<li>CSS معمولی کامنت تک‌خطی با <code>//</code> ندارد؛ برای یک خط هم از <code>/* ... */</code> استفاده کنید.</li>
+<li>کامنت‌های CSS را داخل هم قرار ندهید؛ این دستور زبان برای کامنت تو‌در‌تو طراحی نشده است.</li>
+<li>متن داخل CSS یا کامنت آن را محرمانه فرض نکنید؛ کد به مرورگر فرستاده می‌شود.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: مرتب‌کردن شیوه‌نامه</h3>
+<p>قانون‌های نمونه را در تگ <code>style</code> قرار دهید و توضیح کوتاهی برای گروه هر قانون بنویسید:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;style&gt;
+  /* ظاهر پایهٔ صفحه */
+  body {
+    margin: 0;
+    color: #17251d;
+  }
+
+  /* رنگ عنوان اصلی */
+  h1 {
+    color: #16794a;
+  }
+&lt;/style&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> کامنت‌ها فقط برای خوانندهٔ کد هستند. ظاهر صفحه از قانون‌های <code>body</code> و <code>h1</code> می‌آید.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>کامنت CSS را از کامنت HTML در نمونه تشخیص دهید.</li><li>برای یک گروه از قانون‌ها توضیح کوتاه بنویسید.</li><li>کامنت را حذف و صفحه را دوباره بررسی کنید؛ ظاهر نباید عوض شود.</li><li>برای آزمایش، نشانهٔ پایانی را موقتاً بردارید و در یک فایل جداگانه اثر آن را بررسی کنید؛ سپس کد را اصلاح کنید.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> برای صفحهٔ فرضی، سه گروه قانون CSS بنویسید: بدنه، تیتر و پیوند. فقط در جاهایی کامنت بگذارید که گروه یا دلیل انتخاب از خود قانون‌ها روشن نیست.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>کامنت CSS با <code>/*</code> آغاز و با <code>*/</code> تمام شده است.</li><li>برای CSS از <code>//</code> به‌عنوان کامنت استفاده نشده است.</li><li>کامنت کوتاه و مرتبط است.</li><li>هیچ دادهٔ محرمانه‌ای در شیوه‌نامه نیست.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا // در CSS یک کامنت تک‌خطی است؟</strong><br>خیر. در CSS معمولی باید برای کامنت از <code>/* ... */</code> استفاده کنید.</p>
+<p><strong>آیا کامنت CSS روی ظاهر صفحه اثر دارد؟</strong><br>خیر. اگر درست نوشته شده باشد، مرورگر آن را به‌عنوان یادداشت می‌خواند و قانون‌های CSS بیرون از آن را پردازش می‌کند.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-57.html">→ درس قبلی: کد اسکریپت کامنت</a><a class="nav-btn next" href="lesson-59.html">درس بعدی: وارد کردن تصاویر در صفحات HTML ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

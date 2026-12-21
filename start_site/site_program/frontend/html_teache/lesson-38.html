@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>38. متن حذف شده | MCD Code Up</title>
+<meta content="آموزش عنصر del در HTML برای نمایش متن حذف‌شده؛ تفاوت del با s، ویژگی‌های اختیاری و مثال و تمرین عملی." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>38. متن حذف‌شده در HTML با عنصر del | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,74 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+/* Shared visual language from the MCD Code Up home page */
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>38. متن حذف‌شده در HTML</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-37.html">→ درس قبلی: متن مندرج</a><a class="nav-btn next" href="lesson-39.html">درس بعدی: متن بزرگ‌تر ←</a></div>
-<section class="lesson" data-title="متن حذف شده" id="lesson-38"><h2>38. متن حذف شده</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-37.html">→ درس قبلی: متن مندرج</a><a class="nav-btn next" href="lesson-39.html">درس بعدی: متن بزرگ‌تر ←</a></div>
+<section class="lesson" data-title="متن حذف‌شده در HTML با عنصر del" id="lesson-38">
+<h2>38. نمایش متن حذف‌شده با عنصر del</h2>
+<p>عنصر <code>&lt;del&gt;</code> برای بخشی از سند است که حذف شده یا دیگر در نسخهٔ تازه معتبر نیست، اما می‌خواهیم خواننده تغییر را ببیند. نام آن کوتاه‌شدهٔ واژهٔ <span class="key-term">deleted</span> است. مرورگر معمولاً متن داخل آن را خط‌خورده نشان می‌دهد.</p>
+<h3>ساختار عنصر del</h3>
+<p>متن حذف‌شده را میان برچسب‌های آغازین و پایانی <code>del</code> قرار دهید:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p&gt;زمان پیشین: &lt;del&gt;ساعت ۹&lt;/del&gt;&lt;/p&gt;</code></pre>
+<p class="note"><strong>نتیجه:</strong> متن «ساعت ۹» معمولاً خط‌خورده دیده می‌شود. عنصر <code>del</code> متن را از صفحه پاک نمی‌کند؛ آن را به‌عنوان محتوای حذف‌شده در نسخهٔ فعلی مشخص می‌کند.</p>
+<h3>تفاوت del و s</h3>
+<p>این دو عنصر ممکن است در مرورگر ظاهری شبیه داشته باشند، اما معنی یکسانی ندارند:</p>
+<ul>
+<li><code>del</code> برای متنی است که از سند حذف شده یا با تغییر سند کنار گذاشته شده است.</li>
+<li><code>s</code> برای اطلاعاتی است که دیگر دقیق یا مرتبط نیست، اما لزوماً بخشی از روند ویرایش سند نبوده است؛ مانند قیمت قدیمی یک کالا.</li>
+</ul>
+<p>برای نمونه، اگر زمان یک رویداد عوض شده، متن قبلی را می‌توان با <code>del</code> نشان داد. اگر قیمت قدیمی فقط دیگر معتبر نیست، <code>s</code> ممکن است معنای مناسب‌تری داشته باشد.</p>
+<h3>ویژگی‌های اختیاری cite و datetime</h3>
+<p>ویژگی <code>cite</code> می‌تواند نشانی منبعی را ثبت کند که دلیل حذف را توضیح می‌دهد. ویژگی <code>datetime</code> زمان حذف را با قالب تاریخ و زمان استاندارد مشخص می‌کند. این دو ویژگی اجباری نیستند و معمولاً به‌تنهایی چیزی روی صفحه نمایش نمی‌دهند.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p&gt;
+  محل برگزاری:
+  &lt;del datetime="2026-12-19"&gt;سالن شمارهٔ ۱&lt;/del&gt;
+&lt;/p&gt;</code></pre>
+<p>تاریخ نمونه را هنگام استفاده با تاریخ واقعی جایگزین کنید. اگر تاریخ دقیق را نمی‌دانید، ویژگی را حذف کنید.</p>
+<h3>نمایش مقدار قبلی و مقدار تازه</h3>
+<p>وقتی هم مقدار پیشین و هم مقدار جایگزین برای فهم تغییر لازم‌اند، می‌توانید متن قبلی را با <code>del</code> و متن جدید را با <code>ins</code> بنویسید. در هر دو حالت، بهتر است یک توضیح کوتاه هم بدهید تا منظور فقط به رنگ یا خط‌خوردگی وابسته نباشد.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p&gt;
+  زمان حرکت:
+  &lt;del&gt;ساعت ۹&lt;/del&gt;
+  &lt;ins&gt;ساعت ۱۰&lt;/ins&gt;
+&lt;/p&gt;</code></pre>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>از <code>del</code> برای خط‌کشیدن تزئینی روی متن استفاده نکنید؛ این عنصر معنای حذف‌شدن دارد.</li>
+<li>اگر متن فقط دیگر به‌روز نیست و از سند ویرایش نشده، تفاوت معنایی <code>s</code> را در نظر بگیرید.</li>
+<li>فقط به خط‌خوردگی تکیه نکنید؛ متن اطراف باید روشن کند کدام مقدار کنار گذاشته شده است.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: نشان‌دادن تغییر زمان</h3>
+<p>کد را اجرا کنید و تفاوت مقدار قبلی و تازه را در خروجی بررسی کنید.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;h1&gt;تغییر برنامهٔ کارگاه&lt;/h1&gt;
+&lt;p&gt;شروع کارگاه:
+  &lt;del&gt;ساعت ۹ صبح&lt;/del&gt;
+  &lt;ins&gt;ساعت ۱۰ صبح&lt;/ins&gt;
+&lt;/p&gt;
+&lt;p&gt;زمان تازه، ساعت شروع برنامه است.&lt;/p&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> زمان قبلی با خط و زمان تازه معمولاً با زیرخط نمایش داده می‌شود. توضیح پایانی نیز معنی تغییر را بدون نیاز به حدس‌زدن روشن می‌کند.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>متن زمان قبلی را درون <code>del</code> قرار دهید.</li><li>زمان تازه را با <code>ins</code> اضافه کنید.</li><li>یک جملهٔ روشن بنویسید که مقدار فعلی را مشخص کند.</li><li>یک نمونه از قیمت قدیمی بنویسید و تصمیم بگیرید در آن موقعیت <code>s</code> مناسب‌تر است یا <code>del</code>.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> یک اطلاعیهٔ کوتاه دربارهٔ تغییر محل یا ساعت یک برنامه بنویسید. نسخهٔ قبلی را با <code>del</code>، نسخهٔ تازه را با <code>ins</code> و دلیل تغییر را با یک جملهٔ معمولی نشان دهید.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li><code>del</code> فقط متن واقعاً حذف‌شده یا کنارگذاشته‌شده را دربر می‌گیرد.</li><li>اگر زمان حذف معلوم نیست، تاریخ ساختگی ننوشته‌اید.</li><li>معنی تغییر فقط به ظاهر خط‌خورده وابسته نیست.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا متن داخل <code>del</code> از صفحه حذف می‌شود؟</strong><br>خیر. معمولاً همچنان دیده می‌شود، اما به‌عنوان متن حذف‌شده نشانه‌گذاری می‌شود.</p>
+<p><strong>آیا همیشه باید <code>cite</code> و <code>datetime</code> داشته باشم؟</strong><br>خیر. هر دو اختیاری‌اند و فقط زمانی به کار می‌روند که منبع یا زمان تغییر را ثبت می‌کنید.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-37.html">→ درس قبلی: متن مندرج</a><a class="nav-btn next" href="lesson-39.html">درس بعدی: متن بزرگ‌تر ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

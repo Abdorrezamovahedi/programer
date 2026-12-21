@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>54. کامنت‌های چندخطی | MCD Code Up</title>
+<meta content="یاد بگیرید در HTML کامنت چندخطی بنویسید، مرز آن را درست ببندید و از یادداشت‌های طولانی، قدیمی یا محرمانه پرهیز کنید." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>54. کامنت چندخطی در HTML | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,73 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>54. کامنت چندخطی در HTML</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-53.html">→ درس قبلی: کامنت‌های معتبر در مقابل کامنت‌های نامعتبر</a><a class="nav-btn next" href="lesson-55.html">درس بعدی: کامنت‌های شرطی ←</a></div>
-<section class="lesson" data-title="کامنت‌های چندخطی" id="lesson-54"><h2>54. کامنت‌های چندخطی</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-53.html">→ درس قبلی: کامنت‌های معتبر در مقابل کامنت‌های نامعتبر</a><a class="nav-btn next" href="lesson-55.html">درس بعدی: کامنت‌های شرطی ←</a></div>
+<section class="lesson" data-title="کامنت چندخطی در HTML" id="lesson-54">
+<h2>54. کامنت چندخطی در HTML</h2>
+<p>کامنت HTML می‌تواند بیش از یک خط داشته باشد. روش شروع و پایان آن همان است که در کامنت کوتاه دیدید: یک بار کامنت را باز می‌کنیم، متن را در چند خط می‌نویسیم و در پایان آن را می‌بندیم.</p>
+<h3>ساختار کامنت چندخطی</h3>
+<p>در نمونهٔ زیر، همهٔ خط‌های توضیح میان یک نشان آغاز و یک نشان پایان قرار دارند:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;!--
+  این بخش، محتوای معرفی صفحه است.
+  تیتر و توضیح کوتاه را در آن قرار می‌دهیم.
+--&gt;
+&lt;section&gt;
+  &lt;h2&gt;معرفی دوره&lt;/h2&gt;
+  &lt;p&gt;این دوره با مفاهیم پایهٔ HTML شروع می‌شود.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+<p class="note"><strong>نکته:</strong> شکستن متن کامنت به چند خط، آن را به چند کامنت جدا تبدیل نمی‌کند. تا وقتی به <code>--&gt;</code> نرسیده‌ایم، متن داخل همان کامنت است.</p>
+<h3>چه زمانی کامنت چندخطی مفید است؟</h3>
+<p>وقتی لازم است چند نکته دربارهٔ یک بخش از کد توضیح داده شود یا یک بخش کلی مشخص شود، کامنت چندخطی خواناتر است. اگر فقط یک یادآوری کوتاه دارید، یک کامنت تک‌خطی کافی است. کامنت بلند که کد را دوباره با واژه‌های دیگر شرح می‌دهد، خواندن فایل را دشوار می‌کند.</p>
+<h3>کامنت چندخطی برای پنهان‌کردن کد</h3>
+<p>قرار دادن چند خط کد داخل کامنت ممکن است در یک آزمایش کوتاه به کار بیاید، اما برای خاموش و روشن‌کردن دائمی یک قابلیت روش خوبی نیست. کامنت‌ها به کد ارسالی صفحه تعلق دارند و در منبع صفحه دیده می‌شوند؛ آن‌ها را راهی برای مخفی‌کردن اطلاعات یا نگه‌داری کد محرمانه ندانید.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;!--
+&lt;p&gt;این بند موقتاً نمایش داده نمی‌شود.&lt;/p&gt;
+&lt;p&gt;این بند هم تا پایان کامنت پنهان است.&lt;/p&gt;
+--&gt;
+&lt;p&gt;این بند بیرون از کامنت است و نمایش داده می‌شود.&lt;/p&gt;</code></pre>
+<h3>قواعدی که باید رعایت شوند</h3>
+<ul>
+<li>در پایان کامنت فقط یک مرز پایان روشن بگذارید.</li>
+<li>در متن کامنت جفت خط تیرهٔ <code>--</code> ننویسید.</li>
+<li>کامنتی را داخل کامنت دیگر قرار ندهید.</li>
+<li>از نوشتن رمز، نشانی خصوصی یا کلید دسترسی در هر نوع کامنت خودداری کنید.</li>
+</ul>
+<h3>مرتب‌نویسی کامنت‌های چندخطی</h3>
+<p>هر خط را با فاصلهٔ مناسب از ابتدای سطر بنویسید تا مرز یادداشت از کد اصلی قابل‌تشخیص باشد. این فاصله برای مرورگر معنی جداگانه‌ای ندارد، اما خواندن و ویرایش کد را برای انسان آسان‌تر می‌کند.</p>
+<div class="practice-workshop">
+<h3>کارگاه عملی: توضیح یک بخش صفحه</h3>
+<p>کامنت چندخطی زیر بخش اصلی را معرفی می‌کند و خودش در خروجی دیده نمی‌شود:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;!--
+  بخش اصلی صفحهٔ معرفی کتاب
+  شامل نام کتاب و یک توضیح کوتاه است.
+--&gt;
+&lt;main&gt;
+  &lt;h1&gt;کتاب‌های شروع برنامه‌نویسی&lt;/h1&gt;
+  &lt;p&gt;این فهرست برای یادگیرندگان تازه‌کار آماده شده است.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> محتوای درون <code>main</code> نمایش داده می‌شود؛ دو خط توضیح پیش از آن در نمایش عادی صفحه دیده نمی‌شوند.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>کامنت را پیدا کنید و تعداد نشان‌های آغاز و پایان را بشمارید.</li><li>یک جملهٔ دیگر به کامنت بیفزایید، بدون اینکه مرز آن را تغییر دهید.</li><li>یک کامنت طولانی را به دو یادداشت کوتاه و روشن تبدیل کنید.</li><li>بررسی کنید هیچ دادهٔ محرمانه‌ای داخل کامنت یا کد صفحه قرار نگرفته باشد.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> یک بخش صفحه با چند عنصر بسازید و برای آن توضیح دوخطی بنویسید. سپس از خود بپرسید آیا توضیح به فهم ساختار کمک می‌کند؛ اگر فقط کاری را که از کد روشن است تکرار می‌کند، آن را کوتاه یا حذف کنید.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>کامنت چندخطی فقط یک بار باز و بسته شده است.</li><li>داخل متن از <code>--</code> یا کامنت تو‌در‌تو استفاده نشده است.</li><li>یادداشت به فهم دلیل یا بخش‌بندی کد کمک می‌کند.</li><li>اطلاعات حساس در کامنت وجود ندارد.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا هر خط باید جداگانه در کامنت قرار بگیرد؟</strong><br>خیر. یک جفت نشانهٔ آغاز و پایان می‌تواند چندین خط را دربر بگیرد.</p>
+<p><strong>آیا کامنت چندخطی از دید کاربر پنهان است؟</strong><br>از نمایش عادی صفحه پنهان است، اما ممکن است در کد منبع دیده شود؛ پس اطلاعات خصوصی را در آن قرار ندهید.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-53.html">→ درس قبلی: کامنت‌های معتبر در مقابل کامنت‌های نامعتبر</a><a class="nav-btn next" href="lesson-55.html">درس بعدی: کامنت‌های شرطی ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>53. کامنت‌های معتبر در مقابل کامنت‌های نامعتبر | MCD Code Up</title>
+<meta content="قواعد درست نوشتن کامنت HTML را یاد بگیرید؛ محدودیت --، بسته‌شدن کامنت، کامنت تو‌در‌تو و نمونه‌های معتبر و نادرست." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>53. کامنت معتبر و نامعتبر در HTML | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,76 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>53. کامنت معتبر و نامعتبر در HTML</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-52.html">→ درس قبلی: آموزش استفاده از comment در HTML</a><a class="nav-btn next" href="lesson-54.html">درس بعدی: کامنت‌های چندخطی ←</a></div>
-<section class="lesson" data-title="کامنت‌های معتبر در مقابل کامنت‌های نامعتبر" id="lesson-53"><h2>53. کامنت‌های معتبر در مقابل کامنت‌های نامعتبر</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-52.html">→ درس قبلی: آموزش استفاده از comment در HTML</a><a class="nav-btn next" href="lesson-54.html">درس بعدی: کامنت‌های چندخطی ←</a></div>
+<section class="lesson" data-title="کامنت معتبر و نامعتبر در HTML" id="lesson-53">
+<h2>53. کامنت معتبر و نامعتبر در HTML</h2>
+<p>کامنت HTML زمانی درست کار می‌کند که با <code>&lt;!--</code> آغاز شود و در جای مناسب با <code>--&gt;</code> پایان یابد. بیشتر خطاها از بسته‌نشدن کامنت، نوشتن دو خط تیرهٔ پیاپی در متن آن، یا تلاش برای قراردادن کامنت داخل کامنت دیگر به وجود می‌آیند.</p>
+<h3>نمونهٔ معتبر</h3>
+<p>این کامنت کوتاه باز و بسته شده است؛ بنابراین تیتر پس از آن به‌طور عادی نمایش داده می‌شود:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;!-- تیتر اصلی صفحه --&gt;
+&lt;h1&gt;آموزش صفحه‌های وب&lt;/h1&gt;</code></pre>
+<h3>کامنت را حتماً ببندید</h3>
+<p>اگر علامت پایانی جا بماند، مرورگر ممکن است ادامهٔ کد را بخشی از کامنت بداند؛ در نتیجه محتوایی که انتظار دارید دیده شود، نمایش داده نمی‌شود یا ساختار صفحه به‌هم می‌ریزد. هر بار که کامنت می‌نویسید، جفت نشانه‌های آغاز و پایان را بررسی کنید.</p>
+<h3>از دو خط تیرهٔ پیاپی در متن کامنت پرهیز کنید</h3>
+<p>در دستور زبان کامنت HTML، جفت خط تیرهٔ <code>--</code> نشانهٔ ویژه‌ای است و نباید در میانهٔ متن کامنت استفاده شود. اگر لازم است دو عبارت را جدا کنید، از واژه، فاصله، ویرگول یا نشانهٔ دیگری استفاده کنید:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;!--
+  این کامنت معتبر است و دو بخش را با واژهٔ «تا» جدا می‌کند.
+--&gt;
+
+&lt;!--
+  این نمونه را ننویسید: متن--ادامه
+--&gt;</code></pre>
+<p>برای یادگیری، نمونهٔ دوم را فقط در قالب کد بخوانید؛ وجود <code>--</code> داخل متن کامنت می‌تواند مرز کامنت را مبهم یا سند را نامعتبر کند.</p>
+<h3>کامنت‌های تو‌در‌تو معتبر نیستند</h3>
+<p>HTML راهی برای قرار دادن یک کامنت کامل داخل کامنت دیگر ندارد. اگر کامنت بیرونی را باز کنید و درون آن یک <code>--&gt;</code> بنویسید، همان نشانه کامنت باز را می‌بندد؛ متن بعد از آن دیگر درون کامنت نیست.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;!-- کامنت بیرونی
+  &lt;!-- کامنت داخلی --&gt;
+  این متن دیگر داخل کامنت بیرونی نیست.
+--&gt;</code></pre>
+<p class="note"><strong>راه بهتر:</strong> کامنت مورد نیاز را جداگانه بنویسید یا بخش کد آزمایشی را از فایل بردارید. کامنت‌های تو‌در‌تو برای غیرفعال‌کردن کد روش مطمئنی نیستند.</p>
+<h3>مقایسهٔ خطا و شکل درست</h3>
+<ul>
+<li><strong>درست:</strong> یک نشان آغاز، یک متن روشن و یک نشان پایان.</li>
+<li><strong>نادرست:</strong> جاانداختن پایان کامنت و انتظار اینکه مرورگر خودش حدس بزند.</li>
+<li><strong>نادرست:</strong> گذاشتن <code>--</code> در میانهٔ متن کامنت.</li>
+<li><strong>نادرست:</strong> بازکردن کامنت دوم پیش از بستن کامنت اول.</li>
+</ul>
+<h3>اشتباه‌یابی گام‌به‌گام</h3>
+<ol>
+<li>محل <code>&lt;!--</code> را پیدا کنید.</li>
+<li>نخستین <code>--&gt;</code> پس از آن را بررسی کنید؛ آن نشانه کامنت را می‌بندد.</li>
+<li>در متن کامنت دنبال جفت خط تیره بگردید.</li>
+<li>ببینید آیا کامنت دیگری پیش از پایان کامنت اول باز شده است.</li>
+</ol>
+<div class="practice-workshop">
+<h3>کارگاه عملی: پیدا کردن مرز کامنت</h3>
+<p>نمونهٔ معتبر را اجرا کنید و مطمئن شوید فقط عنوان و بند دیده می‌شوند:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;!-- بخش معرفی صفحه --&gt;
+&lt;h1&gt;دفترچهٔ تمرین&lt;/h1&gt;
+&lt;p&gt;این بند روی صفحه نمایش داده می‌شود.&lt;/p&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> تیتر و بند دیده می‌شوند، اما توضیح داخل کامنت دیده نمی‌شود. علامت پایان درست پیش از تیتر آمده است.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>در نمونه جای <code>--&gt;</code> را پیدا کنید.</li><li>یک کامنت تازه با جملهٔ کوتاه بنویسید و نشانهٔ پایانی آن را بررسی کنید.</li><li>متن نمونهٔ دارای <code>--</code> را اصلاح کنید و دو خط تیره را با عبارت دیگری جایگزین کنید.</li><li>در مثال تو‌در‌تو، مشخص کنید کدام نشانه کامنت بیرونی را زودتر می‌بندد.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> سه نمونهٔ کامنت بسازید: یکی معتبر و کوتاه، یکی با پایان جاافتاده در یک فایل آزمایشی، و یکی با خطای تو‌در‌تو. توضیح دهید هر خطا چرا رخ می‌دهد و سپس نسخهٔ درست را بنویسید.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>هر کامنت نشانهٔ آغاز و پایان مشخص دارد.</li><li>داخل متن کامنت از <code>--</code> استفاده نشده است.</li><li>کامنت کامل دیگری داخل کامنت باز قرار نگرفته است.</li><li>کد قابل‌دیدن پس از کامنت، ناخواسته پنهان نشده است.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>اگر پایان کامنت را فراموش کنم چه می‌شود؟</strong><br>ممکن است مرورگر بخش بزرگی از کد بعدی را کامنت بداند؛ جفت نشانه‌ها را بررسی کنید.</p>
+<p><strong>آیا می‌توان کامنت‌ها را داخل هم قرار داد؟</strong><br>خیر. کامنت HTML تو‌در‌تو نیست و نشانهٔ پایان داخلی، کامنت بیرونی را می‌بندد.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-52.html">→ درس قبلی: آموزش استفاده از comment در HTML</a><a class="nav-btn next" href="lesson-54.html">درس بعدی: کامنت‌های چندخطی ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

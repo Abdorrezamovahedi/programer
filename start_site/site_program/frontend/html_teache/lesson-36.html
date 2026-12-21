@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>36. متن subscript (چاپ شده در زیر) | MCD Code Up</title>
+<meta content="آموزش زیرنویس در HTML با عنصر sub؛ نمایش فرمول‌هایی مانند H₂O و CO₂ با مثال کد، نکته‌های کاربردی و تمرین." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>36. زیرنویس در HTML با عنصر sub | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,63 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+/* Shared visual language from the MCD Code Up home page */
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>36. زیرنویس در HTML</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-35.html">→ درس قبلی: متن superscript (چاپ شده در بالا)</a><a class="nav-btn next" href="lesson-37.html">درس بعدی: متن مندرج ←</a></div>
-<section class="lesson" data-title="متن subscript (چاپ شده در زیر)" id="lesson-36"><h2>36. متن subscript (چاپ شده در زیر)</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-35.html">→ درس قبلی: متن superscript (چاپ شده در بالا)</a><a class="nav-btn next" href="lesson-37.html">درس بعدی: متن مندرج ←</a></div>
+<section class="lesson" data-title="زیرنویس در HTML با عنصر sub" id="lesson-36">
+<h2>36. زیرنویس در HTML با عنصر sub</h2>
+<p>در بعضی نوشته‌ها، بخشی از متن باید کمی پایین‌تر از خط معمول قرار بگیرد؛ برای نمونه، عددهای کوچک در فرمول آب یا دی‌اکسید کربن. در HTML این بخش را با عنصر <code>&lt;sub&gt;</code> می‌نویسیم. نام کامل آن <span class="key-term">subscript</span> است.</p>
+<h3>ساختار عنصر sub</h3>
+<p>متنی که باید زیرنویس شود، میان برچسب آغازین و پایانی <code>sub</code> قرار می‌گیرد:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p&gt;فرمول آب: H&lt;sub&gt;۲&lt;/sub&gt;O&lt;/p&gt;</code></pre>
+<p class="note"><strong>نتیجه:</strong> عدد ۲ پایین‌تر از خط متن نمایش داده می‌شود. عنصر <code>sub</code> فرمول را تفسیر یا محاسبه نمی‌کند؛ فقط نقش نمایشی و معنایی آن بخش را مشخص می‌کند.</p>
+<h3>نمونه‌های رایج زیرنویس</h3>
+<ul>
+<li><strong>فرمول شیمیایی:</strong> در H<sub>۲</sub>O عدد ۲ بخشی از فرمول آب است.</li>
+<li><strong>فرمول شیمیایی دیگر:</strong> در CO<sub>۲</sub> عدد ۲ تعداد اتم‌های اکسیژن را نشان می‌دهد.</li>
+<li><strong>اندیس در عبارت ریاضی ساده:</strong> در x<sub>۱</sub> و x<sub>۲</sub> شمارهٔ هر متغیر را از دیگری جدا می‌کند.</li>
+</ul>
+<p>در کد واقعی، همین نمونه‌ها را با <code>sub</code> می‌سازیم:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;p&gt;آب: H&lt;sub&gt;۲&lt;/sub&gt;O&lt;/p&gt;
+&lt;p&gt;دی‌اکسید کربن: CO&lt;sub&gt;۲&lt;/sub&gt;&lt;/p&gt;
+&lt;p&gt;دو متغیر: x&lt;sub&gt;۱&lt;/sub&gt; و x&lt;sub&gt;۲&lt;/sub&gt;&lt;/p&gt;</code></pre>
+<h3>چه زمانی از sub استفاده نکنیم؟</h3>
+<p>از <code>sub</code> برای هر متنی که فقط می‌خواهید کوچک‌تر یا پایین‌تر دیده شود استفاده نکنید. اگر رابطهٔ واقعیِ زیرنویس وجود ندارد، ظاهر را با CSS تنظیم کنید. همچنین فرمول‌های پیچیدهٔ ریاضی ممکن است به نشانه‌گذاری دقیق‌تری مانند MathML نیاز داشته باشند؛ <code>sub</code> جایگزین ابزار کامل نوشتن فرمول نیست.</p>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>عنصر را دور بخش اشتباه قرار ندهید؛ در CO<sub>۲</sub> فقط عدد ۲ زیرنویس است.</li>
+<li>عدد زیرنویس را داخل متن معمولی نچسبانید، اگر رابطهٔ آن با حرف یا فرمول باید روشن باشد.</li>
+<li>برچسب پایانی <code>&lt;/sub&gt;</code> را فراموش نکنید.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: نمایش فرمول‌های ساده</h3>
+<p>این نمونه را داخل <code>body</code> یک سند کامل قرار دهید و نتیجه را در مرورگر ببینید.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;h1&gt;چند فرمول ساده&lt;/h1&gt;
+&lt;p&gt;آب: H&lt;sub&gt;۲&lt;/sub&gt;O&lt;/p&gt;
+&lt;p&gt;دی‌اکسید کربن: CO&lt;sub&gt;۲&lt;/sub&gt;&lt;/p&gt;
+&lt;p&gt;اندیس‌ها: x&lt;sub&gt;۱&lt;/sub&gt; و x&lt;sub&gt;۲&lt;/sub&gt;&lt;/p&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> عددهای ۲ و ۱ به شکل زیرنویس در جای درست دیده می‌شوند؛ حروف H، O، C و x در خط معمولی باقی می‌مانند.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>فرمول آب را با <code>sub</code> بنویسید.</li><li>فرمول CO₂ را اضافه کنید و فقط عدد ۲ را زیرنویس کنید.</li><li>دو متغیر x₁ و x₂ بسازید و جای هر عدد را بررسی کنید.</li><li>یک عنصر پایانی را موقتاً حذف کنید، نتیجه را ببینید و ساختار را دوباره درست کنید.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> یک بند آموزشی بسازید که در آن دو فرمول شیمیایی ساده و دو اندیس ریاضی آمده باشد. برای هر زیرنویس، بررسی کنید که متن داخل عنصر دقیقاً همان چیزی باشد که باید پایین‌تر نمایش داده شود.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>فقط عدد یا بخشی که نقش زیرنویس دارد داخل <code>sub</code> است.</li><li>برای هر عنصر باز، برچسب پایانی نوشته شده است.</li><li>مفهوم فرمول از متن اطراف قابل فهم است.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا <code>sub</code> فرمول شیمیایی را بررسی می‌کند؟</strong><br>خیر. مرورگر فقط آن بخش را پایین‌تر نشان می‌دهد و درستی علمی فرمول را کنترل نمی‌کند.</p>
+<p><strong>فرق <code>sub</code> و <code>sup</code> چیست؟</strong><br><code>sub</code> متن را پایین‌تر و <code>sup</code> متن را بالاتر از خط معمول نمایش می‌دهد؛ هرکدام را فقط برای معنای درست به کار ببرید.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-35.html">→ درس قبلی: متن superscript (چاپ شده در بالا)</a><a class="nav-btn next" href="lesson-37.html">درس بعدی: متن مندرج ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

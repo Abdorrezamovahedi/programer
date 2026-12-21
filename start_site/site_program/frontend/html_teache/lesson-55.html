@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>55. کامنت‌های شرطی | MCD Code Up</title>
+<meta content="کامنت شرطی در HTML قدیمی چیست؟ آشنایی با کاربرد آن در Internet Explorer، نمونهٔ تاریخی و روش‌های امروزی سازگاری." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>55. کامنت شرطی در HTML و پشتیبانی مرورگرهای قدیمی | MCD Code Up</title>
 <style>
 
 
@@ -482,11 +485,49 @@ a:focus-visible,button:focus-visible{
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>55. کامنت شرطی در HTML</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-54.html">→ درس قبلی: کامنت‌های چندخطی</a><a class="nav-btn next" href="lesson-56.html">درس بعدی: استفاده از برچسب کامنت ←</a></div>
-<section class="lesson" data-title="کامنت‌های شرطی" id="lesson-55"><h2>55. کامنت‌های شرطی</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-54.html">→ درس قبلی: کامنت‌های چندخطی</a><a class="nav-btn next" href="lesson-56.html">درس بعدی: استفاده از برچسب کامنت ←</a></div>
+<section class="lesson" data-title="کامنت شرطی در HTML و مرورگرهای قدیمی" id="lesson-55">
+<h2>55. کامنت شرطی در HTML و مرورگرهای قدیمی</h2>
+<p>کامنت شرطی روشی قدیمی بود که در بعضی نسخه‌های <span class="key-term">Internet Explorer</span> برای فرستادن بخش خاصی از کد به همان مرورگر استفاده می‌شد. این دستورها در HTML امروزی کاربرد عمومی ندارند و مرورگرهای جدید آن‌ها را به‌عنوان قابلیت ویژه اجرا نمی‌کنند.</p>
+<h3>نمونهٔ تاریخی</h3>
+<p>این نمونه را فقط برای شناخت کدهای قدیمی می‌بینید؛ در پروژهٔ تازه از آن استفاده نکنید:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;!--[if IE]&gt;
+  این بخش فقط برای برخی نسخه‌های قدیمی Internet Explorer بود.
+&lt;![endif]--&gt;</code></pre>
+<p>در مرورگرهایی که این قابلیت تاریخی را نمی‌شناسند، این بخش رفتار ویژه‌ای ندارد. بنابراین نباید آن را راهی امروزی برای انتخاب مرورگر یا نمایش شرطی محتوا در نظر گرفت.</p>
+<h3>چرا دیگر از آن استفاده نمی‌کنیم؟</h3>
+<p>Internet Explorer دیگر مرورگر پشتیبانی‌شدهٔ رایج نیست و کامنت شرطی هم راهی استاندارد برای تشخیص مرورگر در وب امروز نیست. وابسته‌کردن صفحه به نام یک مرورگر باعث شکنندگی می‌شود؛ بهتر است قابلیت مورد نیاز را با استانداردهای وب بسازید و در مرورگرهای مختلف آزمایش کنید.</p>
+<h3>جایگزین‌های امروزی</h3>
+<ul>
+<li>برای تفاوت‌های نمایشی، از CSS و پرس‌وجوهای رسانه‌ای مانند اندازهٔ صفحه استفاده کنید؛ نه از نام یک مرورگر.</li>
+<li>از ویژگی‌های استاندارد HTML و CSS استفاده کنید و پشتیبانی آن‌ها را در مرورگرهای هدف بررسی کنید.</li>
+<li>اگر یک قابلیت در دسترس نیست، می‌توانید با JavaScript پشتیبانی را به شکلی محدود بررسی کنید؛ اما تجربهٔ پایهٔ صفحه نباید بی‌دلیل از کار بیفتد.</li>
+</ul>
+<h3>کامنت معمولی با کامنت شرطی فرق دارد</h3>
+<p>یک کامنت عادی HTML فقط یادداشت برنامه‌نویس است و در نمایش صفحه دیده نمی‌شود. کامنت شرطی قدیمی، دستور ویژه‌ای بود که برخی نسخه‌های Internet Explorer آن را بررسی می‌کردند. این دو را یکی ندانید.</p>
+<p class="note"><strong>برای کد تازه:</strong> اگر در پروژه‌ای قدیمی کامنت شرطی دیدید، دلیل وجود آن را بررسی کنید و پیش از حذف، صفحه را در مرورگرهای مورد پشتیبانی آزمایش کنید. برای پروژهٔ جدید، استانداردهای امروزی را به کار ببرید.</p>
+<div class="practice-workshop">
+<h3>کارگاه عملی: خواندن یک نمونهٔ قدیمی</h3>
+<p>در این تمرین، هدف اجرای کامنت شرطی نیست؛ فقط تشخیص می‌دهیم کدام بخش یک دستور قدیمی برای Internet Explorer بوده است:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;!--[if IE]&gt;
+  &lt;p&gt;پیام تاریخی برای مرورگر قدیمی&lt;/p&gt;
+&lt;![endif]--&gt;
+
+&lt;p&gt;این بند، محتوای معمول صفحه است.&lt;/p&gt;</code></pre>
+<p class="practice-result"><strong>بررسی:</strong> بند دوم محتوای معمول صفحه است. بخش شرطی فقط نمونه‌ای تاریخی است و در مرورگرهای امروزی نباید برای رفتار ویژه به آن تکیه کرد.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>نشانهٔ آغاز و پایان کامنت شرطی را پیدا کنید.</li><li>توضیح دهید کدام مرورگرهای قدیمی هدف این روش بودند.</li><li>یک نیاز نمایشی فرضی را انتخاب کنید و بگویید چرا CSS مناسب‌تر از تشخیص نام مرورگر است.</li><li>اگر این کد در پروژهٔ قدیمی بود، پیش از حذف آن چه چیزی را آزمایش می‌کردید؟</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> برای یک صفحه که باید روی موبایل و رایانه خوب دیده شود، به‌جای کامنت شرطی قدیمی یک راه مبتنی بر CSS پیشنهاد کنید و دلیل انتخاب خود را بنویسید.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>می‌دانید کامنت شرطی روشی تاریخی است.</li><li>آن را با کامنت عادی HTML یکی نمی‌دانید.</li><li>برای پروژهٔ جدید از استانداردهای وب استفاده می‌کنید.</li><li>کد قدیمی را پیش از حذف در مرورگرهای هدف می‌آزمایید.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا مرورگرهای امروزی کامنت شرطی را اجرا می‌کنند؟</strong><br>نه به‌عنوان قابلیت قدیمی Internet Explorer؛ برای رفتار صفحه به آن تکیه نکنید.</p>
+<p><strong>آیا باید کامنت شرطی موجود در هر سایت قدیمی را فوراً پاک کنم؟</strong><br>خیر. ابتدا دلیل وجودش را بررسی و رفتار صفحه را در محیط‌های پشتیبانی‌شده آزمایش کنید؛ حذف بی‌بررسی ممکن است سازگاری پروژه را تغییر دهد.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-54.html">→ درس قبلی: کامنت‌های چندخطی</a><a class="nav-btn next" href="lesson-56.html">درس بعدی: استفاده از برچسب کامنت ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

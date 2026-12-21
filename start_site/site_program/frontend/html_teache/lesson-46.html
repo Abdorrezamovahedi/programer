@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>46. بازبینی تاریخ داکیومنت | MCD Code Up</title>
+<meta content="با meta refresh در HTML آشنا شوید، روش تشخیص صفحه‌های قدیمی را ببینید و دلیل پرهیز از تازه‌سازی خودکار را یاد بگیرید." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>46. تازه‌سازی خودکار صفحه با meta refresh در HTML | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,65 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>46. تازه‌سازی خودکار صفحه</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-45.html">→ درس قبلی: توصیف داکیومنت</a><a class="nav-btn next" href="lesson-47.html">درس بعدی: تازه‌سازی داکیومنت ←</a></div>
-<section class="lesson" data-title="بازبینی تاریخ داکیومنت" id="lesson-46"><h2>46. بازبینی تاریخ داکیومنت</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-45.html">→ درس قبلی: توصیف داکیومنت</a><a class="nav-btn next" href="lesson-47.html">درس بعدی: تازه‌سازی داکیومنت ←</a></div>
+<section class="lesson" data-title="تازه‌سازی خودکار صفحه با meta refresh" id="lesson-46">
+<h2>46. تازه‌سازی خودکار صفحه با meta refresh</h2>
+<p>در بعضی صفحه‌های قدیمی ممکن است تگ <code>&lt;meta http-equiv="refresh"&gt;</code> را ببینید. این تگ پس از گذشت زمان معینی صفحه را دوباره بارگذاری می‌کند یا کاربر را به نشانی دیگری می‌فرستد. نام انگلیسی آن <span class="key-term">meta refresh</span> است.</p>
+<h3>شکل سادهٔ تازه‌سازی</h3>
+<p>نمونهٔ زیر صفحه را پس از ۳۰ ثانیه دوباره بارگذاری می‌کند:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;meta http-equiv="refresh" content="30"&gt;</code></pre>
+<p>عدد <code>30</code> زمان را بر حسب ثانیه نشان می‌دهد. این کد باید در <code>head</code> باشد و هر بار بارگذاری صفحه، شمارش از نو آغاز می‌شود.</p>
+<h3>چرا تازه‌سازی خودکار می‌تواند آزاردهنده باشد؟</h3>
+<p>اگر صفحه بی‌خبر دوباره بارگذاری شود، کاربر ممکن است وسط خواندن یا پرکردن فرم باشد و اطلاعاتش را از دست بدهد. تازه‌سازی مکرر همچنین می‌تواند برای ابزارهای کمکی و کسانی که حرکت ناخواستهٔ صفحه را دوست ندارند دشوار باشد. معمولاً بهتر است محتوا بدون تازه‌سازی اجباری در دسترس بماند و اگر به‌روزرسانی لازم است، کنترل آن دست خود کاربر باشد.</p>
+<h3>تازه‌سازی صفحه با بررسی تاریخ یکی نیست</h3>
+<p>در بعضی درس‌ها یا ابزارهای قدیمی، عبارت «بازبینی تاریخ سند» برای این ویژگی به کار رفته است؛ اما <code>meta refresh</code> تاریخ نویسندگی یا آخرین ویرایش صفحه را ثبت نمی‌کند. این تگ فقط زمان‌سنجی برای بارگذاری دوباره یا انتقال است. تاریخ واقعیِ محتوا را باید جداگانه و روشن در صفحه بنویسید.</p>
+<h3>روش بهتر برای محتوای زنده</h3>
+<p>اگر داده‌ها مرتب تغییر می‌کنند، به‌جای بارگذاری کامل صفحه بدون اجازه، از روش‌هایی استفاده کنید که تغییر را روشن و قابل‌کنترل می‌کنند؛ مانند دکمهٔ «به‌روزرسانی»، یا به‌روزرسانی بخشی از صفحه در یک وب‌اپلیکیشن. انتخاب روش به نوع پروژه بستگی دارد و از موضوع HTML پایه فراتر می‌رود.</p>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>تازه‌سازی صفحه را با ثبت زمان انتشار یا آخرین ویرایش اشتباه نگیرید.</li>
+<li>برای صفحه‌های عادی مقاله یا آموزش، تازه‌سازی خودکار نگذارید.</li>
+<li>زمان بسیار کوتاه تنظیم نکنید؛ این کار می‌تواند خواندن و کار با صفحه را مختل کند.</li>
+</ul>
+<p class="note"><strong>توصیه:</strong> این نمونه را برای شناخت کدهای قدیمی یاد بگیرید، اما در صفحهٔ واقعی فقط زمانی از آن استفاده کنید که ضرورت روشن و راهی برای آگاه‌کردن کاربر دارید.</p>
+<div class="practice-workshop">
+<h3>کارگاه عملی: بررسی یک نمونهٔ قدیمی</h3>
+<p>کد زیر را فقط در یک فایل آزمایشی به نام <code>refresh-demo.html</code> قرار دهید. زمان را برای تمرین کوتاه گذاشته‌ایم؛ این تنظیم را برای صفحهٔ آموزش واقعی استفاده نکنید.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fa" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta http-equiv="refresh" content="10"&gt;
+  &lt;title&gt;آزمایش تازه‌سازی خودکار&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;این صفحه پس از ۱۰ ثانیه دوباره بارگذاری می‌شود.&lt;/h1&gt;
+  &lt;p&gt;این فایل فقط برای مشاهدهٔ رفتار meta refresh است.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> صفحه حدود ۱۰ ثانیه نمایش داده می‌شود و سپس دوباره بارگذاری می‌شود. برای توقف آزمایش، فایل را ببندید؛ این رفتار در هیچ‌یک از صفحه‌های اصلی خودتان باقی نماند.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>تگ را در بخش <code>head</code> پیدا کنید.</li><li>عدد ۱۰ را به عدد دیگری تغییر دهید و اثر زمان را مشاهده کنید.</li><li>تگ را حذف کنید و دوباره فایل را باز کنید؛ تفاوت را یادداشت کنید.</li><li>یک دلیل بنویسید که چرا این رفتار برای صفحهٔ آموزشیِ در حال مطالعه مناسب نیست.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> برای یک سامانهٔ فرضی که اطلاعات تازه دارد، به‌جای بارگذاری خودکار یک راه پیشنهاد دهید که کاربر خودش زمان دیدن دادهٔ تازه را انتخاب کند.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>می‌دانید مقدار <code>content</code> زمان را بر حسب ثانیه تعیین می‌کند.</li><li>این تگ را با تاریخ آخرین ویرایش اشتباه نمی‌گیرید.</li><li>می‌دانید تازه‌سازی بی‌خبر می‌تواند روند کار کاربر را قطع کند.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا این تگ می‌گوید صفحه چه روزی ویرایش شده است؟</strong><br>خیر. فقط زمان بارگذاری دوباره یا انتقال را تنظیم می‌کند.</p>
+<p><strong>آیا استفاده از آن برای سئو لازم است؟</strong><br>خیر. برای تاریخ انتشار یا به‌روزرسانی، اطلاعات واقعی و قابل‌دیدن در محتوای صفحه نگه دارید.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-45.html">→ درس قبلی: توصیف داکیومنت</a><a class="nav-btn next" href="lesson-47.html">درس بعدی: تازه‌سازی داکیومنت ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

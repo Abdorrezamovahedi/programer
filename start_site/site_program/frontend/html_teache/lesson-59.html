@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>59. وارد کردن تصاویر در صفحات HTML | MCD Code Up</title>
+<meta content="آموزش افزودن تصویر در HTML با تگ img، ویژگی‌های src و alt، مسیر فایل و نکته‌های دسترس‌پذیری و تمرین." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>59. افزودن تصویر به صفحهٔ HTML با img | MCD Code Up</title>
 <style>
 
 
@@ -482,11 +485,63 @@ a:focus-visible,button:focus-visible{
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>59. افزودن تصویر در HTML</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-58.html">→ درس قبلی: کامنت صفحات طراحی</a><a class="nav-btn next" href="lesson-60.html">درس بعدی: تنظیم موقعیت تصویر ←</a></div>
-<section class="lesson" data-title="وارد کردن تصاویر در صفحات HTML" id="lesson-59"><h2>59. وارد کردن تصاویر در صفحات HTML</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-58.html">→ درس قبلی: کامنت صفحات طراحی</a><a class="nav-btn next" href="lesson-60.html">درس بعدی: تنظیم موقعیت تصویر ←</a></div>
+<section class="lesson" data-title="افزودن تصویر به صفحهٔ HTML با img" id="lesson-59">
+<h2>59. افزودن تصویر به صفحهٔ HTML با عنصر img</h2>
+<p>برای نمایش تصویر در صفحه از عنصر <code>&lt;img&gt;</code> استفاده می‌کنیم. این عنصر تهی است؛ یعنی محتوای درونی و برچسب پایانی جداگانه ندارد. دو ویژگی مهم آن <code>src</code> برای نشانی فایل تصویر و <code>alt</code> برای توضیح متنی تصویر هستند.</p>
+<h3>ساختار پایهٔ عنصر img</h3>
+<p>نمونهٔ زیر تصویری به نام <code>flower.jpg</code> را از پوشهٔ <code>images</code> بارگذاری می‌کند:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;img src="images/flower.jpg" alt="گل زرد در باغچه"&gt;</code></pre>
+<p class="note"><strong>یادآوری:</strong> مسیر و نام فایل باید با محل واقعی تصویر و حروف بزرگ و کوچک نام آن هماهنگ باشند. در بسیاری از سرورها، <code>Flower.jpg</code> و <code>flower.jpg</code> دو نام متفاوت هستند.</p>
+<h3>ویژگی src و مسیر تصویر</h3>
+<p>ویژگی <code>src</code> می‌تواند مسیر نسبی در پوشهٔ سایت یا نشانی معتبر یک تصویر باشد. برای پروژهٔ معمولی، بهتر است تصویر را در پوشهٔ خود سایت نگه دارید تا وابسته به نشانی بیرونی نباشد.</p>
+<ul>
+<li><strong>همان پوشه:</strong> <code>src="flower.jpg"</code></li>
+<li><strong>پوشهٔ فرعی:</strong> <code>src="images/flower.jpg"</code></li>
+<li><strong>یک پوشه بالاتر:</strong> <code>src="../images/flower.jpg"</code></li>
+</ul>
+<p>مسیر نسبی نسبت به محل فایل HTML خوانده می‌شود. اگر تصویر نمایش داده نمی‌شود، نام فایل، پسوند، مسیر پوشه و محل ذخیره را دوباره بررسی کنید.</p>
+<h3>ویژگی alt چرا مهم است؟</h3>
+<p>ویژگی <code>alt</code> توضیح متنی تصویر را نگه می‌دارد. صفحه‌خوان می‌تواند این توضیح را برای کسی که تصویر را نمی‌بیند بخواند و اگر فایل باز نشود، مرورگر ممکن است متن جایگزین را نشان دهد. متن جایگزین را بر اساس نقش تصویر بنویسید؛ نه اینکه فقط نام فایل را تکرار کنید.</p>
+<ul>
+<li>برای تصویر معنادار، توضیح کوتاه و دقیق بنویسید؛ مانند «نمودار مراحل ساخت صفحهٔ وب».</li>
+<li>اگر تصویر فقط تزئینی است و اطلاعات تازه‌ای ندارد، <code>alt=""</code> بگذارید تا صفحه‌خوان از روی آن نگذرد و کاربر را بی‌دلیل متوقف نکند.</li>
+<li>از عبارت‌های کلی مانند «عکس» یا «تصویر» به‌تنهایی پرهیز کنید؛ عنصر خودش تصویر بودن محتوا را مشخص می‌کند.</li>
+</ul>
+<h3>اندازهٔ تصویر و بارگذاری درست</h3>
+<p>ویژگی‌های <code>width</code> و <code>height</code> می‌توانند اندازهٔ اصلی یا نسبت تصویر را به مرورگر معرفی کنند. مقدار را با نسبت واقعی فایل هماهنگ کنید تا تصویر کشیده نشود. برای کوچک و بزرگ‌شدن در صفحه‌های مختلف، معمولاً CSS راه بهتری است. برای سرعت صفحه نیز فایل تصویر را با اندازه و حجم مناسب آماده کنید.</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;img src="images/diagram.png"
+     alt="سه مرحلهٔ ساخت و نمایش صفحهٔ HTML"
+     width="640" height="360"&gt;</code></pre>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>تگ پایانی <code>&lt;/img&gt;</code> ننویسید؛ <code>img</code> عنصر تهی است.</li>
+<li>ویژگی <code>alt</code> را برای تصویر معنادار جا نیندازید.</li>
+<li>مسیر تصویر را از پوشهٔ فایل HTML اشتباه حساب نکنید.</li>
+<li>برای بهترشدن سئو، واژه‌های نامرتبط را داخل alt نچینید؛ توضیح باید تصویر را به‌درستی توصیف کند.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: افزودن تصویر از پوشهٔ پروژه</h3>
+<p>در کنار فایل HTML یک پوشه به نام <code>images</code> بسازید و یک تصویر با نام <code>garden.jpg</code> داخل آن بگذارید. سپس این کد را اجرا کنید:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;h1&gt;باغچهٔ کوچک&lt;/h1&gt;
+&lt;p&gt;تصویر زیر گل‌های باغچه را نشان می‌دهد.&lt;/p&gt;
+&lt;img src="images/garden.jpg"
+     alt="گل‌های رنگارنگ در یک باغچه"
+     width="600" height="400"&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> تصویر از پوشهٔ <code>images</code> بارگذاری می‌شود. اگر دیده نمی‌شود، ابتدا مسیر و نام فایل را بررسی کنید؛ اگر تصویر فقط تزئینی است، متن جایگزین را خالی بگذارید.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>پوشهٔ تصویر را کنار فایل HTML بسازید.</li><li>مسیر <code>src</code> را با محل واقعی تصویر هماهنگ کنید.</li><li>یک alt کوتاه بنویسید که اطلاعات تصویر را برای کاربری که آن را نمی‌بیند منتقل کند.</li><li>نام فایل را عمداً اشتباه کنید و پیامد را ببینید؛ سپس نام را اصلاح کنید.</li><li>اگر تصویر تزئینی است، مقدار <code>alt=""</code> را آزمایش کنید.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> یک تصویر معنادار به صفحهٔ معرفی یک مکان اضافه کنید. یک توضیح متنی دقیق بنویسید و سپس یک تصویر تزئینی جداگانه اضافه کنید که alt آن خالی باشد. دلیل تفاوت این دو را توضیح دهید.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>فایل تصویر در محل درست قرار دارد و مسیر <code>src</code> کار می‌کند.</li><li>تصویر معنادار توضیح alt روشن دارد.</li><li>تصویر تزئینی با <code>alt=""</code> مشخص شده است.</li><li>نسبت عرض و ارتفاع تصویر درست است.</li><li>از متن جایگزین برای تکرار کلیدواژه استفاده نشده است.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا alt باعث می‌شود تصویر حتماً در جست‌وجوی تصویر رتبه بگیرد؟</strong><br>خیر. متن جایگزین در درجهٔ اول برای دسترس‌پذیری و توضیح محتوای تصویر است و رتبهٔ مشخصی را تضمین نمی‌کند.</p>
+<p><strong>آیا باید alt را با «تصویرِ» شروع کنم؟</strong><br>معمولاً لازم نیست؛ صفحه‌خوان از عنصر متوجه می‌شود که محتوا تصویر است. موضوع یا کاری را که تصویر منتقل می‌کند، کوتاه توضیح دهید.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-58.html">→ درس قبلی: کامنت صفحات طراحی</a><a class="nav-btn next" href="lesson-60.html">درس بعدی: تنظیم موقعیت تصویر ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>68. پس‌زمینه جدول | MCD Code Up</title>
+<meta content="تغییر رنگ پس‌زمینهٔ جدول HTML با CSS را یاد بگیرید؛ رنگ‌آمیزی سرستون، سطرهای یکی‌درمیان و پرهیز از ویژگی قدیمی bgcolor." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>68. رنگ پس‌زمینهٔ جدول در HTML با CSS | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,79 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>68. رنگ پس‌زمینهٔ جدول با CSS</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-67.html">→ درس قبلی: ویژگی‌های colspan و rowspan</a><a class="nav-btn next" href="lesson-69.html">درس بعدی: طول و عرض جدول ←</a></div>
-<section class="lesson" data-title="پس‌زمینه جدول" id="lesson-68"><h2>68. پس‌زمینه جدول</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-67.html">→ درس قبلی: ویژگی‌های colspan و rowspan</a><a class="nav-btn next" href="lesson-69.html">درس بعدی: طول و عرض جدول ←</a></div>
+<section class="lesson" data-title="رنگ پس‌زمینهٔ جدول در HTML با CSS" id="lesson-68">
+<h2>68. تنظیم رنگ پس‌زمینهٔ جدول</h2>
+<p>برای رنگ‌آمیزی جدول، سلول‌ها یا سرستون‌ها از ویژگی <code>background-color</code> در CSS استفاده می‌کنیم. این کار ظاهر جدول را تغییر می‌دهد، اما ساختار و معنای داده‌ها را عوض نمی‌کند.</p>
+<h3>رنگ‌دادن به کل جدول</h3>
+<p>اگر قانون را روی <code>table</code> بگذارید، رنگ پس‌زمینه برای بخش‌های جدول اعمال می‌شود؛ اما اگر سلول‌ها رنگ جداگانه داشته باشند، همان رنگ سلول ممکن است دیده شود:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>table {
+  background-color: #f1f7f3;
+}</code></pre>
+<h3>رنگ‌آمیزی سرستون</h3>
+<p>برای جداکردن سرستون از داده، می‌توان رنگی ملایم به <code>th</code> داد و رنگ نوشته را هم خوانا نگه داشت:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>table th {
+  background-color: #eaf6ee;
+  color: #105b38;
+}</code></pre>
+<h3>رنگ متفاوت برای سطرهای یکی‌درمیان</h3>
+<p>در جدول‌های بلند، رنگ ملایم سطرهای یکی‌درمیان به دنبال‌کردن داده‌ها کمک می‌کند. CSS می‌تواند با انتخابگر <code>nth-child</code> سطرهای زوج را هدف بگیرد:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>tbody tr:nth-child(even) {
+  background-color: #f6faf7;
+}</code></pre>
+<p>رنگ‌ها را با کنتراست کافی انتخاب کنید. اگر رنگ خیلی کم‌رنگ است، خواندن متن نباید دشوار شود و تفاوت سطرها نباید تنها راه انتقال اطلاعات مهم باشد.</p>
+<h3>ویژگی قدیمی bgcolor</h3>
+<p>در کدهای قدیمی ممکن است ویژگی <code>bgcolor</code> را روی جدول یا سطر ببینید. برای کد تازه، از CSS استفاده کنید تا ظاهر صفحه از ساختار داده جدا بماند و تغییر رنگ در یک جای مشخص انجام شود.</p>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>رنگ متن و زمینه را طوری انتخاب نکنید که خوانایی کم شود.</li>
+<li>برای مشخص‌کردن تنها یک مقدار مهم به رنگ تکیه نکنید؛ توضیح یا نشانهٔ دیگری هم داشته باشید.</li>
+<li>برای رنگ‌آمیزی صفحه از ویژگی قدیمی <code>bgcolor</code> در HTML استفاده نکنید.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: رنگ‌دادن به سرستون و سطرها</h3>
+<p>این شیوه‌نامه را به جدول برنامهٔ مطالعهٔ خود اضافه کنید:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;style&gt;
+  .study-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .study-table th,
+  .study-table td {
+    border: 1px solid #dcebe1;
+    padding: 10px;
+  }
+  .study-table th {
+    background-color: #eaf6ee;
+    color: #105b38;
+  }
+  .study-table tbody tr:nth-child(even) {
+    background-color: #f6faf7;
+  }
+&lt;/style&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> سرستون‌ها پس‌زمینهٔ سبز روشن دارند و سطرهای زوج بدنه رنگ متفاوتی می‌گیرند. رنگ‌ها باید نوشته را خوانا نگه دارند.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>رنگ سرستون‌ها را با CSS تنظیم کنید.</li><li>برای سطرهای زوج یک رنگ روشن و کم‌کنتراست انتخاب کنید.</li><li>رنگ متن را بررسی کنید تا روی زمینه به‌خوبی خوانده شود.</li><li>اگر در کد قدیمی <code>bgcolor</code> می‌بینید، همان ظاهر را با CSS جایگزین کنید.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> جدول سه‌ستونی بسازید که سرستون‌ها، سطرهای معمولی و سطرهای زوج با هم تفاوت ملایمی داشته باشند. صفحه را روی نمایشگر کوچک هم بررسی کنید.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>رنگ‌ها در CSS تعریف شده‌اند.</li><li>سرستون‌ها از داده‌ها قابل‌تشخیص‌اند.</li><li>متن روی پس‌زمینه خواناست.</li><li>اطلاعات فقط با رنگ منتقل نشده‌اند.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا می‌توان فقط یک سطر را رنگی کرد؟</strong><br>بله. می‌توانید برای آن سطر کلاس تعریف کنید یا با انتخابگرهای CSS آن را هدف بگیرید.</p>
+<p><strong>آیا رنگ سطرهای یکی‌درمیان برای دسترس‌پذیری کافی است؟</strong><br>خیر. رنگ فقط کمک دیداری است؛ سرستون‌ها و ساختار معنایی جدول همچنان لازم‌اند.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-67.html">→ درس قبلی: ویژگی‌های colspan و rowspan</a><a class="nav-btn next" href="lesson-69.html">درس بعدی: طول و عرض جدول ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>

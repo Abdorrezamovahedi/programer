@@ -4,8 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="آموزش HTML به زبان فارسی" name="description"/>
-<title>61. تنظیم طول و عرض تصویر | MCD Code Up</title>
+<meta content="تنظیم اندازهٔ تصویر در HTML با width و height، حفظ نسبت تصویر و کنترل اندازهٔ واکنش‌گرا با CSS را همراه مثال یاد بگیرید." name="description"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<title>61. تنظیم عرض و ارتفاع تصویر در HTML | MCD Code Up</title>
 <style>
 
 
@@ -476,17 +479,75 @@ a:focus-visible,button:focus-visible{
   .lesson-nav { flex-direction: column; }
 }
 
+body{background:#f6faf7;color:#17251d;font-family:"Vazirmatn",Tahoma,sans-serif}
+.site-header{background:linear-gradient(120deg,#105b38,#16794a)}
+.content,.toc{border-color:#e3ebe5;border-radius:22px;box-shadow:0 18px 55px rgba(22,75,47,.08)}
 </style>
 </head>
 <body>
 <div class="alert-banner-wrap">
 <div class="alert-banner">آموزش‌ها هنوز در حال تکمیل هستند؛ پس به ما اعتماد کن و منتظر آموزش‌های بعدی باش.</div>
 </div>
-<header class="site-header"><div class="header-inner"><h1>کتاب آموزش HTML</h1><p>مجموعه آموزش‌های HTML — MCD Code Up</p></div></header>
+<header class="site-header"><div class="header-inner"><h1>61. تنظیم اندازهٔ تصویر در HTML</h1><p>آموزش HTML به زبان ساده — MCD Code Up</p></div></header>
 <div class="layout">
 <main class="content">
 <a class="home-link" href="https://abdorrezamovahedi.github.io/programer/index.html">← بازگشت به صفحه اصلی</a><div class="lesson-nav top"><a class="nav-btn prev" href="lesson-60.html">→ درس قبلی: تنظیم موقعیت تصویر</a><a class="nav-btn next" href="lesson-62.html">درس بعدی: تنظیم حاشیه تصویر ←</a></div>
-<section class="lesson" data-title="تنظیم طول و عرض تصویر" id="lesson-61"><h2>61. تنظیم طول و عرض تصویر</h2><p class="empty-note">در حال ساخت آموزش هستیم.</p></section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-60.html">→ درس قبلی: تنظیم موقعیت تصویر</a><a class="nav-btn next" href="lesson-62.html">درس بعدی: تنظیم حاشیه تصویر ←</a></div>
+<section class="lesson" data-title="تنظیم اندازهٔ تصویر در HTML" id="lesson-61">
+<h2>61. تنظیم عرض و ارتفاع تصویر</h2>
+<p>برای تعریف اندازهٔ تصویر، می‌توان ویژگی‌های <code>width</code> و <code>height</code> را روی <code>&lt;img&gt;</code> نوشت. این مقدارها معمولاً بر حسب پیکسل هستند. تعیین اندازهٔ درست کمک می‌کند تصویر با نسبت مناسب دیده شود و مرورگر از پیش جای لازم برای آن را در صفحه در نظر بگیرد.</p>
+<h3>ویژگی‌های width و height</h3>
+<p>اگر اندازهٔ اصلی فایل ۶۰۰ در ۴۰۰ پیکسل باشد، نسبت عرض به ارتفاع ۳ به ۲ است. برای نگه‌داشتن همین نسبت، هر دو مقدار را متناسب تغییر دهید:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;img src="images/garden.jpg"
+     alt="گل‌ها در باغچه"
+     width="600" height="400"&gt;</code></pre>
+<p>ویژگی‌های اندازه در HTML مقدار عددی می‌گیرند؛ نوشتن <code>px</code> در خود مقدار ویژگی لازم نیست. در CSS می‌توانید واحدها و اندازه‌های انعطاف‌پذیرتری به کار ببرید.</p>
+<h3>حفظ نسبت تصویر</h3>
+<p>اگر عرض و ارتفاع را با نسبت نادرست تنظیم کنید، تصویر کشیده یا فشرده می‌شود. در CSS می‌توان عرض را برای صفحه‌های باریک محدود کرد و ارتفاع را خودکار گذاشت:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;img class="responsive-image" src="images/garden.jpg"
+     alt="گل‌ها در باغچه" width="600" height="400"&gt;
+
+&lt;style&gt;
+  .responsive-image {
+    max-width: 100%;
+    height: auto;
+  }
+&lt;/style&gt;</code></pre>
+<p class="note"><strong>توضیح:</strong> <code>max-width: 100%</code> نمی‌گذارد تصویر از ظرف خود پهن‌تر شود و <code>height: auto</code> نسبت اصلی آن را نگه می‌دارد.</p>
+<h3>ویژگی‌های اندازه با اندازهٔ فایل فرق دارند</h3>
+<p>کوچک‌کردن اندازهٔ دیداری یک تصویر با CSS، حجم فایل اصلی را کم نمی‌کند. اگر فایل بسیار بزرگ است، آن را با اندازه و فشرده‌سازی مناسب آماده کنید. برای کیفیت خوب و بارگذاری سریع، هم اندازهٔ نمایشی و هم حجم واقعی فایل اهمیت دارند.</p>
+<h3>اگر فقط یک مقدار را می‌دانید</h3>
+<p>در CSS می‌توانید عرض یا ارتفاع را تنظیم کنید و مقدار دیگر را خودکار نگه دارید. برای مثال، <code>width: 300px; height: auto;</code> عرض را محدود و نسبت را حفظ می‌کند. در HTML نیز بهتر است نسبت واقعی فایل را بدانید و مقدارهای سازگار بنویسید.</p>
+<h3>اشتباه‌های رایج</h3>
+<ul>
+<li>عرض و ارتفاع نامتناسب تعیین نکنید؛ تصویر را کشیده نمایش ندهید.</li>
+<li>تصویر بزرگ را فقط با کوچک‌کردن CSS بهینه‌شده فرض نکنید؛ حجم فایل همچنان بزرگ است.</li>
+<li>در ویژگی‌های HTML مقدارهایی مانند <code>width="100%"</code> ننویسید؛ برای اندازهٔ انعطاف‌پذیر از CSS استفاده کنید.</li>
+</ul>
+<div class="practice-workshop">
+<h3>کارگاه عملی: اندازهٔ درست و واکنش‌گرا</h3>
+<p>این تصویر فرضی اندازهٔ اصلی ۶۰۰ در ۴۰۰ دارد. کد را اجرا کنید و پنجرهٔ مرورگر را باریک و پهن کنید:</p>
+<pre class="code-box"><button class="copy-btn" type="button">کپی کد</button><code>&lt;img class="responsive-image" src="images/diagram.png"
+     alt="نقشهٔ مراحل ساخت یک صفحه"
+     width="600" height="400"&gt;
+
+&lt;style&gt;
+  .responsive-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+&lt;/style&gt;</code></pre>
+<p class="practice-result"><strong>چه چیزی باید ببینید؟</strong> تصویر در صفحهٔ باریک از عرض ظرف بیرون نمی‌زند و شکل آن کشیده نمی‌شود. نتیجهٔ واقعی به اندازه و نسبت فایل تصویر شما بستگی دارد.</p>
+<h4>تمرین‌های مرحله‌ای</h4>
+<ol class="task-list"><li>عرض و ارتفاع واقعی یک تصویر تمرینی را پیدا کنید.</li><li>مقدارهای <code>width</code> و <code>height</code> را با همان نسبت وارد کنید.</li><li>قانون‌های واکنش‌گرای CSS را اضافه و اندازهٔ پنجره را تغییر دهید.</li><li>یک مقدار ارتفاع نادرست آزمایش کنید تا تغییر شکل تصویر را ببینید؛ سپس <code>height: auto</code> را برگردانید.</li></ol>
+<div class="challenge-box"><strong>چالش:</strong> تصویری با نسبت دلخواه به صفحه اضافه کنید که در موبایل از کادر بیرون نزند. توضیح دهید تفاوت اندازهٔ نمایشی تصویر با حجم فایل چیست.</div>
+<h4>چک‌لیست</h4>
+<ul class="self-check"><li>عرض و ارتفاع با نسبت فایل هماهنگ‌اند.</li><li>اندازهٔ CSS در صفحهٔ باریک از ظرف بیرون نمی‌زند.</li><li>تصویر کشیده یا فشرده نشده است.</li><li>حجم فایل جداگانه بررسی شده است.</li></ul>
+</div>
+<h3>پرسش‌های رایج</h3>
+<p><strong>آیا باید همیشه width و height را بنویسم؟</strong><br>نوشتن اندازه‌های متناسب می‌تواند به مرورگر کمک کند فضای تصویر را از پیش آماده کند؛ آن‌ها را با نسبت واقعی فایل هماهنگ کنید.</p>
+<p><strong>آیا CSS می‌تواند حجم عکس را کم کند؟</strong><br>خیر. CSS فقط اندازهٔ نمایش را کنترل می‌کند؛ برای کم‌کردن حجم باید فایل تصویر را بهینه کنید.</p>
+</section><div class="lesson-nav bottom"><a class="nav-btn prev" href="lesson-60.html">→ درس قبلی: تنظیم موقعیت تصویر</a><a class="nav-btn next" href="lesson-62.html">درس بعدی: تنظیم حاشیه تصویر ←</a></div>
 </main>
 <aside aria-label="فهرست مطالب" class="toc">
 <h2>فهرست مطالب کتاب آموزش HTML</h2>
